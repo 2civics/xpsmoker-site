@@ -2,10 +2,1048 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>XP Smoker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Direct Windows utility downloads from 2civics, mirrored from GitHub Releases with SHA-256 verification.">
+  <title>xpsmoker.com — Windows Utilities</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%2338bdf8' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0b111c;
+      --surface: #121a29;
+      --surface-2: #0e1522;
+      --border: #243248;
+      --border-strong: #324663;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-ink: #06131f;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.13);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.13);
+      --store: #a78bfa;
+      --store-soft: rgba(167, 139, 250, 0.14);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f4f6fa;
+        --surface: #ffffff;
+        --surface-2: #f8fafc;
+        --border: #d8e0eb;
+        --border-strong: #b9c6d8;
+        --text: #0f172a;
+        --muted: #4b5c74;
+        --accent: #0369a1;
+        --accent-hover: #075985;
+        --accent-ink: #ffffff;
+        --accent-soft: rgba(3, 105, 161, 0.1);
+        --ok: #15803d;
+        --ok-soft: rgba(21, 128, 61, 0.1);
+        --warn: #b45309;
+        --warn-soft: rgba(180, 83, 9, 0.11);
+        --store: #6d28d9;
+        --store-soft: rgba(109, 40, 217, 0.1);
+        --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #d8e0eb;
+      --border-strong: #b9c6d8;
+      --text: #0f172a;
+      --muted: #4b5c74;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(3, 105, 161, 0.1);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.1);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.11);
+      --store: #6d28d9;
+      --store-soft: rgba(109, 40, 217, 0.1);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .wrap {
+      width: min(100%, 1040px);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      display: inline-grid;
+      place-items: center;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    main {
+      flex: 1;
+      padding: 26px 0 44px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    input[type="search"],
+    select {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font: inherit;
+      font-size: 0.94rem;
+    }
+
+    input[type="search"]:hover,
+    select:hover {
+      border-color: var(--border-strong);
+    }
+
+    .sort-box {
+      flex: 0 0 auto;
+    }
+
+    .sort-box select {
+      width: auto;
+      min-width: 170px;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+      overflow-wrap: anywhere;
+    }
+
+    .card-title a {
+      color: var(--text);
+    }
+
+    .card-title a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-ver {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    .badge-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .badge-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .badge-store {
+      background: var(--store-soft);
+      color: var(--store);
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      overflow-wrap: anywhere;
+    }
+
+    .meta-line {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    .btn-store {
+      background: var(--store-soft);
+      border-color: var(--store);
+      color: var(--store);
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+
+    .btn.is-copied {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .hash-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hash-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hash-filename {
+      font-family: var(--mono);
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .hash-value {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      word-break: break-all;
+      line-height: 1.4;
+    }
+
+    .copy-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+    }
+
+    summary:hover {
+      background: var(--accent-soft);
+    }
+
+    .files-list {
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .file-row {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .file-row:last-child {
+      border-bottom: 0;
+    }
+
+    .file-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .file-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .file-size {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .notes-body {
+      margin: 0;
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      color: var(--muted);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .state-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .state-panel strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 26px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 0 14px; }
+      .card { padding: 15px 16px; }
+      .sort-box { flex: 1 1 100%; }
+      .sort-box select { width: 100%; }
+    }
+  </style>
 </head>
 <body>
-  <h1>xpsmoker.com</h1>
-  <p>Pipeline test live. Check <a href="/apps.json">/apps.json</a> for synced releases.</p>
+  <header>
+    <div class="wrap header-inner">
+      <div class="brand">
+        <h1><span class="brand-mark" aria-hidden="true">X</span>xpsmoker.com</h1>
+        <p>Windows utilities from 2civics, mirrored directly from GitHub Releases with SHA-256 verification.</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-sm" href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-sm" href="/apps.json">apps.json</a>
+        <button type="button" class="btn btn-sm" id="theme-toggle">Light mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="toolbar" aria-label="Filter and sort utilities">
+      <div class="search-box">
+        <label class="sr-only" for="search-input">Search utilities and filenames</label>
+        <input type="search" id="search-input" placeholder="Search apps, descriptions, or .exe filenames..." autocomplete="off">
+      </div>
+      <div class="sort-box">
+        <label class="sr-only" for="sort-select">Sort utilities</label>
+        <select id="sort-select">
+          <option value="updated">Sort: Recently updated</option>
+          <option value="name">Sort: Name (A–Z)</option>
+          <option value="name-desc">Sort: Name (Z–A)</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="status-bar" id="status" aria-live="polite">Loading releases...</div>
+    <section id="app-list" aria-label="Available downloads"></section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Binaries are synced automatically from <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">github.com/2civics</a> releases.</span>
+      <span>Verify downloads locally with PowerShell <code>Get-FileHash</code>.</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const THEME_KEY = "xpsmoker-theme";
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      const searchInput = document.getElementById("search-input");
+      const sortSelect = document.getElementById("sort-select");
+      const statusEl = document.getElementById("status");
+      const listEl = document.getElementById("app-list");
+
+      let allApps = [];
+
+      function getSavedTheme() {
+        try {
+          const val = localStorage.getItem(THEME_KEY);
+          return val === "light" || val === "dark" ? val : "";
+        } catch {
+          return "";
+        }
+      }
+
+      function saveTheme(val) {
+        try {
+          localStorage.setItem(THEME_KEY, val);
+        } catch {}
+      }
+
+      function getEffectiveTheme(saved) {
+        if (saved === "light" || saved === "dark") return saved;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
+      }
+
+      function applyTheme(saved) {
+        if (saved === "light" || saved === "dark") {
+          root.setAttribute("data-theme", saved);
+        } else {
+          root.removeAttribute("data-theme");
+        }
+        const effective = getEffectiveTheme(saved);
+        themeBtn.textContent = effective === "light" ? "Dark mode" : "Light mode";
+        themeBtn.setAttribute("aria-label", `Switch to ${effective === "light" ? "dark" : "light"} mode`);
+      }
+
+      applyTheme(getSavedTheme());
+
+      themeBtn.addEventListener("click", () => {
+        const next = getEffectiveTheme(getSavedTheme()) === "light" ? "dark" : "light";
+        saveTheme(next);
+        applyTheme(next);
+      });
+
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+          if (!getSavedTheme()) applyTheme("");
+        });
+      }
+
+      function el(tag, attrs, ...children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [key, value] of Object.entries(attrs)) {
+            if (value === null || value === undefined || value === false) continue;
+            if (key === "className") {
+              node.className = value;
+            } else if (key === "text") {
+              node.textContent = value;
+            } else if (key.startsWith("on") && typeof value === "function") {
+              node.addEventListener(key.slice(2).toLowerCase(), value);
+            } else if (value === true) {
+              node.setAttribute(key, "");
+            } else {
+              node.setAttribute(key, String(value));
+            }
+          }
+        }
+        for (const child of children.flat()) {
+          if (child === null || child === undefined || child === false) continue;
+          node.appendChild(child instanceof Node ? child : document.createTextNode(String(child)));
+        }
+        return node;
+      }
+
+      function safeUrl(raw) {
+        if (!raw || typeof raw !== "string") return "";
+        if (raw.startsWith("/") && !raw.startsWith("//")) return raw;
+        try {
+          const parsed = new URL(raw, window.location.origin);
+          return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
+        } catch {
+          return "";
+        }
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        });
+      }
+
+      function formatSize(sizeMb) {
+        if (!sizeMb && sizeMb !== 0) return "";
+        return `${sizeMb} MB`;
+      }
+
+      function buildPsCommand(fileName) {
+        const escaped = String(fileName || "").replace(/'/g, "''");
+        return `Get-FileHash -LiteralPath (Join-Path $env:USERPROFILE 'Downloads\\${escaped}') -Algorithm SHA256`;
+      }
+
+      async function copyText(text, btn, idleLabel) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          btn.textContent = "Copied";
+          btn.classList.add("is-copied");
+        } catch {
+          btn.textContent = "Copy failed";
+        }
+        window.clearTimeout(btn._copyTimer);
+        btn._copyTimer = window.setTimeout(() => {
+          btn.textContent = idleLabel;
+          btn.classList.remove("is-copied");
+        }, 1600);
+      }
+
+      function makeCopyButton(label, textToCopy) {
+        const btn = el("button", { type: "button", className: "btn btn-sm", text: label });
+        btn.addEventListener("click", () => copyText(textToCopy, btn, label));
+        return btn;
+      }
+
+      function normalizeFiles(app) {
+        if (Array.isArray(app.files) && app.files.length > 0) {
+          return app.files;
+        }
+        if (!app.downloadUrl) return [];
+        let name = `${app.repo || "download"}.exe`;
+        try {
+          const pathname = new URL(app.downloadUrl, window.location.origin).pathname;
+          const tail = pathname.split("/").filter(Boolean).pop();
+          if (tail) name = decodeURIComponent(tail);
+        } catch {}
+        return [{
+          name,
+          downloadUrl: app.downloadUrl,
+          localPath: "",
+          sha256: app.sha256 || "",
+          sizeMb: app.sizeMb || "",
+          mirrored: app.downloadUrl.startsWith(window.location.origin) || app.downloadUrl.startsWith("/")
+        }];
+      }
+
+      function renderFileVerification(file) {
+        if (!file.sha256) return null;
+        return el(
+          "div",
+          { className: "hash-box" },
+          el(
+            "div",
+            { className: "hash-top" },
+            el("span", { className: "hash-filename", text: file.name || "Installer" }),
+            el("span", { text: "SHA-256" })
+          ),
+          el("div", { className: "hash-value", text: file.sha256 }),
+          el(
+            "div",
+            { className: "copy-row" },
+            makeCopyButton("Copy hash", file.sha256),
+            makeCopyButton("Copy PS check", buildPsCommand(file.name))
+          )
+        );
+      }
+
+      function renderCard(app, query) {
+        const files = normalizeFiles(app);
+        const isSingle = files.length === 1;
+        const isMulti = files.length > 1;
+        const ghUrl = safeUrl(app.githubUrl);
+        const storeId = typeof app.storeId === "string" ? app.storeId.trim() : "";
+        const storeUrl = storeId ? safeUrl(`https://apps.microsoft.com/detail/${encodeURIComponent(storeId)}`) : "";
+        const pubDate = formatDate(app.publishedAt);
+        const allMirrored = files.length > 0 && files.every((f) => Boolean(f.mirrored));
+        const anyMirrored = files.some((f) => Boolean(f.mirrored));
+
+        const titleNode = ghUrl
+          ? el("a", { href: ghUrl, target: "_blank", rel: "noopener noreferrer", text: app.repo })
+          : document.createTextNode(app.repo || "Untitled");
+
+        const badges = [
+          app.version ? el("span", { className: "badge badge-ver", text: app.version }) : null,
+          allMirrored
+            ? el("span", { className: "badge badge-ok", text: "Mirrored" })
+            : anyMirrored
+              ? el("span", { className: "badge badge-warn", text: "Partial mirror" })
+              : el("span", { className: "badge badge-warn", text: "GitHub link" }),
+          storeUrl ? el("span", { className: "badge badge-store", text: "Microsoft Store" }) : null
+        ];
+
+        const card = el(
+          "article",
+          { className: isMulti ? "card card-wide" : "card" },
+          el(
+            "div",
+            { className: "card-head" },
+            el("h2", { className: "card-title" }, titleNode),
+            el("div", { className: "badges" }, badges)
+          ),
+          el("p", { className: "desc", text: app.description || "No repository description provided." }),
+          el(
+            "div",
+            { className: "meta-line" },
+            pubDate ? el("span", { text: `Released ${pubDate}` }) : null,
+            el("span", { text: `${files.length} ${files.length === 1 ? "file" : "files"}` })
+          )
+        );
+
+        const actions = el("div", { className: "actions" });
+
+        if (isSingle) {
+          const file = files[0];
+          const dlUrl = safeUrl(file.downloadUrl);
+          if (dlUrl) {
+            const sizeText = formatSize(file.sizeMb);
+            actions.appendChild(
+              el("a", {
+                className: "btn btn-primary",
+                href: dlUrl,
+                download: file.mirrored ? "" : false,
+                rel: "noopener noreferrer",
+                text: sizeText ? `Download (${sizeText})` : "Download"
+              })
+            );
+          }
+          if (file.mirrored && app.repo) {
+            const shortUrl = `${window.location.origin}/dl/${encodeURIComponent(app.repo)}`;
+            actions.appendChild(makeCopyButton("Copy /dl/ link", shortUrl));
+          }
+        }
+
+        if (storeUrl) {
+          actions.appendChild(
+            el("a", {
+              className: "btn btn-store",
+              href: storeUrl,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              text: "Microsoft Store"
+            })
+          );
+        }
+
+        if (ghUrl) {
+          actions.appendChild(
+            el("a", {
+              className: "btn",
+              href: ghUrl,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              text: "GitHub"
+            })
+          );
+        }
+
+        card.appendChild(actions);
+
+        if (isSingle) {
+          const hashBlock = renderFileVerification(files[0]);
+          if (hashBlock) card.appendChild(hashBlock);
+        }
+
+        if (isMulti) {
+          const fileMatch = Boolean(
+            query && files.some((f) => String(f.name || "").toLowerCase().includes(query))
+          );
+          const rows = files.map((file) => {
+            const dlUrl = safeUrl(file.downloadUrl);
+            const sizeText = formatSize(file.sizeMb);
+            const row = el(
+              "div",
+              { className: "file-row" },
+              el(
+                "div",
+                { className: "file-row-top" },
+                el(
+                  "div",
+                  { className: "file-meta" },
+                  el("span", { className: "hash-filename", text: file.name || "Installer" }),
+                  sizeText ? el("span", { className: "file-size", text: sizeText }) : null,
+                  el("span", {
+                    className: file.mirrored ? "badge badge-ok" : "badge badge-warn",
+                    text: file.mirrored ? "Mirrored" : "GitHub"
+                  })
+                ),
+                el(
+                  "div",
+                  { className: "copy-row" },
+                  file.sha256 ? makeCopyButton("Copy hash", file.sha256) : null,
+                  file.sha256 ? makeCopyButton("PS check", buildPsCommand(file.name)) : null,
+                  dlUrl
+                    ? el("a", {
+                        className: "btn btn-primary btn-sm",
+                        href: dlUrl,
+                        download: file.mirrored ? "" : false,
+                        rel: "noopener noreferrer",
+                        text: "Download"
+                      })
+                    : null
+                )
+              ),
+              file.sha256 ? el("div", { className: "hash-value", text: `SHA-256: ${file.sha256}` }) : null
+            );
+            return row;
+          });
+
+          card.appendChild(
+            el(
+              "details",
+              { open: fileMatch },
+              el("summary", { text: `View ${files.length} .exe downloads` }),
+              el("div", { className: "files-list" }, rows)
+            )
+          );
+        }
+
+        if (typeof app.notes === "string" && app.notes.trim()) {
+          card.appendChild(
+            el(
+              "details",
+              null,
+              el("summary", { text: "Release notes" }),
+              el("pre", { className: "notes-body", text: app.notes.trim() })
+            )
+          );
+        }
+
+        return card;
+      }
+
+      function render() {
+        const query = searchInput.value.trim().toLowerCase();
+        const sortBy = sortSelect.value;
+
+        const filtered = allApps.filter((app) => {
+          if (!query) return true;
+          const files = normalizeFiles(app);
+          const haystack = [
+            app.repo,
+            app.description,
+            app.version,
+            ...files.map((f) => f.name)
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(query);
+        });
+
+        filtered.sort((a, b) => {
+          if (sortBy === "name") {
+            return String(a.repo || "").localeCompare(String(b.repo || ""), undefined, { sensitivity: "base" });
+          }
+          if (sortBy === "name-desc") {
+            return String(b.repo || "").localeCompare(String(a.repo || ""), undefined, { sensitivity: "base" });
+          }
+          const timeA = Date.parse(a.publishedAt || "") || 0;
+          const timeB = Date.parse(b.publishedAt || "") || 0;
+          if (timeB !== timeA) return timeB - timeA;
+          return String(a.repo || "").localeCompare(String(b.repo || ""), undefined, { sensitivity: "base" });
+        });
+
+        const totalFiles = filtered.reduce((sum, app) => sum + normalizeFiles(app).length, 0);
+        const latestTime = allApps.reduce((max, app) => {
+          const t = Date.parse(app.publishedAt || "") || 0;
+          return t > max ? t : max;
+        }, 0);
+
+        statusEl.textContent = "";
+        statusEl.appendChild(
+          el("span", {
+            text: `Showing ${filtered.length} of ${allApps.length} ${allApps.length === 1 ? "project" : "projects"} · ${totalFiles} ${totalFiles === 1 ? "file" : "files"}`
+          })
+        );
+        if (latestTime > 0) {
+          statusEl.appendChild(
+            el("span", { text: `Latest release: ${formatDate(new Date(latestTime).toISOString())}` })
+          );
+        }
+
+        listEl.textContent = "";
+
+        if (allApps.length === 0) {
+          listEl.appendChild(
+            el(
+              "div",
+              { className: "state-panel" },
+              el("strong", { text: "No mirrored releases yet" }),
+              el("span", { text: "Publish a stable GitHub release with an .exe asset, then run the sync workflow." })
+            )
+          );
+          return;
+        }
+
+        if (filtered.length === 0) {
+          listEl.appendChild(
+            el(
+              "div",
+              { className: "state-panel" },
+              el("strong", { text: "No matches" }),
+              el("span", { text: `Nothing matched "${searchInput.value.trim()}". Try clearing the search box.` })
+            )
+          );
+          return;
+        }
+
+        const grid = el("div", { className: "grid" }, filtered.map((app) => renderCard(app, query)));
+        listEl.appendChild(grid);
+      }
+
+      async function loadApps() {
+        try {
+          const res = await fetch("/apps.json", { cache: "no-cache" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (!Array.isArray(data)) throw new Error("apps.json did not return an array");
+          allApps = data;
+          render();
+        } catch (err) {
+          statusEl.textContent = "Could not load release manifest";
+          listEl.textContent = "";
+          listEl.appendChild(
+            el(
+              "div",
+              { className: "state-panel" },
+              el("strong", { text: "Failed to load /apps.json" }),
+              el("span", { text: `Error: ${err && err.message ? err.message : String(err)}. If opening locally, serve the folder over HTTP instead of file://.` })
+            )
+          );
+        }
+      }
+
+      searchInput.addEventListener("input", render);
+      sortSelect.addEventListener("change", render);
+      loadApps();
+    })();
+  </script>
 </body>
 </html>
