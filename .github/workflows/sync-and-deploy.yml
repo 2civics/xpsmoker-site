@@ -76,8 +76,8 @@ jobs:
 
           echo "### xpsmoker.com Mirror Summary" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Repo | Latest Tag | .exe Files | Status |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| :--- | :--- | :--- | :--- |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Repo | Latest Tag | .exe Files | Screenshots | Status |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| :--- | :--- | :--- | :--- | :--- |" >> "$GITHUB_STEP_SUMMARY"
 
           # 2. Mirror every published .exe release across each repo
           for REPO in "${REPOS[@]}"; do
@@ -107,7 +107,7 @@ jobs:
 
             if [ -z "$LATEST_TAG" ]; then
               echo "Skipping ${REPO} (no stable release with an .exe asset)"
-              echo "| \`${REPO}\` | — | 0 | Skipped (no .exe release) |" >> "$GITHUB_STEP_SUMMARY"
+              echo "| \`${REPO}\` | — | 0 | 0 | Skipped (no .exe release) |" >> "$GITHUB_STEP_SUMMARY"
               continue
             fi
 
@@ -137,13 +137,155 @@ jobs:
             REL_DATE=$(echo "$REL_META" | jq -r '.published_at')
             REL_NOTES=$(echo "$REL_META" | jq -r '.body // ""')
             REPO_DESC=$(jq -r --arg r "$REPO" 'map(select(.name == $r))[0].description // ""' repos.tmp.json)
+            DEFAULT_BRANCH=$(jq -r --arg r "$REPO" 'map(select(.name == $r))[0].default_branch // "main"' repos.tmp.json)
+
+            # Extract screenshot URLs from the repo README (skips badges & code blocks)
+            rm -f readme.tmp.md
+            if ! curl -fsSL \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github.raw+json" \
+              -H "User-Agent: xpsmoker-sync" \
+              "https://api.github.com/repos/${OWNER}/${REPO}/readme" -o readme.tmp.md; then
+              : > readme.tmp.md
+            fi
+
+            SCREENSHOTS_JSON=$(OWNER="$OWNER" REPO="$REPO" DEFAULT_BRANCH="$DEFAULT_BRANCH" python3 - <<'PY'
+          import json, os, re, sys, urllib.parse
+
+          owner = os.environ["OWNER"]
+          repo = os.environ["REPO"]
+          branch = urllib.parse.quote(os.environ.get("DEFAULT_BRANCH") or "main", safe="/")
+
+          try:
+              with open("readme.tmp.md", "r", encoding="utf-8", errors="ignore") as f:
+                  text = f.read()
+          except OSError:
+              print("[]")
+              sys.exit(0)
+
+          text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+          text = re.sub(r"```.*?```", "", text, flags=re.S)
+          text = re.sub(r"~~~.*?~~~", "", text, flags=re.S)
+
+          raw_urls = []
+          token_re = re.compile(
+              r'<img\b[^>]*?\bsrc\s*=\s*(?:"([^"]+)"|\'([^\']+)\'|([^\s>"\']+))'
+              r'|!\[[^\]]*\]\(\s*(?:<([^>]+)>\vert{}([^\s\)]+))(?:\s+(?:"[^"]*"|\'[^\']*\'))?\s*\)',
+              re.I | re.S,
+          )
+          for m in token_re.finditer(text):
+              url = next((g for g in m.groups() if g), "").strip()
+              if url:
+                  raw_urls.append(url)
+
+          for m in re.finditer(r"https://github\.com/user-attachments/assets/[A-Za-z0-9-]+", text):
+              raw_urls.append(m.group(0))
+
+          SKIP_HOSTS = (
+              "img.shields.io",
+              "shields.io",
+              "badgen.net",
+              "badge.fury.io",
+              "codecov.io",
+              "coveralls.io",
+              "komarev.com",
+              "hits.sh",
+              "star-history.com",
+              "github-readme-stats",
+              "github-readme-streak-stats",
+              "trendshift.io",
+              "contrib.rocks",
+              "static.pepy.tech",
+              "api.producthunt.com",
+              "visitor-badge",
+              "forthebadge.com",
+          )
+
+          def normalize_url(u):
+              u = u.strip().replace("&amp;", "&")
+              if not u or u.startswith(("data:", "mailto:", "#")):
+                  return ""
+              if not re.match(r"^https?://", u, re.I):
+                  if u.startswith("//"):
+                      u = "https:" + u
+                  else:
+                      path = urllib.parse.urlsplit(u).path
+                      while path.startswith("./"):
+                          path = path[2:]
+                      path = path.lstrip("/")
+                      if not path:
+                          return ""
+                      encoded = "/".join(
+                          urllib.parse.quote(urllib.parse.unquote(seg), safe="")
+                          for seg in path.split("/")
+                      )
+                      return f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{encoded}"
+              parsed = urllib.parse.urlsplit(u)
+              if parsed.netloc.lower() == "github.com":
+                  parts = parsed.path.strip("/").split("/")
+                  if len(parts) >= 5 and parts[2] in ("blob", "raw"):
+                      raw_path = "/".join(parts[:2] + parts[3:])
+                      return f"https://raw.githubusercontent.com/{raw_path}"
+              return u
+
+          def is_screenshot(u):
+              parsed = urllib.parse.urlsplit(u)
+              host = parsed.netloc.lower()
+              low_path = parsed.path.lower()
+              filename = low_path.rsplit("/", 1)[-1]
+              if any(h in host for h in SKIP_HOSTS):
+                  return False
+              if "/actions/workflows/" in low_path or "/workflows/" in low_path:
+                  return False
+              if "/badges/" in low_path or "badge" in filename or "favicon" in filename:
+                  return False
+              if low_path.endswith((".svg", ".ico")):
+                  return False
+              if host == "github.com" and "/assets/" in low_path:
+                  return True
+              if host == "private-user-images.githubusercontent.com":
+                  return True
+              return low_path.endswith((".png", ".jpg", ".jpeg", ".webp", ".gif"))
+
+          results = []
+          seen = set()
+          for raw in raw_urls:
+              norm = normalize_url(raw)
+              if not norm or norm in seen:
+                  continue
+              if is_screenshot(norm):
+                  seen.add(norm)
+                  results.append(norm)
+              if len(results) >= 6:
+                  break
+
+          print(json.dumps(results))
+          PY
+            )
+
+            if ! echo "$SCREENSHOTS_JSON" | jq -e 'type == "array"' >/dev/null 2>&1; then
+              SCREENSHOTS_JSON="[]"
+            fi
+            SHOT_COUNT=$(echo "$SCREENSHOTS_JSON" | jq 'length')
+            SHOT_URL=$(echo "$SCREENSHOTS_JSON" | jq -r '.[0] // ""')
+
+            # Optional future icon support: drop site/icons/<RepoName>.png (or .svg/.webp/.ico)
+            ICON_URL=""
+            if [ -d dist/icons ]; then
+              ICON_FILE=$(find dist/icons -maxdepth 1 -type f \( \ -iname "${REPO}.svg" -o -iname "${REPO}.png" -o -iname "${REPO}.webp" \ -o -iname "${REPO}.ico" -o -iname "${REPO}.jpg" -o -iname "${REPO}.jpeg" \ \) | sort | awk 'NR==1')
+              if [ -n "$ICON_FILE" ]; then
+                ICON_BASE=$(basename "$ICON_FILE")
+                ENC_ICON=$(jq -rn --arg s "$ICON_BASE" '$s | @uri')
+                ICON_URL="/icons/${ENC_ICON}"
+              fi
+            fi
 
             echo "[]" > files.tmp.json
             while IFS= read -r FJSON; do
               NAME=$(echo "$FJSON" | jq -r '.name')
               SIZE=$(echo "$FJSON" | jq -r '.size')
               GH_URL=$(echo "$FJSON" | jq -r '.browser_download_url')
-              SIZE_MB=$(awk "BEGIN {printf \"%.2f\", ${SIZE}/1048576}")
+              SIZE_MB=$(awk "BEGIN {printf \"\%.2f\", ${SIZE}/1048576}")
               ENC_NAME=$(jq -rn --arg s "$NAME" '$s | @uri')
               ENC_TAG=$(jq -rn --arg s "$LATEST_TAG" '$s | @uri')
               FILE_PATH="dist/downloads/${REPO}/${LATEST_TAG}/${NAME}"
@@ -188,7 +330,7 @@ jobs:
 
             # Add /dl/<repo> shortcut when the latest release has a single mirrored .exe
             if [ "$FILE_COUNT" -eq 1 ] && [ -n "$PRIMARY_PATH" ]; then
-              echo "/dl/${REPO} ${PRIMARY_PATH} 302" >> dist/_redirects
+              echo "/dl/${REPO}${PRIMARY_PATH} 302" >> dist/_redirects
             fi
 
             jq --arg repo "$REPO" \
@@ -201,6 +343,9 @@ jobs:
                --arg size "$PRIMARY_SIZE" \
                --arg gh "https://github.com/${OWNER}/${REPO}" \
                --arg store "$STORE_ID" \
+               --arg shot "$SHOT_URL" \
+               --argjson shots "$SCREENSHOTS_JSON" \
+               --arg icon "$ICON_URL" \
                --slurpfile files files.tmp.json \
                '. + [{
                  repo: $repo,
@@ -213,14 +358,17 @@ jobs:
                  sizeMb: $size,
                  files: $files[0],
                  githubUrl: $gh,
-                 storeId: $store
+                 storeId: $store,
+                 screenshotUrl: $shot,
+                 screenshots: $shots,
+                 iconUrl: $icon
                }]' apps.tmp.json > apps.next.json && mv apps.next.json apps.tmp.json
 
-            echo "| \`${REPO}\` | \`${LATEST_TAG}\` | ${FILE_COUNT} | Mirrored ${MIRRORED_COUNT}/${FILE_COUNT} |" >> "$GITHUB_STEP_SUMMARY"
+            echo "| \`${REPO}\` | \`${LATEST_TAG}\` \vert{} ${FILE_COUNT} | ${SHOT_COUNT} \vert{} Mirrored${MIRRORED_COUNT}/${FILE_COUNT} \vert{}" >> "$GITHUB_STEP_SUMMARY"
           done
 
           mv apps.tmp.json dist/apps.json
-          rm -f repos.tmp.json rels.tmp.json files.tmp.json
+          rm -f repos.tmp.json rels.tmp.json files.tmp.json readme.tmp.md
 
           TOTAL_FILES=$(find dist -type f | wc -l)
           echo "Total files in dist/: ${TOTAL_FILES}"
