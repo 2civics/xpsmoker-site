@@ -1,11 +1,23 @@
 name: Sync GitHub Releases & Deploy
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'site/**'
+      - 'store-ids.json'
+      - 'wrangler.toml'
+      - '.github/workflows/sync-and-deploy.yml'
   workflow_dispatch:
   repository_dispatch:
     types: [release-published]
   schedule:
     - cron: '0 6 * * *'
+
+concurrency:
+  group: xpsmoker-site-deploy
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -204,7 +216,7 @@ jobs:
                  storeId: $store
                }]' apps.tmp.json > apps.next.json && mv apps.next.json apps.tmp.json
 
-            echo "| \`${REPO}\` | \`${LATEST_TAG}\` | ${FILE_COUNT} | Mirrored ${MIRRORED_COUNT}/${FILE_COUNT} |" >> "$GITHUB_STEP_SUMMARY"
+            echo "| \`${REPO}\` | \`${LATEST_TAG}\` | ${FILE_COUNT} \vert{} Mirrored${MIRRORED_COUNT}/${FILE_COUNT} \vert{}" >> "$GITHUB_STEP_SUMMARY"
           done
 
           mv apps.tmp.json dist/apps.json
@@ -212,6 +224,216 @@ jobs:
 
           TOTAL_FILES=$(find dist -type f | wc -l)
           echo "Total files in dist/: ${TOTAL_FILES}"
+
+      - name: Attach README screenshots and optional icons to apps.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: "2civics"
+        shell: python3 {0}
+        run: |
+          import json
+          import os
+          import pathlib
+          import re
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          owner = os.environ["OWNER"]
+          token = os.environ.get("GH_TOKEN", "")
+          apps_path = pathlib.Path("dist/apps.json")
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "")
+
+          if not apps_path.exists():
+              print("dist/apps.json not found; skipping screenshots.")
+              raise SystemExit(0)
+
+          apps = json.loads(apps_path.read_text(encoding="utf-8"))
+
+          SKIP_HOSTS = (
+              "img.shields.io",
+              "shields.io",
+              "badgen.net",
+              "badge.fury.io",
+              "codecov.io",
+              "coveralls.io",
+              "komarev.com",
+              "hits.sh",
+              "star-history.com",
+              "github-readme-stats",
+              "github-readme-streak-stats",
+              "trendshift.io",
+              "contrib.rocks",
+              "static.pepy.tech",
+              "api.producthunt.com",
+              "visitor-badge",
+              "forthebadge.com",
+          )
+
+          TOKEN_RE = re.compile(
+              r'<img\b[^>]*?\bsrc\s*=\s*(?:"([^"]+)"|\'([^\']+)\'|([^\s>"\']+))'
+              r'|!\[[^\]]*\]\(\s*(?:<([^>]+)>\vert{}([^\s\)]+))(?:\s+(?:"[^"]*"|\'[^\']*\'))?\s*\)',
+              re.I | re.S,
+          )
+          ASSET_URL_RE = re.compile(
+              r"https://github\.com/user-attachments/assets/[A-Za-z0-9-]+"
+          )
+
+          def gh_get(url, accept="application/vnd.github+json"):
+              headers = {
+                  "Accept": accept,
+                  "User-Agent": "xpsmoker-sync",
+              }
+              if token:
+                  headers["Authorization"] = f"Bearer {token}"
+              req = urllib.request.Request(url, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      return resp.read().decode("utf-8", errors="ignore")
+              except urllib.error.HTTPError as exc:
+                  if exc.code == 404:
+                      return ""
+                  print(f"Warning: HTTP {exc.code} fetching {url}")
+                  return ""
+              except Exception as exc:
+                  print(f"Warning: failed fetching {url}: {exc}")
+                  return ""
+
+          def get_default_branch(repo_name):
+              raw = gh_get(f"https://api.github.com/repos/{owner}/{repo_name}")
+              if not raw:
+                  return "main"
+              try:
+                  return json.loads(raw).get("default_branch") or "main"
+              except Exception:
+                  return "main"
+
+          def normalize_url(raw_url, repo_name, branch):
+              u = raw_url.strip().replace("&amp;", "&")
+              if not u or u.startswith(("data:", "mailto:", "#")):
+                  return ""
+              if not re.match(r"^https?://", u, re.I):
+                  if u.startswith("//"):
+                      u = "https:" + u
+                  else:
+                      rel = urllib.parse.urlsplit(u).path
+                      while rel.startswith("./"):
+                          rel = rel[2:]
+                      rel = rel.lstrip("/")
+                      if not rel:
+                          return ""
+                      encoded = "/".join(
+                          urllib.parse.quote(urllib.parse.unquote(seg), safe="")
+                          for seg in rel.split("/")
+                      )
+                      safe_branch = urllib.parse.quote(branch, safe="/")
+                      return f"https://raw.githubusercontent.com/{owner}/{repo_name}/{safe_branch}/{encoded}"
+              parsed = urllib.parse.urlsplit(u)
+              if parsed.netloc.lower() == "github.com":
+                  parts = parsed.path.strip("/").split("/")
+                  if len(parts) >= 5 and parts[2] in ("blob", "raw"):
+                      raw_path = "/".join(parts[:2] + parts[3:])
+                      return f"https://raw.githubusercontent.com/{raw_path}"
+              return u
+
+          def is_screenshot(url):
+              parsed = urllib.parse.urlsplit(url)
+              host = parsed.netloc.lower()
+              low_path = parsed.path.lower()
+              filename = low_path.rsplit("/", 1)[-1]
+              if any(h in host for h in SKIP_HOSTS):
+                  return False
+              if "/actions/workflows/" in low_path or "/workflows/" in low_path:
+                  return False
+              if "/badges/" in low_path or "badge" in filename or "favicon" in filename:
+                  return False
+              if low_path.endswith((".svg", ".ico")):
+                  return False
+              if host == "github.com" and "/assets/" in low_path:
+                  return True
+              if host == "private-user-images.githubusercontent.com":
+                  return True
+              return low_path.endswith((".png", ".jpg", ".jpeg", ".webp", ".gif"))
+
+          def extract_screenshots(repo_name):
+              text = gh_get(
+                  f"https://api.github.com/repos/{owner}/{repo_name}/readme",
+                  accept="application/vnd.github.raw+json",
+              )
+              if not text:
+                  return []
+              text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+              text = re.sub(r"```.*?```", "", text, flags=re.S)
+              text = re.sub(r"~~~.*?~~~", "", text, flags=re.S)
+
+              raw_urls = []
+              for m in TOKEN_RE.finditer(text):
+                  found = next((g for g in m.groups() if g), "").strip()
+                  if found:
+                      raw_urls.append(found)
+              for m in ASSET_URL_RE.finditer(text):
+                  raw_urls.append(m.group(0))
+
+              if not raw_urls:
+                  return []
+
+              branch = get_default_branch(repo_name)
+              results = []
+              seen = set()
+              for raw in raw_urls:
+                  norm = normalize_url(raw, repo_name, branch)
+                  if not norm or norm in seen:
+                      continue
+                  if is_screenshot(norm):
+                      seen.add(norm)
+                      results.append(norm)
+                  if len(results) >= 6:
+                      break
+              return results
+
+          def find_icon_url(repo_name):
+              icons_dir = pathlib.Path("dist/icons")
+              if not icons_dir.is_dir():
+                  return ""
+              allowed = (".svg", ".png", ".webp", ".ico", ".jpg", ".jpeg")
+              target_lower = repo_name.lower()
+              matches = sorted(
+                  p.name
+                  for p in icons_dir.iterdir()
+                  if p.is_file()
+                  and p.suffix.lower() in allowed
+                  and p.stem.lower() == target_lower
+              )
+              if not matches:
+                  return ""
+              return "/icons/" + urllib.parse.quote(matches[0], safe="")
+
+          summary_lines = [
+              "",
+              "### Screenshots & Icons",
+              "",
+              "| Repo | Screenshots | Icon |",
+              "| :--- | :--- | :--- |",
+          ]
+
+          for app in apps:
+              repo_name = app.get("repo", "")
+              if not repo_name:
+                  continue
+              shots = extract_screenshots(repo_name)
+              icon_url = find_icon_url(repo_name)
+              app["screenshots"] = shots
+              app["screenshotUrl"] = shots[0] if shots else ""
+              app["iconUrl"] = icon_url
+              summary_lines.append(
+                  f"| `{repo_name}` | {len(shots)} | {'Yes' if icon_url else 'Monogram'} |"
+              )
+
+          apps_path.write_text(json.dumps(apps, indent=2) + "\n", encoding="utf-8")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as sf:
+                  sf.write("\n".join(summary_lines) + "\n")
+          print(f"Updated {len(apps)} app entries in dist/apps.json.")
 
       - name: Deploy to Cloudflare Workers
         env:
