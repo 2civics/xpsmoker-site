@@ -1,0 +1,220 @@
+name: Sync GitHub Releases & Deploy
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [release-published]
+  schedule:
+    - cron: '0 6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site repo
+        uses: actions/checkout@v7
+
+      - name: Discover all public 2civics repos, mirror .exe releases, and build manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: "2civics"
+          SITE_URL: "https://xpsmoker.com"
+          MAX_BYTES: "26214400" # Cloudflare Pages 25 MiB per-file limit
+        run: |
+          set -euo pipefail
+
+          # Add any repo names here that you want to skip
+          EXCLUDE_JSON='["xpsmoker-site"]'
+
+          rm -rf dist
+          mkdir -p dist/downloads
+          if [ -d site ]; then
+            cp -r site/. dist/
+          fi
+
+          STORE_MAP=$( [ -f store-ids.json ] && cat store-ids.json || echo '{}' )
+          echo "[]" > apps.tmp.json
+          : > dist/_redirects
+
+          # 1. Auto-discover all public non-fork repos owned by 2civics (paginated)
+          echo "[]" > repos.tmp.json
+          PAGE=1
+          while true; do
+            BATCH=$(curl -fsSL \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -H "User-Agent: xpsmoker-sync" \
+              "https://api.github.com/users/${OWNER}/repos?type=owner&per_page=100&page=${PAGE}")
+            COUNT=$(echo "$BATCH" | jq 'length')
+            [ "$COUNT" -eq 0 ] && break
+            jq -s '.[0] + .[1]' repos.tmp.json <(echo "$BATCH") > repos.next.json
+            mv repos.next.json repos.tmp.json
+            [ "$COUNT" -lt 100 ] && break
+            PAGE=$((PAGE + 1))
+          done
+
+          mapfile -t REPOS < <(jq -r --argjson excl "$EXCLUDE_JSON" '
+            map(select(.fork == false and .private == false and (.name as $n | $excl | index($n) | not)))
+            | sort_by(.name | ascii_downcase)
+            | .[].name
+          ' repos.tmp.json)
+
+          echo "### xpsmoker.com Mirror Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Repo | Latest Tag | .exe Files | Status |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| :--- | :--- | :--- | :--- |" >> "$GITHUB_STEP_SUMMARY"
+
+          # 2. Mirror every published .exe release across each repo
+          for REPO in "${REPOS[@]}"; do
+            echo "Checking ${OWNER}/${REPO}..."
+
+            echo "[]" > rels.tmp.json
+            RPAGE=1
+            while true; do
+              RBATCH=$(curl -fsSL \
+                -H "Authorization: Bearer $GH_TOKEN" \
+                -H "Accept: application/vnd.github+json" \
+                -H "User-Agent: xpsmoker-sync" \
+                "https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100&page=${RPAGE}")
+              RCOUNT=$(echo "$RBATCH" | jq 'length')
+              [ "$RCOUNT" -eq 0 ] && break
+              jq -s '.[0] + .[1]' rels.tmp.json <(echo "$RBATCH") > rels.next.json
+              mv rels.next.json rels.tmp.json
+              [ "$RCOUNT" -lt 100 ] && break
+              RPAGE=$((RPAGE + 1))
+            done
+
+            # Select latest non-draft, non-prerelease release containing at least one .exe
+            LATEST_TAG=$(jq -r '
+              map(select(.draft == false and .prerelease == false
+                and any(.assets[]; (.name | ascii_downcase) | endswith(".exe"))))[0].tag_name // empty
+            ' rels.tmp.json)
+
+            if [ -z "$LATEST_TAG" ]; then
+              echo "Skipping ${REPO} (no stable release with an .exe asset)"
+              echo "| \`${REPO}\` | — | 0 | Skipped (no .exe release) |" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+
+            # Download every historical non-draft .exe <= 25 MiB so Store URLs stay live
+            while IFS= read -r ASSET_JSON; do
+              TAG=$(echo "$ASSET_JSON" | jq -r '.tag')
+              NAME=$(echo "$ASSET_JSON" | jq -r '.name')
+              SIZE=$(echo "$ASSET_JSON" | jq -r '.size')
+              URL=$(echo "$ASSET_JSON" | jq -r '.url')
+
+              if [ "$SIZE" -gt "$MAX_BYTES" ]; then
+                echo "Skipping mirror of ${REPO}/${TAG}/${NAME} (${SIZE} bytes exceeds 25 MiB cap)"
+                continue
+              fi
+
+              DEST="dist/downloads/${REPO}/${TAG}"
+              mkdir -p "$DEST"
+              curl -fsSL -L "$URL" -o "${DEST}/${NAME}"
+            done < <(jq -c '
+              .[] | select(.draft == false) | .tag_name as $tag |
+              .assets[] | select((.name | ascii_downcase) | endswith(".exe")) |
+              {tag: $tag, name: .name, size: .size, url: .browser_download_url}
+            ' rels.tmp.json)
+
+            # Build metadata for all .exe assets in the latest stable release
+            REL_META=$(jq --arg t "$LATEST_TAG" 'map(select(.tag_name == $t))[0]' rels.tmp.json)
+            REL_DATE=$(echo "$REL_META" | jq -r '.published_at')
+            REL_NOTES=$(echo "$REL_META" | jq -r '.body // ""')
+            REPO_DESC=$(jq -r --arg r "$REPO" 'map(select(.name == $r))[0].description // ""' repos.tmp.json)
+
+            echo "[]" > files.tmp.json
+            while IFS= read -r FJSON; do
+              NAME=$(echo "$FJSON" | jq -r '.name')
+              SIZE=$(echo "$FJSON" | jq -r '.size')
+              GH_URL=$(echo "$FJSON" | jq -r '.browser_download_url')
+              SIZE_MB=$(awk "BEGIN {printf \"%.2f\", ${SIZE}/1048576}")
+              ENC_NAME=$(jq -rn --arg s "$NAME" '$s | @uri')
+              ENC_TAG=$(jq -rn --arg s "$LATEST_TAG" '$s | @uri')
+              FILE_PATH="dist/downloads/${REPO}/${LATEST_TAG}/${NAME}"
+
+              if [ "$SIZE" -le "$MAX_BYTES" ] && [ -f "$FILE_PATH" ]; then
+                SHA256=$(sha256sum "$FILE_PATH" | awk '{print $1}')
+                DL_PATH="/downloads/${REPO}/${ENC_TAG}/${ENC_NAME}"
+                DL_URL="${SITE_URL}${DL_PATH}"
+                MIRRORED=true
+              else
+                SHA256=""
+                DL_PATH=""
+                DL_URL="$GH_URL"
+                MIRRORED=false
+              fi
+
+              jq --arg name "$NAME" \
+                 --arg url "$DL_URL" \
+                 --arg path "$DL_PATH" \
+                 --arg sha "$SHA256" \
+                 --arg size "$SIZE_MB" \
+                 --argjson mirrored "$MIRRORED" \
+                 '. + [{
+                   name: $name,
+                   downloadUrl: $url,
+                   localPath: $path,
+                   sha256: $sha,
+                   sizeMb: $size,
+                   mirrored: $mirrored
+                 }]' files.tmp.json > files.next.json && mv files.next.json files.tmp.json
+            done < <(echo "$REL_META" | jq -c '
+              .assets | map(select((.name | ascii_downcase) | endswith(".exe")))[]
+            ')
+
+            FILE_COUNT=$(jq 'length' files.tmp.json)
+            MIRRORED_COUNT=$(jq '[.[] | select(.mirrored == true)] | length' files.tmp.json)
+            PRIMARY_URL=$(jq -r '.[0].downloadUrl' files.tmp.json)
+            PRIMARY_PATH=$(jq -r '.[0].localPath' files.tmp.json)
+            PRIMARY_SHA=$(jq -r '.[0].sha256' files.tmp.json)
+            PRIMARY_SIZE=$(jq -r '.[0].sizeMb' files.tmp.json)
+            STORE_ID=$(echo "$STORE_MAP" | jq -r --arg r "$REPO" '.[$r] // ""')
+
+            # Add /dl/<repo> shortcut when the latest release has a single mirrored .exe
+            if [ "$FILE_COUNT" -eq 1 ] && [ -n "$PRIMARY_PATH" ]; then
+              echo "/dl/${REPO} ${PRIMARY_PATH} 302" >> dist/_redirects
+            fi
+
+            jq --arg repo "$REPO" \
+               --arg desc "$REPO_DESC" \
+               --arg ver "$LATEST_TAG" \
+               --arg date "$REL_DATE" \
+               --arg notes "$REL_NOTES" \
+               --arg url "$PRIMARY_URL" \
+               --arg sha "$PRIMARY_SHA" \
+               --arg size "$PRIMARY_SIZE" \
+               --arg gh "https://github.com/${OWNER}/${REPO}" \
+               --arg store "$STORE_ID" \
+               --slurpfile files files.tmp.json \
+               '. + [{
+                 repo: $repo,
+                 description: $desc,
+                 version: $ver,
+                 publishedAt: $date,
+                 notes: $notes,
+                 downloadUrl: $url,
+                 sha256: $sha,
+                 sizeMb: $size,
+                 files: $files[0],
+                 githubUrl: $gh,
+                 storeId: $store
+               }]' apps.tmp.json > apps.next.json && mv apps.next.json apps.tmp.json
+
+            echo "| \`${REPO}\` | \`${LATEST_TAG}\` | ${FILE_COUNT} | Mirrored ${MIRRORED_COUNT}/${FILE_COUNT} |" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          mv apps.tmp.json dist/apps.json
+          rm -f repos.tmp.json rels.tmp.json files.tmp.json
+
+          TOTAL_FILES=$(find dist -type f | wc -l)
+          echo "Total files in dist/: ${TOTAL_FILES}"
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler pages deploy dist --project-name=xpsmoker-site --branch=main
