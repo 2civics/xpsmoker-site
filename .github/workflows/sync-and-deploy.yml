@@ -1,11 +1,23 @@
 name: Sync GitHub Releases & Deploy
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'site/**'
+      - 'store-ids.json'
+      - 'wrangler.toml'
+      - '.github/workflows/sync-and-deploy.yml'
   workflow_dispatch:
   repository_dispatch:
     types: [release-published]
   schedule:
     - cron: '0 6 * * *'
+
+concurrency:
+  group: xpsmoker-site-deploy
+  cancel-in-progress: false
 
 permissions:
   contents: read
