@@ -221,7 +221,7 @@ jobs:
                  storeId: $store
                }]' apps.tmp.json > apps.next.json && mv apps.next.json apps.tmp.json
 
-            echo "| \`${REPO}\` | \`${LATEST_TAG}\` | ${FILE_COUNT} \vert{} Mirrored${MIRRORED_COUNT}/${FILE_COUNT} \vert{}" >> "$GITHUB_STEP_SUMMARY"
+            echo "| \`${REPO}\` | \`${LATEST_TAG}\` | ${FILE_COUNT} | Mirrored${MIRRORED_COUNT}/${FILE_COUNT} |" >> "$GITHUB_STEP_SUMMARY"
           done
 
           mv apps.tmp.json dist/apps.json
@@ -277,7 +277,7 @@ jobs:
 
           TOKEN_RE = re.compile(
               r'<img\b[^>]*?\bsrc\s*=\s*(?:"([^"]+)"|\'([^\']+)\'|([^\s>"\']+))'
-              r'|!\[[^\]]*\]\(\s*(?:<([^>]+)>\vert{}([^\s\)]+))(?:\s+(?:"[^"]*"|\'[^\']*\'))?\s*\)',
+              r'|!\[[^\]]*\]\(\s*(?:<([^>]+)>|([^\s\)]+))(?:\s+(?:"[^"]*"|\'[^\']*\'))?\s*\)',
               re.I | re.S,
           )
           ASSET_URL_RE = re.compile(
