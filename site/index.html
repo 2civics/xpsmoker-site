@@ -808,6 +808,34 @@
       flex-wrap: wrap;
     }
 
+    .footer-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 500;
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .footer-author:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .footer-author img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: block;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
     @media (max-width: 600px) {
       .wrap { padding: 0 14px; }
       .brand-logo { width: min(100%, 228px); }
@@ -873,8 +901,14 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>Binaries are synced automatically from <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">github.com/2civics</a> releases.</span>
-      <span>Verify downloads locally with PowerShell <code>Get-FileHash</code>.</span>
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <span>Binaries are synced automatically from <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">github.com/2civics</a> releases.</span>
+        <span>Verify downloads locally with PowerShell <code>Get-FileHash</code>.</span>
+      </div>
+      <a class="footer-author" href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer" title="Danny Wareham on Gravatar">
+        <img src="https://www.gravatar.com/avatar/d45c53d2cf174279298ec9d2630962d77a8476533c724e600488c4a92b5840cd?s=64" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">
+        <span>Built by Danny Wareham</span>
+      </a>
     </div>
   </footer>
 
@@ -891,7 +925,7 @@
         </div>
       </div>
       <div class="lightbox-stage">
-        <img id="lb-img" alt="" referrerpolicy="no-referrer">
+        <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" referrerpolicy="no-referrer">
       </div>
     </div>
   </div>
@@ -899,6 +933,7 @@
   <script>
     (() => {
       const THEME_KEY = "xpsmoker-theme";
+      const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
       const root = document.documentElement;
       const themeBtn = document.getElementById("theme-toggle");
       const searchInput = document.getElementById("search-input");
@@ -1076,7 +1111,7 @@
       function closeLightbox() {
         if (lightbox.hidden) return;
         lightbox.hidden = true;
-        lbImg.removeAttribute("src");
+        lbImg.src = BLANK_IMG;
         document.body.style.overflow = "";
         if (lbState.returnFocus && typeof lbState.returnFocus.focus === "function") {
           lbState.returnFocus.focus();
