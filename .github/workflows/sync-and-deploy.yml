@@ -862,8 +862,8 @@ jobs:
           set -euo pipefail
           HASH=$(
             {
-              find dist -type f ! -path 'dist/downloads/*' -print0 | sort -z | xargs -0 sha256sum
-              find dist/downloads -type f -print0 | sort -z | xargs -0 sha256sum
+              find dist -type f ! -path 'dist/downloads/*' -print0 | sort -z | xargs -0 -r sha256sum
+              find dist/downloads -type f -print0 | sort -z | xargs -0 -r sha256sum
             } | sha256sum | awk '{print $1}'
           )
           echo "hash=${HASH}" >> "$GITHUB_OUTPUT"
@@ -871,7 +871,6 @@ jobs:
 
       - name: Check if content changed since last deploy
         id: cache_check
-        if: github.event_name == 'schedule'
         uses: actions/cache@v4
         with:
           path: .deploy-marker
