@@ -69,7 +69,7 @@ jobs:
           done
 
           mapfile -t REPOS < <(jq -r --argjson excl "$EXCLUDE_JSON" '
-            map(select(.fork == false and .private == false and (.name as $n | $excl | index($n) | not)))
+            map(select(.fork == false and .private == false and (.name as $n | $excl \vert{} index($n) | not)))
             | sort_by(.name | ascii_downcase)
             | .[].name
           ' repos.tmp.json)
@@ -107,7 +107,7 @@ jobs:
 
             if [ -z "$LATEST_TAG" ]; then
               echo "Skipping ${REPO} (no stable release with an .exe asset)"
-              echo "| \`${REPO}\` | — | 0 | Skipped (no .exe release) |" >> "$GITHUB_STEP_SUMMARY"
+              echo "| \`${REPO}\` \vert{} — \vert{} 0 \vert{} Skipped (no .exe release) \vert{}" >> "$GITHUB_STEP_SUMMARY"
               continue
             fi
 
@@ -143,7 +143,7 @@ jobs:
               NAME=$(echo "$FJSON" | jq -r '.name')
               SIZE=$(echo "$FJSON" | jq -r '.size')
               GH_URL=$(echo "$FJSON" | jq -r '.browser_download_url')
-              SIZE_MB=$(awk "BEGIN {printf \"%.2f\", ${SIZE}/1048576}")
+              SIZE_MB=$(awk "BEGIN {printf \"\%.2f\", ${SIZE}/1048576}")
               ENC_NAME=$(jq -rn --arg s "$NAME" '$s | @uri')
               ENC_TAG=$(jq -rn --arg s "$LATEST_TAG" '$s | @uri')
               FILE_PATH="dist/downloads/${REPO}/${LATEST_TAG}/${NAME}"
@@ -188,7 +188,7 @@ jobs:
 
             # Add /dl/<repo> shortcut when the latest release has a single mirrored .exe
             if [ "$FILE_COUNT" -eq 1 ] && [ -n "$PRIMARY_PATH" ]; then
-              echo "/dl/${REPO} ${PRIMARY_PATH} 302" >> dist/_redirects
+              echo "/dl/${REPO}${PRIMARY_PATH} 302" >> dist/_redirects
             fi
 
             jq --arg repo "$REPO" \
@@ -216,7 +216,7 @@ jobs:
                  storeId: $store
                }]' apps.tmp.json > apps.next.json && mv apps.next.json apps.tmp.json
 
-            echo "| \`${REPO}\` | \`${LATEST_TAG}\` | ${FILE_COUNT} \vert{} Mirrored${MIRRORED_COUNT}/${FILE_COUNT} \vert{}" >> "$GITHUB_STEP_SUMMARY"
+            echo "| \`${REPO}\` \vert{} \`${LATEST_TAG}\` | ${FILE_COUNT} \vert{} Mirrored${MIRRORED_COUNT}/${FILE_COUNT} \vert{}" >> "$GITHUB_STEP_SUMMARY"
           done
 
           mv apps.tmp.json dist/apps.json
@@ -435,16 +435,22 @@ jobs:
                   sf.write("\n".join(summary_lines) + "\n")
           print(f"Updated {len(apps)} app entries in dist/apps.json.")
 
-      - name: Pre-render static app cards into dist/index.html
+      - name: Pre-render static catalog into dist/index.html
+        env:
+          SITE_URL: "https://xpsmoker.com"
         shell: python3 {0}
         run: |
+          from datetime import datetime, timezone
           import html
           import json
+          import os
           import pathlib
           import re
+          import urllib.parse
 
           apps_path = pathlib.Path("dist/apps.json")
           index_path = pathlib.Path("dist/index.html")
+          site_url = os.environ.get("SITE_URL", "https://xpsmoker.com").rstrip("/")
 
           if not apps_path.exists() or not index_path.exists():
               raise SystemExit("dist/apps.json or dist/index.html is missing.")
@@ -452,95 +458,398 @@ jobs:
           apps = json.loads(apps_path.read_text(encoding="utf-8"))
           page = index_path.read_text(encoding="utf-8")
 
-          start_marker = "<!-- APPS_SSR_START -->"
-          end_marker = "<!-- APPS_SSR_END -->"
-          pattern = re.compile(
-              re.escape(start_marker) + r".*?" + re.escape(end_marker),
-              re.S,
-          )
-          if not pattern.search(page):
-              raise SystemExit(
-                  f"Missing {start_marker} / {end_marker} markers in dist/index.html."
+          def esc(val):
+              return html.escape(str(val if val is not None else ""), quote=True)
+
+          def safe_url(raw):
+              if not isinstance(raw, str):
+                  return ""
+              s = raw.strip()
+              if not s:
+                  return ""
+              if s.startswith("/") and not s.startswith("//"):
+                  return s
+              try:
+                  parsed = urllib.parse.urlsplit(s)
+                  if parsed.scheme.lower() in ("http", "https") and parsed.netloc:
+                      return s
+              except Exception:
+                  pass
+              return ""
+
+          def parse_iso(iso):
+              if not iso or not isinstance(iso, str):
+                  return None
+              try:
+                  dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+                  if dt.tzinfo is None:
+                      dt = dt.replace(tzinfo=timezone.utc)
+                  return dt
+              except Exception:
+                  return None
+
+          def format_date(dt):
+              if not dt:
+                  return ""
+              return f"{dt.strftime('%b')} {dt.day}, {dt.year}"
+
+          def format_size(size_mb):
+              if size_mb is None or size_mb == "" or size_mb is False:
+                  return ""
+              return f"{size_mb} MB"
+
+          def build_ps_command(file_name):
+              escaped = str(file_name or "").replace("'", "''")
+              return (
+                  f"Get-FileHash -LiteralPath "
+                  f"(Join-Path $env:USERPROFILE 'Downloads\\{escaped}') -Algorithm SHA256"
               )
 
-          def esc(val):
-              return html.escape(str(val or ""), quote=True)
+          def get_monogram(name):
+              clean = str(name or "?").strip() or "?"
+              parts = [p for p in re.split(r"[-_\s]+", clean) if p]
+              if len(parts) >= 2:
+                  return (parts[0][0] + parts[1][0]).upper()
+              caps = re.findall(r"[A-Z]", clean)
+              if len(caps) >= 2:
+                  return (caps[0] + caps[1]).upper()
+              return clean[:2].upper()
 
-          cards = []
-          for app in apps:
-              repo = app.get("repo", "")
-              desc = app.get("description", "")
-              version = app.get("version", "")
-              published = (app.get("publishedAt") or "")[:10]
-              size_mb = app.get("sizeMb", "")
-              sha256 = app.get("sha256", "")
-              dl_url = app.get("downloadUrl", "")
-              gh_url = app.get("githubUrl", "")
-              icon_url = app.get("iconUrl", "")
-              shot_url = app.get("screenshotUrl", "")
-              store_id = app.get("storeId", "")
+          def get_accent_hue(name):
+              h = 0
+              for ch in str(name or ""):
+                  h = (h * 31 + ord(ch)) % 360
+              return h
 
-              search_blob = f"{repo} {desc} {version}".lower()
+          def normalize_files(app):
+              files = app.get("files")
+              if isinstance(files, list) and len(files) > 0:
+                  return files
+              dl = app.get("downloadUrl") or ""
+              if not dl:
+                  return []
+              name = f"{app.get('repo') or 'download'}.exe"
+              try:
+                  tail = urllib.parse.urlsplit(dl).path.rstrip("/").rsplit("/", 1)[-1]
+                  if tail:
+                      name = urllib.parse.unquote(tail)
+              except Exception:
+                  pass
+              mirrored = dl.startswith(site_url) or (
+                  dl.startswith("/") and not dl.startswith("//")
+              )
+              return [{
+                  "name": name,
+                  "downloadUrl": dl,
+                  "localPath": "",
+                  "sha256": app.get("sha256") or "",
+                  "sizeMb": app.get("sizeMb") or "",
+                  "mirrored": mirrored,
+              }]
+
+          def get_screenshots(app):
+              raw = list(app.get("screenshots")) if isinstance(app.get("screenshots"), list) else []
+              shot = app.get("screenshotUrl")
+              if shot and shot not in raw:
+                  raw.insert(0, shot)
+              out = []
+              seen = set()
+              for item in raw:
+                  u = safe_url(item)
+                  if u and u not in seen:
+                      seen.add(u)
+                      out.append(u)
+              return out
+
+          def replace_block(doc, start_marker, end_marker, inner_html):
+              pat = re.compile(
+                  re.escape(start_marker) + r".*?" + re.escape(end_marker),
+                  re.S,
+              )
+              if not pat.search(doc):
+                  raise SystemExit(
+                      f"Missing {start_marker} / {end_marker} markers in dist/index.html."
+                  )
+              replacement = f"{start_marker}\n{inner_html}\n{end_marker}"
+              return pat.sub(lambda _: replacement, doc, count=1)
+
+          def sort_key(app):
+              dt = parse_iso(app.get("publishedAt"))
+              ts = int(dt.timestamp() * 1000) if dt else 0
+              return (-ts, str(app.get("repo") or "").lower())
+
+          sorted_apps = sorted(apps, key=sort_key)
+
+          total_apps = len(sorted_apps)
+          total_files = 0
+          mirrored_files = 0
+          latest_dt = None
+          cards_html = []
+
+          for app in sorted_apps:
+              repo = str(app.get("repo") or "")
+              desc = str(app.get("description") or "")
+              version = str(app.get("version") or "")
+              files = normalize_files(app)
+              file_count = len(files)
+              total_files += file_count
+              mirrored_files += sum(1 for f in files if f.get("mirrored"))
+
+              dt = parse_iso(app.get("publishedAt"))
+              published_ms = int(dt.timestamp() * 1000) if dt else 0
+              pub_date = format_date(dt)
+              if dt and (latest_dt is None or dt > latest_dt):
+                  latest_dt = dt
+
+              is_single = file_count == 1
+              is_multi = file_count > 1
+              gh_url = safe_url(app.get("githubUrl"))
+              store_id = app.get("storeId", "").strip() if isinstance(app.get("storeId"), str) else ""
+              store_url = (
+                  safe_url(f"https://apps.microsoft.com/detail/{urllib.parse.quote(store_id, safe='')}")
+                  if store_id
+                  else ""
+              )
+              all_mirrored = file_count > 0 and all(bool(f.get("mirrored")) for f in files)
+              any_mirrored = any(bool(f.get("mirrored")) for f in files)
+
+              monogram = get_monogram(repo)
+              hue = get_accent_hue(repo)
+              icon_url = safe_url(app.get("iconUrl"))
+              shots = get_screenshots(app)
+              lb_title = repo or "Preview"
+
+              file_names_lower = [str(f.get("name") or "").lower() for f in files]
+              search_blob = " ".join(
+                  p for p in ([repo, desc, version] + [str(f.get("name") or "") for f in files]) if p
+              ).lower()
+
+              card_class = "card card-wide" if is_multi else "card"
+              media_html = ""
+              if shots:
+                  pill = f"1 / {len(shots)} · Expand" if len(shots) > 1 else "Expand"
+                  media_html = (
+                      f'<button type="button" class="card-media" '
+                      f'aria-label="Expand screenshot for {esc(repo)}" '
+                      f'data-lb-title="{esc(lb_title)}" '
+                      f'data-screenshots="{esc(json.dumps(shots))}">'
+                      f'<img src="{esc(shots[0])}" alt="{esc(repo)} screenshot" '
+                      f'loading="lazy" referrerpolicy="no-referrer">'
+                      f'<span class="media-pill">{esc(pill)}</span>'
+                      f'</button>'
+                  )
 
               if icon_url:
                   icon_html = (
-                      f'<img class="app-icon" src="{esc(icon_url)}" '
-                      f'alt="{esc(repo)} icon" loading="lazy" width="48" height="48">'
+                      f'<div class="app-icon has-img" style="--hue:{hue}" '
+                      f'data-monogram="{esc(monogram)}" aria-hidden="true">'
+                      f'<img src="{esc(icon_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">'
+                      f'</div>'
                   )
               else:
-                  initial = esc(repo[:1].upper() if repo else "?")
-                  icon_html = f'<span class="app-monogram" aria-hidden="true">{initial}</span>'
-
-              shot_html = ""
-              if shot_url:
-                  shot_html = (
-                      f'<img class="app-screenshot" src="{esc(shot_url)}" '
-                      f'alt="{esc(repo)} screenshot" loading="lazy">'
+                  icon_html = (
+                      f'<div class="app-icon" style="--hue:{hue}" aria-hidden="true">'
+                      f'{esc(monogram)}</div>'
                   )
 
-              meta_parts = [p for p in (version, f"{size_mb} MB" if size_mb else "", published) if p]
-              meta_html = " &middot; ".join(esc(p) for p in meta_parts)
-
-              links = []
-              if dl_url:
-                  links.append(f'<a href="{esc(dl_url)}">Download</a>')
               if gh_url:
-                  links.append(f'<a href="{esc(gh_url)}" rel="noopener">GitHub</a>')
-              if store_id:
-                  store_href = (
-                      store_id
-                      if store_id.startswith("http")
-                      else f"https://apps.microsoft.com/detail/{store_id}"
+                  title_inner = (
+                      f'<a href="{esc(gh_url)}" target="_blank" rel="noopener noreferrer">'
+                      f'{esc(repo)}</a>'
                   )
-                  links.append(f'<a href="{esc(store_href)}" rel="noopener">Microsoft Store</a>')
+              else:
+                  title_inner = esc(repo or "Untitled")
 
-              sha_html = f'<p class="app-sha">SHA-256: <code>{esc(sha256)}</code></p>' if sha256 else ""
+              file_word = "file" if file_count == 1 else "files"
+              meta_parts = []
+              if pub_date:
+                  meta_parts.append(f"<span>Released {esc(pub_date)}</span>")
+              meta_parts.append(f"<span>{file_count} {file_word}</span>")
 
-              cards.append(
-                  f'<article class="app-card" '
+              badges = []
+              if version:
+                  badges.append(f'<span class="badge badge-ver">{esc(version)}</span>')
+              if all_mirrored:
+                  badges.append('<span class="badge badge-ok">Mirrored</span>')
+              elif any_mirrored:
+                  badges.append('<span class="badge badge-warn">Partial mirror</span>')
+              else:
+                  badges.append('<span class="badge badge-warn">GitHub link</span>')
+              if store_url:
+                  badges.append('<span class="badge badge-store">Microsoft Store</span>')
+
+              actions = []
+              if is_single:
+                  f0 = files[0]
+                  dl_url = safe_url(f0.get("downloadUrl"))
+                  if dl_url:
+                      size_text = format_size(f0.get("sizeMb"))
+                      dl_label = f"Download ({size_text})" if size_text else "Download"
+                      dl_attr = " download" if f0.get("mirrored") else ""
+                      actions.append(
+                          f'<a class="btn btn-primary" href="{esc(dl_url)}"{dl_attr} '
+                          f'rel="noopener noreferrer">{esc(dl_label)}</a>'
+                      )
+                  if f0.get("mirrored") and repo:
+                      dl_short = "/dl/" + urllib.parse.quote(repo, safe="")
+                      actions.append(
+                          f'<button type="button" class="btn btn-sm" '
+                          f'data-copy-path="{esc(dl_short)}">Copy /dl/ link</button>'
+                      )
+              if store_url:
+                  actions.append(
+                      f'<a class="btn btn-store" href="{esc(store_url)}" '
+                      f'target="_blank" rel="noopener noreferrer">Microsoft Store</a>'
+                  )
+              if gh_url:
+                  actions.append(
+                      f'<a class="btn" href="{esc(gh_url)}" '
+                      f'target="_blank" rel="noopener noreferrer">GitHub</a>'
+                  )
+
+              hash_html = ""
+              if is_single:
+                  f0 = files[0]
+                  sha = str(f0.get("sha256") or "")
+                  if sha:
+                      fname = str(f0.get("name") or "Installer")
+                      ps_cmd = build_ps_command(fname)
+                      hash_html = (
+                          f'<div class="hash-box">'
+                          f'<div class="hash-top">'
+                          f'<span class="hash-filename">{esc(fname)}</span>'
+                          f'<span>SHA-256</span>'
+                          f'</div>'
+                          f'<div class="hash-value">{esc(sha)}</div>'
+                          f'<div class="copy-row">'
+                          f'<button type="button" class="btn btn-sm" data-copy="{esc(sha)}">Copy hash</button>'
+                          f'<button type="button" class="btn btn-sm" data-copy="{esc(ps_cmd)}">Copy PS check</button>'
+                          f'</div>'
+                          f'</div>'
+                      )
+
+              multi_html = ""
+              if is_multi:
+                  rows = []
+                  for f in files:
+                      fname = str(f.get("name") or "Installer")
+                      size_text = format_size(f.get("sizeMb"))
+                      sha = str(f.get("sha256") or "")
+                      dl_url = safe_url(f.get("downloadUrl"))
+                      mirrored = bool(f.get("mirrored"))
+                      badge_cls = "badge badge-ok" if mirrored else "badge badge-warn"
+                      badge_lbl = "Mirrored" if mirrored else "GitHub"
+                      size_span = f'<span class="file-size">{esc(size_text)}</span>' if size_text else ""
+
+                      row_btns = []
+                      if sha:
+                          ps_cmd = build_ps_command(fname)
+                          row_btns.append(
+                              f'<button type="button" class="btn btn-sm" data-copy="{esc(sha)}">Copy hash</button>'
+                          )
+                          row_btns.append(
+                              f'<button type="button" class="btn btn-sm" data-copy="{esc(ps_cmd)}">PS check</button>'
+                          )
+                      if dl_url:
+                          dl_attr = " download" if mirrored else ""
+                          row_btns.append(
+                              f'<a class="btn btn-primary btn-sm" href="{esc(dl_url)}"{dl_attr} '
+                              f'rel="noopener noreferrer">Download</a>'
+                          )
+
+                      sha_div = (
+                          f'<div class="hash-value">SHA-256: {esc(sha)}</div>' if sha else ""
+                      )
+                      rows.append(
+                          f'<div class="file-row">'
+                          f'<div class="file-row-top">'
+                          f'<div class="file-meta">'
+                          f'<span class="hash-filename">{esc(fname)}</span>'
+                          f'{size_span}'
+                          f'<span class="{badge_cls}">{badge_lbl}</span>'
+                          f'</div>'
+                          f'<div class="copy-row">{"".join(row_btns)}</div>'
+                          f'</div>'
+                          f'{sha_div}'
+                          f'</div>'
+                      )
+                  multi_html = (
+                      f'<details class="files-details">'
+                      f'<summary>View {file_count} .exe downloads</summary>'
+                      f'<div class="files-list">{"".join(rows)}</div>'
+                      f'</details>'
+                  )
+
+              notes = app.get("notes").strip() if isinstance(app.get("notes"), str) else ""
+              notes_html = ""
+              if notes:
+                  notes_html = (
+                      f'<details>'
+                      f'<summary>Release notes</summary>'
+                      f'<pre class="notes-body">{esc(notes)}</pre>'
+                      f'</details>'
+                  )
+
+              desc_text = desc or "No repository description provided."
+              cards_html.append(
+                  f'<article class="{card_class}" '
                   f'data-repo="{esc(repo)}" '
-                  f'data-version="{esc(version)}" '
-                  f'data-published="{esc(published)}" '
-                  f'data-search="{esc(search_blob)}">\n'
-                  f'  <div class="app-card-head">\n'
-                  f'    {icon_html}\n'
-                  f'    <div>\n'
-                  f'      <h3><a href="{esc(gh_url or dl_url)}">{esc(repo)}</a></h3>\n'
-                  f'      <p class="app-meta">{meta_html}</p>\n'
-                  f'    </div>\n'
-                  f'  </div>\n'
-                  f'  <p class="app-desc">{esc(desc)}</p>\n'
-                  f'  {shot_html}\n'
-                  f'  {sha_html}\n'
-                  f'  <div class="app-actions">{" ".join(links)}</div>\n'
+                  f'data-published-ms="{published_ms}" '
+                  f'data-file-count="{file_count}" '
+                  f'data-search="{esc(search_blob)}" '
+                  f'data-file-names="{esc(json.dumps(file_names_lower))}">'
+                  f'{media_html}'
+                  f'<div class="card-head">'
+                  f'<div class="card-identity">'
+                  f'{icon_html}'
+                  f'<div class="card-title-group">'
+                  f'<h2 class="card-title">{title_inner}</h2>'
+                  f'<div class="meta-line">{"".join(meta_parts)}</div>'
+                  f'</div>'
+                  f'</div>'
+                  f'<div class="badges">{"".join(badges)}</div>'
+                  f'</div>'
+                  f'<p class="desc">{esc(desc_text)}</p>'
+                  f'<div class="actions">{"".join(actions)}</div>'
+                  f'{hash_html}'
+                  f'{multi_html}'
+                  f'{notes_html}'
                   f'</article>'
               )
 
-          inner_html = "\n".join(cards) if cards else "<p>No releases published yet.</p>"
-          replacement = f"{start_marker}\n{inner_html}\n{end_marker}"
-          updated = pattern.sub(lambda _: replacement, page, count=1)
-          index_path.write_text(updated, encoding="utf-8")
-          print(f"Pre-rendered {len(cards)} app cards into dist/index.html.")
+          proj_word = "project" if total_apps == 1 else "projects"
+          file_word_total = "file" if total_files == 1 else "files"
+
+          stats_pills = [
+              f'<span class="stat-pill"><strong>{total_apps}</strong> {proj_word}</span>',
+              f'<span class="stat-pill"><strong>{mirrored_files}</strong> / {total_files} mirrored</span>',
+          ]
+          if latest_dt:
+              stats_pills.append(
+                  f'<span class="stat-pill">Latest <strong>{esc(format_date(latest_dt))}</strong></span>'
+              )
+
+          status_html = (
+              f"Showing {total_apps} of {total_apps} {proj_word} · "
+              f"{total_files} {file_word_total}"
+          )
+
+          if total_apps == 0:
+              apps_html = (
+                  '<div class="state-panel" data-ssr="empty">'
+                  '<strong>No mirrored releases yet</strong>'
+                  '<span>Publish a stable GitHub release with an .exe asset, then run the sync workflow.</span>'
+                  '</div>'
+              )
+          else:
+              apps_html = '<div class="grid" data-ssr="grid">\n' + "\n".join(cards_html) + "\n</div>"
+
+          page = replace_block(page, "<!-- STATS_SSR_START -->", "<!-- STATS_SSR_END -->", "".join(stats_pills))
+          page = replace_block(page, "<!-- STATUS_SSR_START -->", "<!-- STATUS_SSR_END -->", status_html)
+          page = replace_block(page, "<!-- APPS_SSR_START -->", "<!-- APPS_SSR_END -->", apps_html)
+
+          index_path.write_text(page, encoding="utf-8")
+          print(f"Pre-rendered {total_apps} apps ({total_files} files) into dist/index.html.")
 
       - name: Deploy to Cloudflare Workers
         env:
