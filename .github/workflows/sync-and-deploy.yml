@@ -435,6 +435,113 @@ jobs:
                   sf.write("\n".join(summary_lines) + "\n")
           print(f"Updated {len(apps)} app entries in dist/apps.json.")
 
+      - name: Pre-render static app cards into dist/index.html
+        shell: python3 {0}
+        run: |
+          import html
+          import json
+          import pathlib
+          import re
+
+          apps_path = pathlib.Path("dist/apps.json")
+          index_path = pathlib.Path("dist/index.html")
+
+          if not apps_path.exists() or not index_path.exists():
+              raise SystemExit("dist/apps.json or dist/index.html is missing.")
+
+          apps = json.loads(apps_path.read_text(encoding="utf-8"))
+          page = index_path.read_text(encoding="utf-8")
+
+          start_marker = "<!-- APPS_SSR_START -->"
+          end_marker = "<!-- APPS_SSR_END -->"
+          pattern = re.compile(
+              re.escape(start_marker) + r".*?" + re.escape(end_marker),
+              re.S,
+          )
+          if not pattern.search(page):
+              raise SystemExit(
+                  f"Missing {start_marker} / {end_marker} markers in dist/index.html."
+              )
+
+          def esc(val):
+              return html.escape(str(val or ""), quote=True)
+
+          cards = []
+          for app in apps:
+              repo = app.get("repo", "")
+              desc = app.get("description", "")
+              version = app.get("version", "")
+              published = (app.get("publishedAt") or "")[:10]
+              size_mb = app.get("sizeMb", "")
+              sha256 = app.get("sha256", "")
+              dl_url = app.get("downloadUrl", "")
+              gh_url = app.get("githubUrl", "")
+              icon_url = app.get("iconUrl", "")
+              shot_url = app.get("screenshotUrl", "")
+              store_id = app.get("storeId", "")
+
+              search_blob = f"{repo} {desc} {version}".lower()
+
+              if icon_url:
+                  icon_html = (
+                      f'<img class="app-icon" src="{esc(icon_url)}" '
+                      f'alt="{esc(repo)} icon" loading="lazy" width="48" height="48">'
+                  )
+              else:
+                  initial = esc(repo[:1].upper() if repo else "?")
+                  icon_html = f'<span class="app-monogram" aria-hidden="true">{initial}</span>'
+
+              shot_html = ""
+              if shot_url:
+                  shot_html = (
+                      f'<img class="app-screenshot" src="{esc(shot_url)}" '
+                      f'alt="{esc(repo)} screenshot" loading="lazy">'
+                  )
+
+              meta_parts = [p for p in (version, f"{size_mb} MB" if size_mb else "", published) if p]
+              meta_html = " &middot; ".join(esc(p) for p in meta_parts)
+
+              links = []
+              if dl_url:
+                  links.append(f'<a href="{esc(dl_url)}">Download</a>')
+              if gh_url:
+                  links.append(f'<a href="{esc(gh_url)}" rel="noopener">GitHub</a>')
+              if store_id:
+                  store_href = (
+                      store_id
+                      if store_id.startswith("http")
+                      else f"https://apps.microsoft.com/detail/{store_id}"
+                  )
+                  links.append(f'<a href="{esc(store_href)}" rel="noopener">Microsoft Store</a>')
+
+              sha_html = f'<p class="app-sha">SHA-256: <code>{esc(sha256)}</code></p>' if sha256 else ""
+
+              cards.append(
+                  f'<article class="app-card" '
+                  f'data-repo="{esc(repo)}" '
+                  f'data-version="{esc(version)}" '
+                  f'data-published="{esc(published)}" '
+                  f'data-search="{esc(search_blob)}">\n'
+                  f'  <div class="app-card-head">\n'
+                  f'    {icon_html}\n'
+                  f'    <div>\n'
+                  f'      <h3><a href="{esc(gh_url or dl_url)}">{esc(repo)}</a></h3>\n'
+                  f'      <p class="app-meta">{meta_html}</p>\n'
+                  f'    </div>\n'
+                  f'  </div>\n'
+                  f'  <p class="app-desc">{esc(desc)}</p>\n'
+                  f'  {shot_html}\n'
+                  f'  {sha_html}\n'
+                  f'  <div class="app-actions">{" ".join(links)}</div>\n'
+                  f'</article>'
+              )
+
+          inner_html = "\n".join(cards) if cards else "<p>No releases published yet.</p>"
+          replacement = f"{start_marker}\n{inner_html}\n{end_marker}"
+          updated = pattern.sub(lambda _: replacement, page, count=1)
+          index_path.write_text(updated, encoding="utf-8")
+          print(f"Pre-rendered {len(cards)} app cards into dist/index.html.")
+
       - name: Deploy to Cloudflare Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

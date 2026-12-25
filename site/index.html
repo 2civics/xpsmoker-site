@@ -831,7 +831,7 @@
           <button type="button" class="btn btn-sm" id="theme-toggle">Light mode</button>
         </div>
       </div>
-      <div class="stats-row" id="stats-row" aria-label="Catalog summary"></div>
+      <div class="stats-row" id="stats-row" aria-label="Catalog summary"><!-- STATS_SSR_START --><!-- STATS_SSR_END --></div>
     </div>
   </header>
 
@@ -851,8 +851,8 @@
       </div>
     </section>
 
-    <div class="status-bar" id="status" aria-live="polite">Loading releases...</div>
-    <section id="app-list" aria-label="Available downloads"></section>
+    <div class="status-bar" id="status" aria-live="polite"><!-- STATUS_SSR_START -->Loading releases...<!-- STATUS_SSR_END --></div>
+    <section id="app-list" aria-label="Available downloads"><!-- APPS_SSR_START --><!-- APPS_SSR_END --></section>
   </main>
 
   <footer>
@@ -1498,9 +1498,147 @@
         }
       }
 
-      searchInput.addEventListener("input", render);
-      sortSelect.addEventListener("change", render);
-      loadApps();
+      function wireCopyButton(btn) {
+        const idleLabel = btn.textContent;
+        btn.addEventListener("click", () => {
+          const path = btn.getAttribute("data-copy-path");
+          const text = path
+            ? `${window.location.origin}${path}`
+            : (btn.getAttribute("data-copy") || "");
+          copyText(text, btn, idleLabel);
+        });
+      }
+
+      function hydrateSsr() {
+        if (listEl.querySelector('[data-ssr="empty"]')) return true;
+
+        const grid = listEl.querySelector('.grid[data-ssr="grid"]');
+        if (!grid) return false;
+
+        const cards = Array.from(grid.querySelectorAll(":scope > .card"));
+        const totalApps = cards.length;
+
+        const items = cards.map((card) => {
+          const iconBox = card.querySelector(".app-icon.has-img");
+          if (iconBox) {
+            const iconImg = iconBox.querySelector("img");
+            const monogram = iconBox.getAttribute("data-monogram") || "?";
+            const fallback = () => {
+              iconBox.classList.remove("has-img");
+              iconBox.textContent = monogram;
+            };
+            if (iconImg) {
+              iconImg.addEventListener("error", fallback);
+              if (iconImg.complete && iconImg.naturalWidth === 0) fallback();
+            }
+          }
+
+          const mediaBtn = card.querySelector(".card-media");
+          if (mediaBtn) {
+            const mediaImg = mediaBtn.querySelector("img");
+            const checkSize = () => {
+              if (mediaImg && (mediaImg.naturalWidth < 100 || mediaImg.naturalHeight < 80)) {
+                mediaBtn.remove();
+              }
+            };
+            if (mediaImg) {
+              mediaImg.addEventListener("load", checkSize);
+              mediaImg.addEventListener("error", () => mediaBtn.remove());
+              if (mediaImg.complete) {
+                if (mediaImg.naturalWidth === 0) mediaBtn.remove();
+                else checkSize();
+              }
+            }
+            let urls = [];
+            try {
+              const parsed = JSON.parse(mediaBtn.getAttribute("data-screenshots") || "[]");
+              if (Array.isArray(parsed)) urls = parsed.map(safeUrl).filter(Boolean);
+            } catch {}
+            const lbLabel = mediaBtn.getAttribute("data-lb-title") || "Preview";
+            mediaBtn.addEventListener("click", () => openLightbox(lbLabel, urls, 0, mediaBtn));
+          }
+
+          card.querySelectorAll("[data-copy], [data-copy-path]").forEach(wireCopyButton);
+
+          let fileNames = [];
+          try {
+            const parsed = JSON.parse(card.getAttribute("data-file-names") || "[]");
+            if (Array.isArray(parsed)) fileNames = parsed;
+          } catch {}
+
+          return {
+            node: card,
+            repo: card.getAttribute("data-repo") || "",
+            publishedMs: Number(card.getAttribute("data-published-ms")) || 0,
+            fileCount: Number(card.getAttribute("data-file-count")) || 0,
+            searchText: card.getAttribute("data-search") || "",
+            fileNames,
+            detailsEl: card.querySelector("details.files-details")
+          };
+        });
+
+        const noMatchMsg = el("span");
+        const noMatchPanel = el(
+          "div",
+          { className: "state-panel", hidden: true },
+          el("strong", { text: "No matches" }),
+          noMatchMsg
+        );
+        listEl.appendChild(noMatchPanel);
+
+        function applyFilterAndSort() {
+          const rawQuery = searchInput.value.trim();
+          const query = rawQuery.toLowerCase();
+          const sortBy = sortSelect.value;
+
+          const sorted = items.slice().sort((a, b) => {
+            if (sortBy === "name") return a.repo.localeCompare(b.repo, undefined, { sensitivity: "base" });
+            if (sortBy === "name-desc") return b.repo.localeCompare(a.repo, undefined, { sensitivity: "base" });
+            if (b.publishedMs !== a.publishedMs) return b.publishedMs - a.publishedMs;
+            return a.repo.localeCompare(b.repo, undefined, { sensitivity: "base" });
+          });
+
+          let visibleCount = 0;
+          let totalFiles = 0;
+          const frag = document.createDocumentFragment();
+          for (const item of sorted) {
+            const match = !query || item.searchText.includes(query);
+            item.node.hidden = !match;
+            if (item.detailsEl) {
+              item.detailsEl.open = Boolean(query && item.fileNames.some((n) => n.includes(query)));
+            }
+            if (match) {
+              visibleCount++;
+              totalFiles += item.fileCount;
+            }
+            frag.appendChild(item.node);
+          }
+          grid.appendChild(frag);
+
+          statusEl.textContent = `Showing ${visibleCount} of ${totalApps} ${totalApps === 1 ? "project" : "projects"} · ${totalFiles} ${totalFiles === 1 ? "file" : "files"}`;
+          if (visibleCount === 0) {
+            grid.hidden = true;
+            noMatchMsg.textContent = `Nothing matched "${rawQuery}". Try clearing the search box.`;
+            noMatchPanel.hidden = false;
+          } else {
+            noMatchPanel.hidden = true;
+            grid.hidden = false;
+          }
+        }
+
+        searchInput.addEventListener("input", applyFilterAndSort);
+        sortSelect.addEventListener("change", applyFilterAndSort);
+        if (searchInput.value.trim() || sortSelect.value !== "updated") {
+          applyFilterAndSort();
+        }
+        return true;
+      }
+
+      if (!hydrateSsr()) {
+        searchInput.addEventListener("input", render);
+        sortSelect.addEventListener("change", render);
+        loadApps();
+      }
     })();
   </script>
 </body>
