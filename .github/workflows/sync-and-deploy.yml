@@ -68,11 +68,16 @@ jobs:
             PAGE=$((PAGE + 1))
           done
 
-          mapfile -t REPOS < <(jq -r --argjson excl "$EXCLUDE_JSON" '
+          REPOS_LIST=$(jq -r --argjson excl "$EXCLUDE_JSON" '
             map(select(.fork == false and .private == false and (.name as $n | $excl | index($n) | not)))
             | sort_by(.name | ascii_downcase)
             | .[].name
           ' repos.tmp.json)
+          if [ -z "$REPOS_LIST" ]; then
+            echo "::error::Discovered 0 repos; aborting deploy."
+            exit 1
+          fi
+          mapfile -t REPOS <<< "$REPOS_LIST"
 
           echo "### xpsmoker.com Mirror Summary" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
@@ -107,7 +112,7 @@ jobs:
 
             if [ -z "$LATEST_TAG" ]; then
               echo "Skipping ${REPO} (no stable release with an .exe asset)"
-              echo "| \`${REPO}\` |{} — |{} 0 |{} Skipped (no .exe release) |{}" >> "$GITHUB_STEP_SUMMARY"
+              echo "| \`${REPO}\` | — | 0 | Skipped (no .exe release) |" >> "$GITHUB_STEP_SUMMARY"
               continue
             fi
 
@@ -143,7 +148,7 @@ jobs:
               NAME=$(echo "$FJSON" | jq -r '.name')
               SIZE=$(echo "$FJSON" | jq -r '.size')
               GH_URL=$(echo "$FJSON" | jq -r '.browser_download_url')
-              SIZE_MB=$(awk "BEGIN {printf \"\%.2f\", ${SIZE}/1048576}")
+              SIZE_MB=$(awk "BEGIN {printf \"%.2f\", ${SIZE}/1048576}")
               ENC_NAME=$(jq -rn --arg s "$NAME" '$s | @uri')
               ENC_TAG=$(jq -rn --arg s "$LATEST_TAG" '$s | @uri')
               FILE_PATH="dist/downloads/${REPO}/${LATEST_TAG}/${NAME}"
@@ -188,7 +193,7 @@ jobs:
 
             # Add /dl/<repo> shortcut when the latest release has a single mirrored .exe
             if [ "$FILE_COUNT" -eq 1 ] && [ -n "$PRIMARY_PATH" ]; then
-              echo "/dl/${REPO}${PRIMARY_PATH} 302" >> dist/_redirects
+              echo "/dl/${REPO} ${PRIMARY_PATH} 302" >> dist/_redirects
             fi
 
             jq --arg repo "$REPO" \
@@ -216,7 +221,7 @@ jobs:
                  storeId: $store
                }]' apps.tmp.json > apps.next.json && mv apps.next.json apps.tmp.json
 
-            echo "| \`${REPO}\` |{} \`${LATEST_TAG}\` | ${FILE_COUNT} |{} Mirrored${MIRRORED_COUNT}/${FILE_COUNT} |{}" >> "$GITHUB_STEP_SUMMARY"
+            echo "| \`${REPO}\` | \`${LATEST_TAG}\` | ${FILE_COUNT} \vert{} Mirrored${MIRRORED_COUNT}/${FILE_COUNT} \vert{}" >> "$GITHUB_STEP_SUMMARY"
           done
 
           mv apps.tmp.json dist/apps.json
@@ -272,7 +277,7 @@ jobs:
 
           TOKEN_RE = re.compile(
               r'<img\b[^>]*?\bsrc\s*=\s*(?:"([^"]+)"|\'([^\']+)\'|([^\s>"\']+))'
-              r'|!\[[^\]]*\]\(\s*(?:<([^>]+)>|{}([^\s\)]+))(?:\s+(?:"[^"]*"|\'[^\']*\'))?\s*\)',
+              r'|!\[[^\]]*\]\(\s*(?:<([^>]+)>\vert{}([^\s\)]+))(?:\s+(?:"[^"]*"|\'[^\']*\'))?\s*\)',
               re.I | re.S,
           )
           ASSET_URL_RE = re.compile(
