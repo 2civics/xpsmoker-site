@@ -871,7 +871,7 @@ jobs:
 
       - name: Check if content changed since last deploy
         id: cache_check
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .deploy-marker
           key: xpsmoker-deployed-${{ steps.fingerprint.outputs.hash }}
