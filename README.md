@@ -1,48 +1,115 @@
-# xpsmoker-site
+<div align="center">
+  <a href="https://xpsmoker.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/readme-header-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="docs/readme-header-light.svg" />
+      <img src="docs/readme-header-dark.svg" alt="XPsmoker.com — Direct, Verified Windows Tools" width="880" />
+    </picture>
+  </a>
 
-Source and deployment workflow for [xpsmoker.com](https://xpsmoker.com) (`www.xpsmoker.com`), hosted on Cloudflare Workers Static Assets.
+  <br /><br />
 
-Every run discovers public, non-fork `2civics` repositories, mirrors eligible `.exe` release assets, builds `/apps.json`, pulls screenshots from each repo's `README.md`, and deploys the generated `./dist` bundle to the `xpsmoker-site` Worker. Binaries aren't committed to this repo.
+  <a href="https://xpsmoker.com">
+    <img src="https://img.shields.io/badge/Visit-xpsmoker.com-0ea5e9?style=for-the-badge&labelColor=0f172a&logo=cloudflare&logoColor=38bdf8" alt="Live Site" />
+  </a>
+  <a href="https://github.com/2civics/xpsmoker-site/actions/workflows/sync-and-deploy.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/2civics/xpsmoker-site/sync-and-deploy.yml?style=for-the-badge&label=Deploy&labelColor=0f172a&color=0ea5e9&logo=githubactions&logoColor=38bdf8" alt="Sync & Deploy Status" />
+  </a>
+  <img src="https://img.shields.io/badge/Runtime-Cloudflare%20Workers-0284c7?style=for-the-badge&labelColor=0f172a&logo=cloudflareworkers&logoColor=38bdf8" alt="Cloudflare Workers" />
+  <img src="https://img.shields.io/badge/Binaries-Zero%20Committed-0284c7?style=for-the-badge&labelColor=0f172a" alt="No Committed Binaries" />
 
-## Layout
+  <p>
+    <sub>
+      Source and automated deployment workflow for <a href="https://xpsmoker.com"><strong>xpsmoker.com</strong></a> (<code>www.xpsmoker.com</code>), hosted on Cloudflare Workers Static Assets.
+    </sub>
+  </p>
+</div>
+
+---
+
+## How It Works
+
+Every run discovers public, non-fork `2civics` repositories, mirrors eligible `.exe` release assets, builds `/apps.json`, pulls screenshots from each repo's `README.md`, and deploys the generated `./dist` bundle to the `xpsmoker-site` Worker. Binaries are never committed to this repo.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Auto-Discovery Catalog</h3>
+      Scans public, non-fork <code>2civics</code> repos (excluding <code>EXCLUDE_JSON</code>, currently <code>["xpsmoker-site"]</code>) and features each repo's latest non-draft, non-prerelease release with at least one <code>.exe</code> asset.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Direct Binary Mirroring</h3>
+      Mirrors every non-draft <code>.exe</code> at or under <strong>25 MiB</strong> (<code>26214400</code> bytes) to <code>/downloads/&lt;repo&gt;/&lt;tag&gt;/&lt;file&gt;</code> so older URLs stay live. Larger files link straight to GitHub Releases.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Short Links &amp; Verification</h3>
+      Generates <code>/dl/&lt;repo&gt;</code> <code>302</code> redirects in <code>_redirects</code> when the latest stable release has a single mirrored <code>.exe</code>, with SHA-256 and PowerShell <code>Get-FileHash</code> copy helpers in the UI.
+    </td>
+    <td width="50%" valign="top">
+      <h3>README Screenshot Scraper</h3>
+      Extracts up to <strong>6 screenshots</strong> per repo from <code>README.md</code> for the lightbox gallery, automatically skipping badges, <code>.svg</code>, <code>.ico</code>, workflow icons, HTML comments, and code blocks.
+    </td>
+  </tr>
+</table>
+
+## Build & Deploy Pipeline
+
+```mermaid
+flowchart LR
+    A[2civics Public Repos]:::slate --> B[GitHub Actions<br/>sync-and-deploy.yml]:::cyan
+    B --> C[Mirror .exe <= 25 MiB]:::slate
+    B --> D[Build /apps.json & _redirects]:::slate
+    B --> E[Scrape README Screenshots]:::slate
+    C & D & E --> F[./dist Static Bundle]:::cyan
+    F --> G[Wrangler Deploy]:::slate
+    G --> H[xpsmoker.com]:::cyan
+
+    classDef slate fill:#0f172a,stroke:#334155,color:#f8fafc,stroke-width:1.5px;
+    classDef cyan fill:#082f49,stroke:#38bdf8,color:#e0f2fe,stroke-width:2px;
+```
+
+### Workflow Triggers
+
+| Trigger | When It Runs |
+| :--- | :--- |
+| **Push to `main`** | Changes touching `site/**`, `store-ids.json`, `wrangler.toml`, or `.github/workflows/sync-and-deploy.yml` *(README & `docs/` edits do not trigger a deploy)* |
+| **Manual Run** | **Actions → Sync GitHub Releases & Deploy → Run workflow** |
+| **Webhook** | `repository_dispatch` with event type `release-published` |
+| **Schedule** | Daily at `06:00 UTC` (`0 6 * * *`) |
+
+## Repository Layout
 
 | Path | Purpose |
 | :--- | :--- |
-| `site/index.html` | Static catalog frontend that renders `/apps.json` with search, sorting, screenshot lightbox, theme toggle, and SHA-256 / PowerShell `Get-FileHash` copy helpers. |
-| `site/icons/` | Optional app icons named after the repo (e.g., `MyApp.png`). Falls back to generated monograms if absent. |
+| `site/index.html` | Static catalog frontend rendering `/apps.json` with search, sorting, screenshot lightbox, theme toggle, and SHA-256 / PowerShell `Get-FileHash` copy helpers. |
+| `site/icons/` | Optional app icons named after the repo (e.g., `MyApp.png`). Falls back to generated monograms when absent. |
 | `store-ids.json` | Optional map of repo name to Microsoft Store ID for Store buttons. |
 | `wrangler.toml` | Cloudflare Workers config pointing `[assets]` at `./dist`. |
 | `.github/workflows/sync-and-deploy.yml` | Release sync, screenshot scraper, manifest builder, and Wrangler deploy job. |
+| `docs/` | Theme-aware SVG header banners used only by this README. |
 
-## How sync and deploy works
+## Common Updates
 
-The workflow runs on:
-- Pushes to `main` touching `site/**`, `store-ids.json`, `wrangler.toml`, or `.github/workflows/sync-and-deploy.yml` (edits to this README don't trigger a deploy)
-- Manual runs via **Actions → Sync GitHub Releases & Deploy → Run workflow**
-- `repository_dispatch` webhooks with event type `release-published`
-- Daily schedule at `06:00 UTC` (`0 6 * * *`)
-
-Mirror rules:
-- Scans public, non-fork repositories owned by `2civics`, skipping names listed in `EXCLUDE_JSON` (currently `["xpsmoker-site"]`).
-- Features the latest non-draft, non-prerelease release that has at least one `.exe` asset.
-- Mirrors every non-draft `.exe` at or under **25 MiB** (`26214400` bytes) to `/downloads/<repo>/<tag>/<file>` so older download URLs stay live. Larger files link straight to GitHub Releases.
-- Generates `/dl/<repo>` 302 redirects in `_redirects` when a repo's latest stable release contains a single mirrored `.exe`.
-- Extracts up to 6 screenshots from each repo's `README.md` (skips badges, `.svg`, `.ico`, workflow icons, HTML comments, and code blocks).
-
-## Common updates
-
+- **Update the frontend:** Edit `site/index.html` and push to `main`.
+- **Add a custom app icon:** Drop a file into `site/icons/` matching the repo name (case-insensitive) with a `.svg`, `.png`, `.webp`, `.ico`, `.jpg`, or `.jpeg` extension, then push to `main`.
+- **Skip a repo:** Add its name to `EXCLUDE_JSON` inside `.github/workflows/sync-and-deploy.yml`.
 - **Add a Microsoft Store link:** Add an entry to `store-ids.json` and push to `main`:
   ```json
   {
     "RepoName": "9XXXXXXXXXXX"
   }
   ```
-- **Add a custom app icon:** Drop a file in `site/icons/` matching the repo name (case-insensitive) with a `.svg`, `.png`, `.webp`, `.ico`, `.jpg`, or `.jpeg` extension, then push to `main`.
-- **Skip a repo:** Add its name to `EXCLUDE_JSON` inside `.github/workflows/sync-and-deploy.yml`.
-- **Update the frontend:** Edit `site/index.html` and push to `main`. Don't upload files manually in the Cloudflare dashboard—the next workflow run replaces the asset bundle from GitHub.
 
-## Required GitHub Actions secrets
+> [!IMPORTANT]
+> Don't upload files manually in the Cloudflare dashboard—the next workflow run replaces the entire `./dist` asset bundle from GitHub.
+
+## Required GitHub Actions Secrets
 
 Set under **Settings → Secrets and variables → Actions → Repository secrets**:
-- `CLOUDFLARE_ACCOUNT_ID` — 32-character Cloudflare account ID
-- `CLOUDFLARE_API_TOKEN` — API token with **Workers Scripts: Edit** permission (the *Edit Cloudflare Workers* preset covers this)
+
+| Secret | Value / Scope |
+| :--- | :--- |
+| `CLOUDFLARE_ACCOUNT_ID` | 32-character Cloudflare account ID |
+| `CLOUDFLARE_API_TOKEN` | API token with **Workers Scripts: Edit** permission *(covered by the **Edit Cloudflare Workers** preset)* |
