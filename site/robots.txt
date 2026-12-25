@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://xpsmoker.com/sitemap.xml
