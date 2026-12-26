@@ -20,8 +20,8 @@
   <meta property="og:description" content="A non-destructive Windows health check and 12-module repair GUI in PowerShell that audits BitLocker, Defender, SMART drive health, and 24-hour event logs before touching anything.">
   <meta property="og:url" content="https://xpsmoker.com/articles/security-audit-system-repair-studio">
   <meta property="og:image" content="https://xpsmoker.com/articles/img/security-audit-cover.jpg">
-  <meta property="og:image:width" content="1000">
-  <meta property="og:image:height" content="420">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
   <meta property="og:image:alt" content="Most Windows Repair Tools Wipe Your Logs Before You Even Read Them. I Built One That Doesn&#x27;t.">
   <meta property="article:published_time" content="2026-12-06T10:29:53Z">
   <meta property="article:author" content="Danny Wareham">
@@ -57,7 +57,7 @@
   "image": [
     "https://xpsmoker.com/articles/img/security-audit-cover.jpg"
   ],
-  "keywords": "powershell, windows, security, audit, opensource",
+  "keywords": "powershell, windows, security, opensource",
   "author": {
     "@type": "Person",
     "name": "Danny Wareham",
@@ -391,6 +391,7 @@
       display: block;
       width: 100%;
       height: auto;
+      aspect-ratio: 1000 / 420;
       max-height: 390px;
       object-fit: cover;
       transition: transform 0.2s ease;
@@ -891,7 +892,7 @@
 
       <article class="article-card">
         <button type="button" class="cover-btn" data-lightbox-src="/articles/img/security-audit-cover.jpg" data-lightbox-title="Most Windows Repair Tools Wipe Your Logs Before You Even Read Them. I Built One That Doesn&#x27;t." aria-label="Expand cover image">
-          <img src="/articles/img/security-audit-cover.jpg" alt="Most Windows Repair Tools Wipe Your Logs Before You Even Read Them. I Built One That Doesn&#x27;t." width="1000" height="420" loading="eager" referrerpolicy="no-referrer">
+          <img src="/articles/img/security-audit-cover.jpg" alt="Most Windows Repair Tools Wipe Your Logs Before You Even Read Them. I Built One That Doesn&#x27;t." width="1200" height="480" loading="eager" referrerpolicy="no-referrer">
           <span class="media-pill">Expand</span>
         </button>
 
@@ -977,6 +978,18 @@
           <p>There are no installers to sit through, no background services left running after you close it, and no extra frameworks to download. It works on Windows 10, Windows 11, and Windows Server, automatically matches your Windows Light or Dark mode theme, and runs cleanly from a single script.</p>
 
           <p>If you want to try it out, you can install it directly from the PowerShell Gallery:</p>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span>PowerShell</span>
+              <button type="button" class="btn btn-sm code-copy">Copy</button>
+            </div>
+            <pre><code class="language-powershell">Install-Script -Name Invoke-Win11SecurityAuditAndRepair -Scope CurrentUser</code></pre>
+          </div>
+
+          <p>If you want a clean Desktop icon that opens the window without leaving a black terminal box sitting behind it, you can generate a hidden shortcut in a couple of clicks using <a href="https://github.com/2civics/PowerShell-Desktop-Shortcut-Creator" target="_blank" rel="noopener noreferrer">PowerShell Desktop Shortcut Creator</a>.</p>
+
+          <p>You can grab the full source code and follow updates on GitHub at <a href="https://github.com/2civics/Security-Audit-System-Repair-Studio" target="_blank" rel="noopener noreferrer">https://github.com/2civics/Security-Audit-System-Repair-Studio</a>.</p>
         </div>
 
         <aside class="article-cta" aria-label="Downloads and discussion">
@@ -992,9 +1005,9 @@
       </article>
 
       <nav class="post-nav" aria-label="More articles">
-        <a class="post-nav-link" href="/articles/browser-notification-scareware">
+        <a class="post-nav-link" href="/articles/left-xfinity-for-verizon-fios-mid-split">
           <span class="post-nav-label">← Older</span>
-          <span class="post-nav-title">Microsoft Defender Said the PC Was Clean. The Screen Was Covered in Virus Alerts.</span>
+          <span class="post-nav-title">Why I Finally Left Xfinity for Verizon Fios After Waiting a Year for Mid-Split</span>
         </a>
         <a class="post-nav-link is-next" href="/articles/fios-xt8-brume-3-wifi-uploads">
           <span class="post-nav-label">Newer →</span>
