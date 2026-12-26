@@ -785,7 +785,11 @@ jobs:
                       f'</details>'
                   )
 
-              notes = app.get("notes").strip() if isinstance(app.get("notes"), str) else ""
+              raw_notes = app.get("notes") if isinstance(app.get("notes"), str) else ""
+              notes = "\n".join(
+                  line for line in raw_notes.splitlines()
+                  if "github.com/user-attachments/" not in line
+              ).strip()
               notes_html = ""
               if notes:
                   notes_html = (
