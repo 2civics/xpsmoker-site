@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d17">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6fb">
-  <meta name="description" content="Direct Windows utility downloads from 2civics, mirrored from GitHub Releases with SHA-256 verification.">
+  <meta name="description" content="Direct Windows utility downloads from 2civics and the official WareSoft Software archive (2003–2015), mirrored from GitHub Releases with SHA-256 verification.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://xpsmoker.com/">
   <title>XPsmoker.com | Direct, Verified Windows Tools</title>
@@ -16,7 +16,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="XPsmoker.com">
   <meta property="og:title" content="XPsmoker.com | Direct, Verified Windows Tools">
-  <meta property="og:description" content="Direct Windows utility downloads from 2civics, mirrored from GitHub Releases with SHA-256 verification.">
+  <meta property="og:description" content="Direct Windows utility downloads from 2civics and the official WareSoft Software archive (2003–2015), mirrored from GitHub Releases with SHA-256 verification.">
   <meta property="og:url" content="https://xpsmoker.com/">
   <meta property="og:image" content="https://xpsmoker.com/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
   <meta name="twitter:site" content="@2civicswaresoft">
   <meta name="twitter:creator" content="@2civicswaresoft">
   <meta name="twitter:title" content="XPsmoker.com | Direct, Verified Windows Tools">
-  <meta name="twitter:description" content="Direct Windows utility downloads from 2civics, mirrored from GitHub Releases with SHA-256 verification.">
+  <meta name="twitter:description" content="Direct Windows utility downloads from 2civics and the official WareSoft Software archive (2003–2015), mirrored from GitHub Releases with SHA-256 verification.">
   <meta name="twitter:image" content="https://xpsmoker.com/og-image.png">
   <meta name="twitter:image:alt" content="XPsmoker.com — Direct, verified Windows utility downloads">
 
@@ -39,13 +39,195 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Preferred Site Name for Google Search -->
+  <!-- Structured Data: Site, Author, Historical Brand & Archive -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "XPsmoker.com",
-    "url": "https://xpsmoker.com/"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://xpsmoker.com/#website",
+        "name": "XPsmoker.com",
+        "url": "https://xpsmoker.com/",
+        "description": "Direct Windows utility downloads from 2civics and the official archive of Danny Wareham's WareSoft Software (2003–2015). Former xp-smoker.com is no longer affiliated.",
+        "publisher": {
+          "@id": "https://xpsmoker.com/#waresoft"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://xpsmoker.com/#danny-wareham",
+        "name": "Danny Wareham",
+        "alternateName": "2civics",
+        "url": "https://xpsmoker.com/",
+        "sameAs": [
+          "https://github.com/2civics",
+          "https://www.gravatar.com/reallyxylophone1e91ac5c2a"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://xpsmoker.com/#waresoft",
+        "name": "WareSoft Software",
+        "url": "https://xpsmoker.com/#waresoft-archive",
+        "founder": {
+          "@id": "https://xpsmoker.com/#danny-wareham"
+        },
+        "foundingDate": "2003",
+        "dissolutionDate": "2015",
+        "description": "Historical Windows utility brand (2003–2015) founded by Danny Wareham. Unrelated to other businesses using the WareSoft name, and the former xp-smoker.com domain is no longer affiliated."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://xpsmoker.com/#xp-smoker-pro",
+        "name": "XP Smoker Pro",
+        "operatingSystem": "Windows XP",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Windows XP system tweaking, performance, and maintenance utility from WareSoft Software.",
+        "author": {
+          "@id": "https://xpsmoker.com/#danny-wareham"
+        },
+        "publisher": {
+          "@id": "https://xpsmoker.com/#waresoft"
+        },
+        "url": "https://xpsmoker.com/#archive-xp-smoker-pro"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://xpsmoker.com/#vista-smoker-pro",
+        "name": "Vista Smoker Pro",
+        "operatingSystem": "Windows Vista",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "System tuning and configuration utility built for Windows Vista.",
+        "author": {
+          "@id": "https://xpsmoker.com/#danny-wareham"
+        },
+        "publisher": {
+          "@id": "https://xpsmoker.com/#waresoft"
+        },
+        "url": "https://xpsmoker.com/#archive-vista-smoker-pro"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://xpsmoker.com/#7-smoker-pro",
+        "name": "7Smoker Pro",
+        "operatingSystem": "Windows 7",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "System optimization and configuration utility built for Windows 7.",
+        "author": {
+          "@id": "https://xpsmoker.com/#danny-wareham"
+        },
+        "publisher": {
+          "@id": "https://xpsmoker.com/#waresoft"
+        },
+        "url": "https://xpsmoker.com/#archive-7-smoker-pro"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://xpsmoker.com/#8-smoker-pro",
+        "name": "8Smoker Pro",
+        "operatingSystem": "Windows 8",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Windows 8 tuning and system customization utility from WareSoft Software.",
+        "author": {
+          "@id": "https://xpsmoker.com/#danny-wareham"
+        },
+        "publisher": {
+          "@id": "https://xpsmoker.com/#waresoft"
+        },
+        "url": "https://xpsmoker.com/#archive-8-smoker-pro"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://xpsmoker.com/#98-smoker",
+        "name": "98/ME Smoker",
+        "operatingSystem": "Windows 98",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Legacy system tweaking utility aimed at Windows 98 and Windows ME PCs.",
+        "author": {
+          "@id": "https://xpsmoker.com/#danny-wareham"
+        },
+        "publisher": {
+          "@id": "https://xpsmoker.com/#waresoft"
+        },
+        "url": "https://xpsmoker.com/#archive-98-smoker"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://xpsmoker.com/#registry-smoker",
+        "name": "Registry Smoker",
+        "operatingSystem": "Windows",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Windows registry cleanup and maintenance utility.",
+        "author": {
+          "@id": "https://xpsmoker.com/#danny-wareham"
+        },
+        "publisher": {
+          "@id": "https://xpsmoker.com/#waresoft"
+        },
+        "url": "https://xpsmoker.com/#archive-registry-smoker"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://xpsmoker.com/#xp-tcp-ip-repair",
+        "name": "XP TCP/IP Repair",
+        "operatingSystem": "Windows XP",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Network-stack repair and troubleshooting utility for Windows XP.",
+        "author": {
+          "@id": "https://xpsmoker.com/#danny-wareham"
+        },
+        "publisher": {
+          "@id": "https://xpsmoker.com/#waresoft"
+        },
+        "url": "https://xpsmoker.com/#archive-xp-tcp-ip-repair"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://xpsmoker.com/#refreshpc",
+        "name": "RefreshPC",
+        "operatingSystem": "Windows",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Routine Windows cleanup and system refresh utility.",
+        "author": {
+          "@id": "https://xpsmoker.com/#danny-wareham"
+        },
+        "publisher": {
+          "@id": "https://xpsmoker.com/#waresoft"
+        },
+        "url": "https://xpsmoker.com/#archive-refreshpc"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://xpsmoker.com/#bad-shortcut-killer",
+        "name": "Bad Shortcut Killer",
+        "operatingSystem": "Windows",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Utility for finding and removing broken Windows shortcuts.",
+        "author": {
+          "@id": "https://xpsmoker.com/#danny-wareham"
+        },
+        "publisher": {
+          "@id": "https://xpsmoker.com/#waresoft"
+        },
+        "url": "https://xpsmoker.com/#archive-bad-shortcut-killer"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://xpsmoker.com/#waresoft-sudoku",
+        "name": "WareSoft Sudoku",
+        "operatingSystem": "Windows",
+        "applicationCategory": "GameApplication",
+        "description": "Classic Windows Sudoku game from the WareSoft Software catalog.",
+        "author": {
+          "@id": "https://xpsmoker.com/#danny-wareham"
+        },
+        "publisher": {
+          "@id": "https://xpsmoker.com/#waresoft"
+        },
+        "url": "https://xpsmoker.com/#archive-waresoft-sudoku"
+      }
+    ]
   }
   </script>
 
@@ -933,6 +1115,223 @@
   }
 }
 
+    .file-row {
+      scroll-margin-top: 24px;
+    }
+
+    .file-row.is-highlighted {
+      background: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+      animation: row-pulse 2.2s ease-out;
+    }
+
+    .card.is-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-hover);
+      animation: card-pulse 2.2s ease-out;
+    }
+
+    .archive-item.is-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-hover);
+      animation: card-pulse 2.2s ease-out;
+    }
+
+    .file-product-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      line-height: 1.25;
+      margin-bottom: -2px;
+    }
+
+    .file-product-name {
+      font-size: 0.94rem;
+      font-weight: 650;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .file-product-name:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .file-product-detail-link {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .file-product-detail-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    @keyframes row-pulse {
+      0% { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+      100% { background: transparent; }
+    }
+
+    @keyframes card-pulse {
+      0% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 32%, transparent), var(--shadow-hover); }
+      100% { box-shadow: var(--shadow); }
+    }
+
+    .archive-section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 20px;
+    }
+
+    .archive-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .archive-note {
+      margin: 0 0 16px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+
+    .archive-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .archive-filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .archive-filter.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .archive-sync-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .archive-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-margin-top: 20px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .archive-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .archive-item:target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-hover);
+    }
+
+    .archive-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .archive-item h3 {
+      margin: 0;
+      font-size: 0.99rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .badge-os {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .archive-item p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .archive-file-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .archive-file-meta .hash-filename {
+      font-size: 0.74rem;
+    }
+
+    .archive-actions {
+      margin-top: auto;
+      padding-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .archive-item,
+      .card {
+        transition: none;
+      }
+      .file-row.is-highlighted,
+      .card.is-highlighted,
+      .archive-item.is-highlighted {
+        animation: none;
+      }
+    }
+
     @media (max-width: 600px) {
       .wrap { padding: 0 14px; }
       .brand-logo { width: min(100%, 228px); }
@@ -968,6 +1367,7 @@
         </div>
         <div class="header-actions">
           <a class="btn btn-sm" href="/articles/">Articles</a>
+          <a class="btn btn-sm" href="#waresoft-archive">Archive</a>
           <a class="btn btn-sm" href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a class="btn btn-sm" href="/apps.json">apps.json</a>
           <button type="button" class="btn btn-sm" id="theme-toggle">Light mode</button>
@@ -995,6 +1395,148 @@
 
     <div class="status-bar" id="status" aria-live="polite"><!-- STATUS_SSR_START -->Loading releases...<!-- STATUS_SSR_END --></div>
     <section id="app-list" aria-label="Available downloads"><!-- APPS_SSR_START --><!-- APPS_SSR_END --></section>
+
+    <section class="archive-section" id="waresoft-archive" aria-labelledby="archive-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="archive-heading">WareSoft Software Archive (2003–2015)</h2>
+          <p class="section-sub">Browse the 10 preserved installers by platform or category, then download or verify SHA-256 hashes from the catalog above.</p>
+        </div>
+        <div class="archive-head-actions">
+          <a class="btn btn-primary btn-sm" id="archive-jump-btn" href="#app-list">Jump to downloads</a>
+          <a class="btn btn-sm" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
+        </div>
+      </div>
+
+      <p class="archive-note">
+        <strong>XPsmoker.com</strong> is the official home of Danny Wareham’s original <strong>WareSoft Software</strong> releases (2003–2015).
+        The old <code>xp-smoker.com</code> domain is no longer affiliated with these files, and this archive is unrelated to other businesses using the WareSoft name.
+        <em>Superfast Shutdown</em> is intentionally excluded due to antivirus false positives.
+      </p>
+
+      <div class="archive-toolbar">
+        <div class="archive-filters" role="group" aria-label="Filter archived software by category">
+          <button type="button" class="btn btn-sm archive-filter is-active" data-filter="all" aria-pressed="true">All (10)</button>
+          <button type="button" class="btn btn-sm archive-filter" data-filter="tweaker" aria-pressed="false">OS Tweakers (5)</button>
+          <button type="button" class="btn btn-sm archive-filter" data-filter="utility" aria-pressed="false">Cleanup &amp; Repair (4)</button>
+          <button type="button" class="btn btn-sm archive-filter" data-filter="game" aria-pressed="false">Games (1)</button>
+        </div>
+        <span class="archive-sync-status" id="archive-sync-status" aria-live="polite">Original installers mirrored via GitHub Releases</span>
+      </div>
+
+      <div class="archive-grid" id="archive-grid">
+        <article class="archive-item" id="archive-xp-smoker-pro" data-category="tweaker" data-archive-key="xp-smoker-pro">
+          <div class="archive-item-head">
+            <h3>XP Smoker Pro</h3>
+            <span class="badge badge-os">Windows XP</span>
+          </div>
+          <p>Windows XP system tweaking, performance, and maintenance utility from WareSoft Software.</p>
+          <div class="archive-file-meta" hidden></div>
+          <div class="archive-actions">
+            <a class="btn btn-sm archive-gh-link" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
+          </div>
+        </article>
+        <article class="archive-item" id="archive-vista-smoker-pro" data-category="tweaker" data-archive-key="vista-smoker-pro">
+          <div class="archive-item-head">
+            <h3>Vista Smoker Pro</h3>
+            <span class="badge badge-os">Windows Vista</span>
+          </div>
+          <p>System tuning and configuration utility built for Windows Vista.</p>
+          <div class="archive-file-meta" hidden></div>
+          <div class="archive-actions">
+            <a class="btn btn-sm archive-gh-link" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
+          </div>
+        </article>
+        <article class="archive-item" id="archive-7-smoker-pro" data-category="tweaker" data-archive-key="7-smoker-pro">
+          <div class="archive-item-head">
+            <h3>7Smoker Pro</h3>
+            <span class="badge badge-os">Windows 7</span>
+          </div>
+          <p>System optimization and configuration utility built for Windows 7.</p>
+          <div class="archive-file-meta" hidden></div>
+          <div class="archive-actions">
+            <a class="btn btn-sm archive-gh-link" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
+          </div>
+        </article>
+        <article class="archive-item" id="archive-8-smoker-pro" data-category="tweaker" data-archive-key="8-smoker-pro">
+          <div class="archive-item-head">
+            <h3>8Smoker Pro</h3>
+            <span class="badge badge-os">Windows 8</span>
+          </div>
+          <p>Windows 8 tuning and system customization utility from WareSoft Software.</p>
+          <div class="archive-file-meta" hidden></div>
+          <div class="archive-actions">
+            <a class="btn btn-sm archive-gh-link" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
+          </div>
+        </article>
+        <article class="archive-item" id="archive-98-smoker" data-category="tweaker" data-archive-key="98-smoker">
+          <div class="archive-item-head">
+            <h3>98/ME Smoker</h3>
+            <span class="badge badge-os">Windows 98</span>
+          </div>
+          <p>Legacy system tweaking utility aimed at Windows 98 and Windows ME PCs.</p>
+          <div class="archive-file-meta" hidden></div>
+          <div class="archive-actions">
+            <a class="btn btn-sm archive-gh-link" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
+          </div>
+        </article>
+        <article class="archive-item" id="archive-registry-smoker" data-category="utility" data-archive-key="registry-smoker">
+          <div class="archive-item-head">
+            <h3>Registry Smoker</h3>
+            <span class="badge badge-os">Windows</span>
+          </div>
+          <p>Windows registry cleanup and maintenance utility.</p>
+          <div class="archive-file-meta" hidden></div>
+          <div class="archive-actions">
+            <a class="btn btn-sm archive-gh-link" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
+          </div>
+        </article>
+        <article class="archive-item" id="archive-xp-tcp-ip-repair" data-category="utility" data-archive-key="xp-tcp-ip-repair">
+          <div class="archive-item-head">
+            <h3>XP TCP/IP Repair</h3>
+            <span class="badge badge-os">Windows XP</span>
+          </div>
+          <p>Network-stack repair and troubleshooting utility for Windows XP.</p>
+          <div class="archive-file-meta" hidden></div>
+          <div class="archive-actions">
+            <a class="btn btn-sm archive-gh-link" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
+          </div>
+        </article>
+        <article class="archive-item" id="archive-refreshpc" data-category="utility" data-archive-key="refreshpc">
+          <div class="archive-item-head">
+            <h3>RefreshPC</h3>
+            <span class="badge badge-os">Windows</span>
+          </div>
+          <p>Routine Windows cleanup and system refresh utility.</p>
+          <div class="archive-file-meta" hidden></div>
+          <div class="archive-actions">
+            <a class="btn btn-sm archive-gh-link" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
+          </div>
+        </article>
+        <article class="archive-item" id="archive-bad-shortcut-killer" data-category="utility" data-archive-key="bad-shortcut-killer">
+          <div class="archive-item-head">
+            <h3>Bad Shortcut Killer</h3>
+            <span class="badge badge-os">Windows</span>
+          </div>
+          <p>Utility for finding and removing broken Windows shortcuts.</p>
+          <div class="archive-file-meta" hidden></div>
+          <div class="archive-actions">
+            <a class="btn btn-sm archive-gh-link" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
+          </div>
+        </article>
+        <article class="archive-item" id="archive-waresoft-sudoku" data-category="game" data-archive-key="waresoft-sudoku">
+          <div class="archive-item-head">
+            <h3>WareSoft Sudoku</h3>
+            <span class="badge badge-os">Windows</span>
+          </div>
+          <p>Classic Windows Sudoku game from the WareSoft Software catalog.</p>
+          <div class="archive-file-meta" hidden></div>
+          <div class="archive-actions">
+            <a class="btn btn-sm archive-gh-link" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -1002,6 +1544,7 @@
       <div style="display:flex; flex-direction:column; gap:2px;">
         <span>Binaries are synced automatically from <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">github.com/2civics</a> releases.</span>
         <span>Verify downloads locally with PowerShell <code>Get-FileHash</code>.</span>
+        <span>Official home of Danny Wareham’s WareSoft Software archive (2003–2015); the former <code>xp-smoker.com</code> domain is no longer affiliated.</span>
       </div>
       <a class="footer-author" href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer" title="Danny Wareham on Gravatar">
         <img src="https://www.gravatar.com/avatar/d45c53d2cf174279298ec9d2630962d77a8476533c724e600488c4a92b5840cd?s=64" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">
@@ -1050,6 +1593,7 @@
       const lbClose = document.getElementById("lb-close");
 
       let allApps = [];
+      let ssrItems = [];
       let lbState = { title: "", urls: [], index: 0, returnFocus: null };
 
       function getSavedTheme() {
@@ -1487,7 +2031,13 @@
         }
 
         if (isMulti) {
-          const fileMatch = Boolean(query && files.some((f) => String(f.name || "").toLowerCase().includes(query)));
+          const isArchiveRepo = String(app.repo || "").toLowerCase() === "waresoft-software-archive";
+          const fileMatch = Boolean(query && files.some((f) => {
+            if (String(f.name || "").toLowerCase().includes(query)) return true;
+            if (!isArchiveRepo) return false;
+            const meta = getArchiveMetaForFile(f.name);
+            return Boolean(meta && `${meta.title} ${meta.os}`.toLowerCase().includes(query));
+          }));
           const rows = files.map((file) => {
             const dlUrl = safeUrl(file.downloadUrl);
             const sizeText = formatSize(file.sizeMb);
@@ -1577,7 +2127,14 @@
         const filtered = allApps.filter((app) => {
           if (!query) return true;
           const files = normalizeFiles(app);
-          return [app.repo, app.description, app.version, ...files.map((f) => f.name)]
+          const isArchiveRepo = String(app.repo || "").toLowerCase() === "waresoft-software-archive";
+          const archiveTerms = isArchiveRepo
+            ? files.flatMap((f) => {
+                const meta = getArchiveMetaForFile(f.name);
+                return meta ? [meta.title, meta.os] : [];
+              })
+            : [];
+          return [app.repo, app.description, app.version, ...files.map((f) => f.name), ...archiveTerms]
             .filter(Boolean)
             .join(" ")
             .toLowerCase()
@@ -1622,6 +2179,7 @@
         }
 
         listEl.appendChild(el("div", { className: "grid" }, filtered.map((app) => renderCard(app, query))));
+        syncArchiveFromCatalog();
       }
 
       async function loadApps() {
@@ -1725,6 +2283,7 @@
             detailsEl: card.querySelector("details.files-details")
           };
         });
+        ssrItems = items;
 
         const noMatchMsg = el("span");
         const noMatchPanel = el(
@@ -1783,10 +2342,334 @@
         return true;
       }
 
+      const archiveSection = document.getElementById("waresoft-archive");
+      const archiveJumpBtn = document.getElementById("archive-jump-btn");
+      const archiveStatusEl = document.getElementById("archive-sync-status");
+      const archiveFilterBtns = archiveSection ? Array.from(archiveSection.querySelectorAll(".archive-filter")) : [];
+      const archiveItems = archiveSection ? Array.from(archiveSection.querySelectorAll(".archive-item")) : [];
+      const archiveMatches = new Map();
+      let archiveFilter = "all";
+
+      const ARCHIVE_MATCHERS = [
+        ["98-smoker", (n) => /98[-_.\s]*smoker/i.test(n)],
+        ["vista-smoker-pro", (n) => /vista[-_.\s]*smoker/i.test(n)],
+        ["7-smoker-pro", (n) => /(?:^|[^0-9])(?:win(?:dows)?[-_.\s]*)?7[-_.\s]*smoker/i.test(n)],
+        ["8-smoker-pro", (n) => !/98[-_.\s]*smoker/i.test(n) && /(?:^|[^0-9])(?:win(?:dows)?[-_.\s]*)?8[-_.\s]*smoker/i.test(n)],
+        ["xp-smoker-pro", (n) => /xp[-_.\s]*smoker/i.test(n)],
+        ["registry-smoker", (n) => /(?:registry|reg)[-_.\s]*smoker/i.test(n)],
+        ["xp-tcp-ip-repair", (n) => /(?:xp[-_.\s]*tcp|tcp[-_.\s]*ip)/i.test(n)],
+        ["refreshpc", (n) => /refresh[-_.\s]*pc/i.test(n)],
+        ["bad-shortcut-killer", (n) => /(?:bad[-_.\s]*shortcut|shortcut[-_.\s]*killer|(?:^|[^a-z])bsk(?:[-_.\s0-9]|setup|$))/i.test(n)],
+        ["waresoft-sudoku", (n) => /sudoku/i.test(n)]
+      ];
+
+      function prefersReducedMotion() {
+        return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+
+      function pulseElement(node) {
+        if (!node) return;
+        node.classList.remove("is-highlighted");
+        void node.offsetWidth;
+        node.classList.add("is-highlighted");
+        window.clearTimeout(node._hlTimer);
+        node._hlTimer = window.setTimeout(() => node.classList.remove("is-highlighted"), 2300);
+      }
+
+      function findArchiveCard() {
+        const cards = Array.from(listEl.querySelectorAll(".card"));
+        return cards.find((card) => {
+          const repo = (card.getAttribute("data-repo") || "").toLowerCase();
+          if (repo === "waresoft-software-archive") return true;
+          const title = (card.querySelector(".card-title")?.textContent || "").trim().toLowerCase();
+          return title.includes("waresoft-software-archive");
+        }) || null;
+      }
+
+      function getArchiveRows(card) {
+        return card ? Array.from(card.querySelectorAll(".file-row")) : [];
+      }
+
+      function findRowByFileName(card, fileName) {
+        const target = String(fileName || "").toLowerCase();
+        if (!target) return null;
+        return getArchiveRows(card).find((row) => {
+          const name = (row.querySelector(".hash-filename")?.textContent || "").trim().toLowerCase();
+          return name === target;
+        }) || null;
+      }
+
+      function matchKeyForFileName(fileName) {
+        const raw = String(fileName || "");
+        for (const [key, test] of ARCHIVE_MATCHERS) {
+          if (test(raw)) return key;
+        }
+        return "";
+      }
+
+      function getArchiveMetaForKey(key) {
+        if (!key || !archiveItems.length) return null;
+        const item = archiveItems.find((node) => node.getAttribute("data-archive-key") === key);
+        if (!item) return null;
+        return {
+          key,
+          itemId: item.id || "",
+          title: (item.querySelector("h3")?.textContent || "").trim(),
+          os: (item.querySelector(".badge-os")?.textContent || "").trim(),
+          desc: (item.querySelector("p")?.textContent || "").trim()
+        };
+      }
+
+      function getArchiveMetaForFile(fileName) {
+        return getArchiveMetaForKey(matchKeyForFileName(fileName));
+      }
+
+      function jumpToArchiveDescription(itemId) {
+        if (!itemId) return;
+        const target = document.getElementById(itemId);
+        if (!target) return;
+        if (target.hidden) applyArchiveFilter("all");
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", `#${itemId}`);
+        }
+        window.requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+          pulseElement(target);
+          const focusEl = target.querySelector("a[href], button");
+          if (focusEl && typeof focusEl.focus === "function") {
+            window.setTimeout(() => {
+              try { focusEl.focus({ preventScroll: true }); } catch { focusEl.focus(); }
+            }, prefersReducedMotion() ? 0 : 280);
+          }
+        });
+      }
+
+      function jumpToArchiveCatalog(fileName) {
+        let card = findArchiveCard();
+        if ((!card || card.hidden) && searchInput.value.trim()) {
+          searchInput.value = "";
+          searchInput.dispatchEvent(new Event("input"));
+          card = findArchiveCard();
+        }
+        if (!card) {
+          listEl.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+          return;
+        }
+        const details = card.querySelector("details.files-details") ||
+          Array.from(card.querySelectorAll("details")).find((d) => d.querySelector(".file-row"));
+        if (details) details.open = true;
+
+        const targetRow = fileName ? findRowByFileName(card, fileName) : null;
+        const scrollTarget = targetRow || card;
+        scrollTarget.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: targetRow ? "center" : "start" });
+        pulseElement(scrollTarget);
+
+        const focusEl = targetRow
+          ? (targetRow.querySelector("button, a[href]") || null)
+          : (details ? details.querySelector("summary") : card.querySelector("a[href]"));
+        if (focusEl && typeof focusEl.focus === "function") {
+          window.setTimeout(() => {
+            try { focusEl.focus({ preventScroll: true }); } catch { focusEl.focus(); }
+          }, prefersReducedMotion() ? 0 : 280);
+        }
+      }
+
+      function syncArchiveFromCatalog() {
+        if (!archiveSection || !archiveItems.length) return;
+        const card = findArchiveCard();
+        if (!card) return;
+
+        const cardActions = card.querySelector(".actions");
+        if (cardActions && !cardActions.querySelector("[data-archive-overview-link]")) {
+          cardActions.appendChild(
+            el("a", {
+              className: "btn",
+              href: "#waresoft-archive",
+              "data-archive-overview-link": "true",
+              text: "App descriptions"
+            })
+          );
+        }
+
+        const rows = getArchiveRows(card);
+        if (!rows.length) return;
+
+        const usedRows = new Set();
+        const ssrSearchExtras = [];
+        archiveMatches.clear();
+        for (const row of rows) {
+          const name = (row.querySelector(".hash-filename")?.textContent || "").trim();
+          const key = matchKeyForFileName(name);
+          if (!key || archiveMatches.has(key) || usedRows.has(row)) continue;
+
+          const meta = getArchiveMetaForKey(key);
+          row.setAttribute("data-archive-key", key);
+          if (meta && meta.title) {
+            ssrSearchExtras.push(meta.title.toLowerCase());
+            if (meta.os) ssrSearchExtras.push(meta.os.toLowerCase());
+            if (!row.querySelector(".file-product-line")) {
+              const productLink = el("a", {
+                className: "file-product-name",
+                href: meta.itemId ? `#${meta.itemId}` : "#waresoft-archive",
+                title: meta.desc || meta.title,
+                text: meta.title
+              });
+              const detailLink = el("a", {
+                className: "file-product-detail-link",
+                href: meta.itemId ? `#${meta.itemId}` : "#waresoft-archive",
+                "aria-label": `Jump to description for ${meta.title}`,
+                text: "Details \u2193"
+              });
+              if (meta.itemId) {
+                const onProductClick = (e) => {
+                  e.preventDefault();
+                  jumpToArchiveDescription(meta.itemId);
+                };
+                productLink.addEventListener("click", onProductClick);
+                detailLink.addEventListener("click", onProductClick);
+              }
+              const productLine = el(
+                "div",
+                { className: "file-product-line" },
+                productLink,
+                meta.os ? el("span", { className: "badge badge-os", text: meta.os }) : null,
+                detailLink
+              );
+              row.insertBefore(productLine, row.firstChild);
+            }
+          }
+
+          const dlLink =
+            row.querySelector("a.btn-primary[href]") ||
+            row.querySelector("a[download][href]") ||
+            row.querySelector("a[href]");
+          const sizeText = (row.querySelector(".file-size")?.textContent || "").trim();
+          const badgeEl = row.querySelector(".file-meta .badge") || row.querySelector(".badge:not(.badge-os)");
+          const isMirrored = Boolean(
+            (dlLink && dlLink.hasAttribute("download")) ||
+            (badgeEl && /mirrored/i.test(badgeEl.textContent || ""))
+          );
+          const hasHash = Boolean(row.querySelector(".hash-value"));
+
+          usedRows.add(row);
+          archiveMatches.set(key, {
+            name,
+            href: dlLink ? safeUrl(dlLink.getAttribute("href") || dlLink.href) : "",
+            isMirrored,
+            sizeText,
+            hasHash
+          });
+        }
+
+        if (ssrSearchExtras.length && ssrItems.length) {
+          const ssrItem = ssrItems.find((it) => it.node === card);
+          if (ssrItem) {
+            for (const term of ssrSearchExtras) {
+              if (!ssrItem.searchText.includes(term)) ssrItem.searchText += ` ${term}`;
+              if (!ssrItem.fileNames.includes(term)) ssrItem.fileNames.push(term);
+            }
+          }
+        }
+
+        let linkedCount = 0;
+        for (const item of archiveItems) {
+          const key = item.getAttribute("data-archive-key") || "";
+          const info = archiveMatches.get(key);
+          const metaEl = item.querySelector(".archive-file-meta");
+          const actionsEl = item.querySelector(".archive-actions");
+          if (!info || !actionsEl) continue;
+
+          linkedCount++;
+          if (metaEl) {
+            metaEl.textContent = "";
+            if (info.name) metaEl.appendChild(el("span", { className: "hash-filename", text: info.name }));
+            if (info.sizeText) metaEl.appendChild(el("span", { className: "file-size", text: info.sizeText }));
+            metaEl.appendChild(
+              el("span", {
+                className: info.isMirrored ? "badge badge-ok" : "badge badge-warn",
+                text: info.isMirrored ? "Mirrored" : "GitHub"
+              })
+            );
+            metaEl.hidden = false;
+          }
+
+          actionsEl.textContent = "";
+          if (info.href) {
+            actionsEl.appendChild(
+              el("a", {
+                className: "btn btn-primary btn-sm",
+                href: info.href,
+                download: info.isMirrored ? "" : false,
+                rel: "noopener noreferrer",
+                text: info.sizeText ? `Download (${info.sizeText})` : "Download"
+              })
+            );
+          }
+          const jumpBtn = el("button", {
+            type: "button",
+            className: "btn btn-sm",
+            text: info.hasHash ? "Show hash" : "Show in catalog"
+          });
+          jumpBtn.addEventListener("click", () => jumpToArchiveCatalog(info.name));
+          actionsEl.appendChild(jumpBtn);
+        }
+
+        if (archiveStatusEl && linkedCount > 0) {
+          archiveStatusEl.textContent = `${linkedCount} / ${archiveItems.length} linked to live downloads above`;
+        }
+      }
+
+      function applyArchiveFilter(nextFilter) {
+        archiveFilter = nextFilter || "all";
+        for (const btn of archiveFilterBtns) {
+          const active = btn.getAttribute("data-filter") === archiveFilter;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        for (const item of archiveItems) {
+          const cat = item.getAttribute("data-category") || "";
+          item.hidden = archiveFilter !== "all" && cat !== archiveFilter;
+        }
+      }
+
+      function revealArchiveHashTarget() {
+        const hash = window.location.hash;
+        if (!hash || hash.length < 2) return;
+        let target = null;
+        try {
+          target = document.getElementById(decodeURIComponent(hash.slice(1)));
+        } catch {
+          return;
+        }
+        if (target && target.classList.contains("archive-item") && target.hidden) {
+          applyArchiveFilter("all");
+          window.requestAnimationFrame(() => target.scrollIntoView({ behavior: "auto", block: "start" }));
+        }
+      }
+
+      if (archiveSection) {
+        archiveFilterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => applyArchiveFilter(btn.getAttribute("data-filter") || "all"));
+        });
+        if (archiveJumpBtn) {
+          archiveJumpBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            jumpToArchiveCatalog("");
+          });
+        }
+        window.addEventListener("hashchange", revealArchiveHashTarget);
+        revealArchiveHashTarget();
+      }
+
       if (!hydrateSsr()) {
         searchInput.addEventListener("input", render);
         sortSelect.addEventListener("change", render);
         loadApps();
+      } else {
+        syncArchiveFromCatalog();
+        if (searchInput.value.trim()) {
+          searchInput.dispatchEvent(new Event("input"));
+        }
       }
     })();
   </script>
