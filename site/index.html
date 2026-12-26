@@ -836,6 +836,103 @@
       border: 1px solid var(--border);
     }
 
+.articles-section {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 20px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.section-sub {
+  margin: 3px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.article-teaser {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+.article-teaser-thumb {
+  display: block;
+  aspect-ratio: 1000 / 420;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.article-teaser-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.article-teaser-thumb:hover img {
+  transform: scale(1.02);
+}
+
+.article-teaser-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.article-teaser-body .actions {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.badge-tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+@media (min-width: 760px) {
+  .article-teaser:only-child {
+    display: grid;
+    grid-template-columns: minmax(280px, 44%) 1fr;
+  }
+
+  .article-teaser:only-child .article-teaser-thumb {
+    aspect-ratio: auto;
+    height: 100%;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+}
+
     @media (max-width: 600px) {
       .wrap { padding: 0 14px; }
       .brand-logo { width: min(100%, 228px); }
@@ -870,6 +967,7 @@
           <p>Windows utilities from 2civics, mirrored directly from GitHub Releases with SHA-256 verification.</p>
         </div>
         <div class="header-actions">
+          <a class="btn btn-sm" href="/articles/">Articles</a>
           <a class="btn btn-sm" href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a class="btn btn-sm" href="/apps.json">apps.json</a>
           <button type="button" class="btn btn-sm" id="theme-toggle">Light mode</button>

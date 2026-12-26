@@ -1,0 +1,1239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d17">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6fb">
+  <meta name="description" content="Articles and write-ups from Danny Wareham on building, packaging, and code-signing Windows utilities from XPsmoker.com.">
+  <meta name="author" content="Danny Wareham">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://xpsmoker.com/articles/">
+  <title>Articles &amp; Write-Ups | XPsmoker.com</title>
+
+  <!-- Open Graph (Facebook, LinkedIn, Discord, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="XPsmoker.com">
+  <meta property="og:title" content="Articles &amp; Write-Ups | XPsmoker.com">
+  <meta property="og:description" content="Articles and write-ups from Danny Wareham on building, packaging, and code-signing Windows utilities from XPsmoker.com.">
+  <meta property="og:url" content="https://xpsmoker.com/articles/">
+  <meta property="og:image" content="https://xpsmoker.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="XPsmoker.com — Articles and write-ups on Windows utilities">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@2civicswaresoft">
+  <meta name="twitter:creator" content="@2civicswaresoft">
+  <meta name="twitter:title" content="Articles &amp; Write-Ups | XPsmoker.com">
+  <meta name="twitter:description" content="Articles and write-ups from Danny Wareham on building, packaging, and code-signing Windows utilities from XPsmoker.com.">
+  <meta name="twitter:image" content="https://xpsmoker.com/og-image.png">
+  <meta name="twitter:image:alt" content="XPsmoker.com — Articles and write-ups on Windows utilities">
+
+  <!-- Favicons (root-relative so they resolve cleanly from /articles/) -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Articles & Write-Ups | XPsmoker.com",
+    "description": "Articles and write-ups from Danny Wareham on building, packaging, and code-signing Windows utilities.",
+    "url": "https://xpsmoker.com/articles/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "XPsmoker.com",
+      "url": "https://xpsmoker.com/"
+    }
+  }
+  </script>
+
+  <!-- Prevent theme flash when navigating between pages -->
+  <script>
+    try {
+      const saved = localStorage.getItem("xpsmoker-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch {}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080d17;
+      --surface: #111827;
+      --surface-2: #0b1220;
+      --surface-hover: #151e30;
+      --border: #202e44;
+      --border-strong: #324968;
+      --text: #edf2f9;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-ink: #05131f;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --glow: rgba(56, 189, 248, 0.13);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.38);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f3f6fb;
+        --surface: #ffffff;
+        --surface-2: #f7f9fc;
+        --surface-hover: #fbfdff;
+        --border: #d7e0ec;
+        --border-strong: #b0c1d6;
+        --text: #0f172a;
+        --muted: #4b5d76;
+        --accent: #0284c7;
+        --accent-hover: #0369a1;
+        --accent-ink: #ffffff;
+        --accent-soft: rgba(2, 132, 199, 0.1);
+        --glow: rgba(2, 132, 199, 0.08);
+        --ok: #15803d;
+        --ok-soft: rgba(21, 128, 61, 0.1);
+        --warn: #b45309;
+        --warn-soft: rgba(180, 83, 9, 0.1);
+        --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+        --shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.1);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f7f9fc;
+      --surface-hover: #fbfdff;
+      --border: #d7e0ec;
+      --border-strong: #b0c1d6;
+      --text: #0f172a;
+      --muted: #4b5d76;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --glow: rgba(2, 132, 199, 0.08);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.1);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.1);
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 360px at 18% -60px, var(--glow), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .wrap {
+      width: min(100%, 1120px);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 24px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-link {
+      display: inline-block;
+      line-height: 0;
+      border-radius: 10px;
+    }
+
+    .brand-link:hover { text-decoration: none; }
+
+    .brand-logo {
+      display: block;
+      width: min(100%, 248px);
+      height: auto;
+    }
+
+    .brand-logo .bl-tile {
+      fill: url(#brand-tile-grad);
+      stroke: color-mix(in srgb, var(--accent) 44%, var(--border-strong));
+      stroke-width: 1.25;
+    }
+
+    .brand-logo .bl-stop-1 {
+      stop-color: var(--accent);
+      stop-opacity: 0.22;
+    }
+
+    .brand-logo .bl-stop-2 {
+      stop-color: var(--accent);
+      stop-opacity: 0.06;
+    }
+
+    :root[data-theme="light"] .brand-logo .bl-stop-1 { stop-opacity: 0.16; }
+    :root[data-theme="light"] .brand-logo .bl-stop-2 { stop-opacity: 0.04; }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) .brand-logo .bl-stop-1 { stop-opacity: 0.16; }
+      :root:not([data-theme="dark"]) .brand-logo .bl-stop-2 { stop-opacity: 0.04; }
+    }
+
+    .brand-logo .bl-x-back {
+      stroke: var(--text);
+      stroke-opacity: 0.88;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+    }
+
+    .brand-logo .bl-x-boost {
+      stroke: var(--accent);
+      stroke-width: 3.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-logo .bl-word {
+      font-family: var(--sans);
+      fill: var(--text);
+    }
+
+    .brand-logo .bl-xp { fill: var(--accent); }
+    .brand-logo .bl-tld { fill: var(--muted); }
+
+    .page-title {
+      margin: 12px 0 0;
+      font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 62ch;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-pill strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 52px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    input[type="search"],
+    select {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font: inherit;
+      font-size: 0.94rem;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    input[type="search"]:hover,
+    select:hover {
+      border-color: var(--border-strong);
+    }
+
+    .filter-box,
+    .sort-box { flex: 0 0 auto; }
+    .filter-box select { width: auto; min-width: 160px; }
+    .sort-box select { width: auto; min-width: 175px; }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      min-width: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .article-thumb {
+      display: block;
+      aspect-ratio: 1000 / 420;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .article-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.2s ease;
+    }
+
+    .article-thumb:hover img {
+      transform: scale(1.02);
+    }
+
+    .article-card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .meta-line {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.16rem;
+      line-height: 1.28;
+      letter-spacing: -0.016em;
+      overflow-wrap: anywhere;
+    }
+
+    .card-title a { color: var(--text); }
+    .card-title a:hover { color: var(--accent); text-decoration: none; }
+
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.52;
+      overflow-wrap: anywhere;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+
+    .btn-active {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      color: var(--accent);
+    }
+
+    .state-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 22px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .state-panel strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    @media (min-width: 760px) {
+      .article-card:only-child {
+        display: grid;
+        grid-template-columns: minmax(300px, 46%) 1fr;
+      }
+
+      .article-card:only-child .article-thumb {
+        aspect-ratio: auto;
+        height: 100%;
+        border-bottom: 0;
+        border-right: 1px solid var(--border);
+      }
+
+      .article-card:only-child .article-card-body {
+        padding: 24px 26px;
+      }
+
+      .article-card:only-child .card-title {
+        font-size: 1.32rem;
+      }
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 26px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 500;
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .footer-author:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .footer-author img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: block;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 0 14px; }
+      .brand-logo { width: min(100%, 214px); }
+      .article-card-body { padding: 15px 16px 17px; }
+      .filter-box,
+      .sort-box { flex: 1 1 100%; }
+      .filter-box select,
+      .sort-box select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="header-inner">
+        <div class="brand">
+          <a class="brand-link" href="/" aria-label="XPsmoker.com home">
+            <svg class="brand-logo" viewBox="0 0 268 46" width="268" height="46" preserveAspectRatio="xMinYMid meet" role="img" aria-labelledby="brand-logo-title">
+              <title id="brand-logo-title">XPsmoker.com</title>
+              <defs>
+                <linearGradient id="brand-tile-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" class="bl-stop-1" />
+                  <stop offset="100%" class="bl-stop-2" />
+                </linearGradient>
+              </defs>
+              <rect class="bl-tile" x="2" y="2" width="42" height="42" rx="11" />
+              <line class="bl-x-back" x1="14" y1="14" x2="32" y2="32" />
+              <path class="bl-x-boost" fill="none" d="M14 32 L31.2 14.8 M24.8 14 H32 V21.2" />
+              <text class="bl-word" x="56" y="32.5" font-size="27" font-weight="700" letter-spacing="-0.8">
+                <tspan class="bl-xp" font-weight="800">XP</tspan><tspan>smoker</tspan><tspan class="bl-tld" font-size="19.5" font-weight="500" dx="0.5">.com</tspan>
+              </text>
+            </svg>
+          </a>
+          <h1 class="page-title">Articles &amp; Write-Ups</h1>
+          <p>Notes on building, packaging, and code-signing Windows utilities from XPsmoker.com.</p>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-sm" href="/">Downloads</a>
+          <a class="btn btn-sm btn-active" href="/articles/" aria-current="page">Articles</a>
+          <a class="btn btn-sm" href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-sm" href="/apps.json">apps.json</a>
+          <button type="button" class="btn btn-sm" id="theme-toggle">Light mode</button>
+        </div>
+      </div>
+      <div class="stats-row" id="stats-row" aria-label="Articles summary">
+        <span class="stat-pill"><strong>8</strong> articles</span>
+        <span class="stat-pill"><strong>16</strong> topics</span>
+        <span class="stat-pill">Latest <strong>Dec 20, 2026</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="toolbar" aria-label="Filter and sort articles">
+      <div class="search-box">
+        <label class="sr-only" for="search-input">Search articles, descriptions, or tags</label>
+        <input type="search" id="search-input" placeholder="Search titles, summaries, or #tags... (press /)" autocomplete="off">
+      </div>
+      <div class="filter-box">
+        <label class="sr-only" for="tag-select">Filter by topic</label>
+        <select id="tag-select">
+          <option value="">All topics</option>
+        </select>
+      </div>
+      <div class="sort-box">
+        <label class="sr-only" for="sort-select">Sort articles</label>
+        <select id="sort-select">
+          <option value="newest">Sort: Newest first</option>
+          <option value="oldest">Sort: Oldest first</option>
+          <option value="title">Sort: Title (A–Z)</option>
+          <option value="title-desc">Sort: Title (Z–A)</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="status-bar" id="status" aria-live="polite">Showing 8 of 8 articles</div>
+
+    <section aria-label="Published articles">
+      <div class="grid" id="articles-grid">
+
+        <!-- Article 1: pwshhost-studio -->
+        <article class="card article-card">
+          <a class="article-thumb" href="/articles/pwshhost-studio">
+            <img
+              src="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ftzft0pkgd6bg45ycrcpm.jpeg"
+              alt="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps"
+              width="1000"
+              height="420"
+              loading="eager"
+              referrerpolicy="no-referrer">
+          </a>
+          <div class="article-card-body">
+            <div class="meta-line">
+              <time datetime="2026-12-20T10:58:14Z">Dec 20, 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>5 min read</span>
+            </div>
+            <h2 class="card-title">
+              <a href="/articles/pwshhost-studio">Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps</a>
+            </h2>
+            <p class="desc">I got tired of losing everyday Windows users at &quot;open a terminal,&quot; so I built a local desktop tool that turns PowerShell scripts into .exe launchers and per-user installers.</p>
+            <div class="badges" aria-label="Tags">
+              <span class="badge badge-tag">#powershell</span>
+              <span class="badge badge-tag">#windows</span>
+              <span class="badge badge-tag">#opensource</span>
+              <span class="badge badge-tag">#productivity</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="/articles/pwshhost-studio">Read article</a>
+              <a class="btn btn-sm" href="https://dev.to/2civics/why-i-built-pwshhost-studio-to-turn-powershell-scripts-into-regular-windows-apps-4p79" target="_blank" rel="noopener noreferrer">DEV</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 2: router-dns-dashboard -->
+        <article class="card article-card">
+          <a class="article-thumb" href="/articles/router-dns-dashboard">
+            <img
+              src="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyvy2evuu3ivtdzwtnq7u.jpeg"
+              alt="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why"
+              width="1000"
+              height="420"
+              loading="eager"
+              referrerpolicy="no-referrer">
+          </a>
+          <div class="article-card-body">
+            <div class="meta-line">
+              <time datetime="2026-12-12T21:48:06Z">Dec 12, 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>3 min read</span>
+            </div>
+            <h2 class="card-title">
+              <a href="/articles/router-dns-dashboard">Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why</a>
+            </h2>
+            <p class="desc">Switching to a GL.iNet Brume 3 caused my AdGuard Private DNS hits to drop. Turned out local caching was doing the heavy lifting, so I built a free Windows dashboard to see the real numbers.</p>
+            <div class="badges" aria-label="Tags">
+              <span class="badge badge-tag">#networking</span>
+              <span class="badge badge-tag">#powershell</span>
+              <span class="badge badge-tag">#opensource</span>
+              <span class="badge badge-tag">#windows</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="/articles/router-dns-dashboard">Read article</a>
+              <a class="btn btn-sm" href="https://dev.to/2civics/why-my-dns-queries-dropped-after-switching-routers-and-the-dashboard-i-built-to-see-why-4igg" target="_blank" rel="noopener noreferrer">DEV</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 3: waresoft-software-archive -->
+        <article class="card article-card">
+          <a class="article-thumb" href="/articles/waresoft-software-archive">
+            <img
+              src="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fi0xk1jwh3ehheju6qcex.jpeg"
+              alt="For Nostalgia and Retro Computing: Archiving 11 Classic WareSoft Software Titles on GitHub"
+              width="1000"
+              height="420"
+              loading="lazy"
+              referrerpolicy="no-referrer">
+          </a>
+          <div class="article-card-body">
+            <div class="meta-line">
+              <time datetime="2026-12-08T14:46:53Z">Dec 8, 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>3 min read</span>
+            </div>
+            <h2 class="card-title">
+              <a href="/articles/waresoft-software-archive">For Nostalgia and Retro Computing: Archiving 11 Classic WareSoft Software Titles on GitHub</a>
+            </h2>
+            <p class="desc">Digging through old backups, finding my original Authenticode-signed installers from 2003–2015, and preserving them for retro PC enthusiasts and nostalgia.</p>
+            <div class="badges" aria-label="Tags">
+              <span class="badge badge-tag">#retrocomputing</span>
+              <span class="badge badge-tag">#windows</span>
+              <span class="badge badge-tag">#history</span>
+              <span class="badge badge-tag">#nostalgia</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="/articles/waresoft-software-archive">Read article</a>
+              <a class="btn btn-sm" href="https://dev.to/2civics/for-nostalgia-and-retro-computing-archiving-11-classic-waresoft-software-titles-on-github-1gme" target="_blank" rel="noopener noreferrer">DEV</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 4: windows-fix-studio -->
+        <article class="card article-card">
+          <a class="article-thumb" href="/articles/windows-fix-studio">
+            <img
+              src="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhikuj9581xpeg3v4i3c1.jpg"
+              alt="I Built a Free Windows Repair &amp; Troubleshooting Tool in One PowerShell Script"
+              width="1000"
+              height="420"
+              loading="lazy"
+              referrerpolicy="no-referrer">
+          </a>
+          <div class="article-card-body">
+            <div class="meta-line">
+              <time datetime="2026-12-08T09:37:24Z">Dec 8, 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>4 min read</span>
+            </div>
+            <h2 class="card-title">
+              <a href="/articles/windows-fix-studio">I Built a Free Windows Repair &amp; Troubleshooting Tool in One PowerShell Script</a>
+            </h2>
+            <p class="desc">A zero-dependency PowerShell desktop app for Windows 10 and 11 with live system health stats, automated DISM &amp; SFC repair, and 58 troubleshooting commands.</p>
+            <div class="badges" aria-label="Tags">
+              <span class="badge badge-tag">#powershell</span>
+              <span class="badge badge-tag">#windows</span>
+              <span class="badge badge-tag">#opensource</span>
+              <span class="badge badge-tag">#productivity</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="/articles/windows-fix-studio">Read article</a>
+              <a class="btn btn-sm" href="https://dev.to/2civics/i-built-a-free-windows-repair-troubleshooting-tool-in-one-powershell-script-32j2" target="_blank" rel="noopener noreferrer">DEV</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 5: fios-xt8-brume-3-wifi-uploads -->
+        <article class="card article-card">
+          <a class="article-thumb" href="/articles/fios-xt8-brume-3-wifi-uploads">
+            <img
+              src="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frqvuwi4orqwn88270zwq.jpg"
+              alt="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3"
+              width="1000"
+              height="420"
+              loading="lazy"
+              referrerpolicy="no-referrer">
+          </a>
+          <div class="article-card-body">
+            <div class="meta-line">
+              <time datetime="2026-12-06T21:28:31Z">Dec 6, 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>4 min read</span>
+            </div>
+            <h2 class="card-title">
+              <a href="/articles/fios-xt8-brume-3-wifi-uploads">Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3</a>
+            </h2>
+            <p class="desc">After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber, wireless uploads hit a wall on an ASUS ZenWiFi XT8 v2 until moving routing to a GL.iNet Brume 3 (GL-MT5000).</p>
+            <div class="badges" aria-label="Tags">
+              <span class="badge badge-tag">#networking</span>
+              <span class="badge badge-tag">#homelab</span>
+              <span class="badge badge-tag">#openwrt</span>
+              <span class="badge badge-tag">#wifi</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="/articles/fios-xt8-brume-3-wifi-uploads">Read article</a>
+              <a class="btn btn-sm" href="https://dev.to/2civics/fixing-slow-wi-fi-upload-speeds-on-verizon-fios-with-an-asus-zenwifi-xt8-v2-and-glinet-brume-3-1lma" target="_blank" rel="noopener noreferrer">DEV</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 6: browser-notification-scareware -->
+        <article class="card article-card">
+          <a class="article-thumb" href="/articles/browser-notification-scareware">
+            <img
+              src="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxy31x1xbxh6f2pbhpc2a.jpg"
+              alt="Microsoft Defender Said the PC Was Clean. The Screen Was Covered in &quot;Virus&quot; Alerts."
+              width="1000"
+              height="420"
+              loading="lazy"
+              referrerpolicy="no-referrer">
+          </a>
+          <div class="article-card-body">
+            <div class="meta-line">
+              <time datetime="2026-12-04T14:28:54Z">Dec 4, 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>3 min read</span>
+            </div>
+            <h2 class="card-title">
+              <a href="/articles/browser-notification-scareware">Microsoft Defender Said the PC Was Clean. The Screen Was Covered in &quot;Virus&quot; Alerts.</a>
+            </h2>
+            <p class="desc">How fake &quot;virus alert&quot; pop-ups flooded a clean Windows 10 PC via browser Web Push notifications — and how to turn them off across Chrome, Edge, Brave, and Firefox.</p>
+            <div class="badges" aria-label="Tags">
+              <span class="badge badge-tag">#windows</span>
+              <span class="badge badge-tag">#security</span>
+              <span class="badge badge-tag">#browser</span>
+              <span class="badge badge-tag">#techsupport</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="/articles/browser-notification-scareware">Read article</a>
+              <a class="btn btn-sm" href="https://dev.to/2civics/microsoft-defender-said-the-pc-was-clean-the-screen-was-covered-in-virus-alerts-153g" target="_blank" rel="noopener noreferrer">DEV</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 7: releasepulse -->
+        <article class="card article-card">
+          <a class="article-thumb" href="/articles/releasepulse">
+            <img
+              src="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fan7c8c2j9sc8216l56z9.jpg"
+              alt="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard"
+              width="1000"
+              height="420"
+              loading="lazy"
+              referrerpolicy="no-referrer">
+          </a>
+          <div class="article-card-body">
+            <div class="meta-line">
+              <time datetime="2026-12-03T16:48:23Z">Dec 3, 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>2 min read</span>
+            </div>
+            <h2 class="card-title">
+              <a href="/articles/releasepulse">ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard</a>
+            </h2>
+            <p class="desc">A lightweight Windows WPF dashboard built in PowerShell to monitor PowerShell Gallery packages, GitHub release assets, and historical download trends.</p>
+            <div class="badges" aria-label="Tags">
+              <span class="badge badge-tag">#opensource</span>
+              <span class="badge badge-tag">#github</span>
+              <span class="badge badge-tag">#windows</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="/articles/releasepulse">Read article</a>
+              <a class="btn btn-sm" href="https://dev.to/2civics/releasepulse-v100-track-powershell-gallery-github-release-downloads-in-one-dashboard-1mjn" target="_blank" rel="noopener noreferrer">DEV</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 8: psgallery-manager -->
+        <article class="card article-card">
+          <a class="article-thumb" href="/articles/psgallery-manager">
+            <img
+              src="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqh2xttffi3klodz0jdht.png"
+              alt="PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery"
+              width="1000"
+              height="420"
+              loading="lazy"
+              referrerpolicy="no-referrer">
+          </a>
+          <div class="article-card-body">
+            <div class="meta-line">
+              <time datetime="2026-12-02T14:03:47Z">Dec 2, 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>2 min read</span>
+            </div>
+            <h2 class="card-title">
+              <a href="/articles/psgallery-manager">PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery</a>
+            </h2>
+            <p class="desc">A fast, native Windows WinForms GUI in plain-text PowerShell for searching, installing, updating, and publishing scripts and modules on the PowerShell Gallery.</p>
+            <div class="badges" aria-label="Tags">
+              <span class="badge badge-tag">#powershell</span>
+              <span class="badge badge-tag">#windows</span>
+              <span class="badge badge-tag">#opensource</span>
+              <span class="badge badge-tag">#automation</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="/articles/psgallery-manager">Read article</a>
+              <a class="btn btn-sm" href="https://dev.to/2civics/psgallery-manager-a-free-native-windows-gui-for-browsing-and-publishing-to-the-powershell-gallery-54p7" target="_blank" rel="noopener noreferrer">DEV</a>
+            </div>
+          </div>
+        </article>
+
+        <!--
+        ================================================================
+        NEW ARTICLE TEMPLATE — Copy, uncomment, paste above (newest on top).
+        Drop the matching HTML file in site/articles/<slug>.html and link
+        to /articles/<slug> (without .html). Search, tag dropdown, sort,
+        and the header stats all update automatically from the card HTML.
+        Delete the <a class="article-thumb"> block if a post has no cover.
+        ================================================================
+
+        <article class="card article-card">
+          <a class="article-thumb" href="/articles/your-article-slug">
+            <img
+              src="https://YOUR-COVER-IMAGE-URL"
+              alt="Your article title"
+              width="1000"
+              height="420"
+              loading="lazy"
+              referrerpolicy="no-referrer">
+          </a>
+          <div class="article-card-body">
+            <div class="meta-line">
+              <time datetime="2026-12-26">Dec 26, 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>4 min read</span>
+            </div>
+            <h2 class="card-title">
+              <a href="/articles/your-article-slug">Your Article Title</a>
+            </h2>
+            <p class="desc">One- or two-sentence summary of what the article covers.</p>
+            <div class="badges" aria-label="Tags">
+              <span class="badge badge-tag">#windows</span>
+              <span class="badge badge-tag">#powershell</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="/articles/your-article-slug">Read article</a>
+              <a class="btn btn-sm" href="https://dev.to/2civics/YOUR-DEVTO-SLUG" target="_blank" rel="noopener noreferrer">DEV</a>
+            </div>
+          </div>
+        </article>
+        -->
+
+      </div>
+
+      <div class="state-panel" id="no-matches" hidden>
+        <strong>No matches</strong>
+        <span id="no-matches-msg">Try clearing your search or choosing another topic.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <span>Direct Windows utility downloads at <a href="/">XPsmoker.com</a> · Source on <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">github.com/2civics</a>.</span>
+        <span>Follow updates on X at <a href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer">@2civicswaresoft</a>.</span>
+      </div>
+      <a class="footer-author" href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer" title="Danny Wareham on Gravatar">
+        <img src="https://www.gravatar.com/avatar/d45c53d2cf174279298ec9d2630962d77a8476533c724e600488c4a92b5840cd?s=64" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">
+        <span>Built by Danny Wareham</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const THEME_KEY = "xpsmoker-theme";
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      const searchInput = document.getElementById("search-input");
+      const tagSelect = document.getElementById("tag-select");
+      const sortSelect = document.getElementById("sort-select");
+      const statsRow = document.getElementById("stats-row");
+      const statusEl = document.getElementById("status");
+      const grid = document.getElementById("articles-grid");
+      const noMatches = document.getElementById("no-matches");
+      const noMatchesMsg = document.getElementById("no-matches-msg");
+
+      function getSavedTheme() {
+        try {
+          const val = localStorage.getItem(THEME_KEY);
+          return val === "light" || val === "dark" ? val : "";
+        } catch {
+          return "";
+        }
+      }
+
+      function saveTheme(val) {
+        try {
+          localStorage.setItem(THEME_KEY, val);
+        } catch {}
+      }
+
+      function getEffectiveTheme(saved) {
+        if (saved === "light" || saved === "dark") return saved;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
+      }
+
+      function applyTheme(saved) {
+        if (saved === "light" || saved === "dark") {
+          root.setAttribute("data-theme", saved);
+        } else {
+          root.removeAttribute("data-theme");
+        }
+        const effective = getEffectiveTheme(saved);
+        themeBtn.textContent = effective === "light" ? "Dark mode" : "Light mode";
+        themeBtn.setAttribute("aria-label", `Switch to ${effective === "light" ? "dark" : "light"} mode`);
+      }
+
+      applyTheme(getSavedTheme());
+
+      themeBtn.addEventListener("click", () => {
+        const next = getEffectiveTheme(getSavedTheme()) === "light" ? "dark" : "light";
+        saveTheme(next);
+        applyTheme(next);
+      });
+
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+          if (!getSavedTheme()) applyTheme("");
+        });
+      }
+
+      function formatShortDate(ms) {
+        if (!ms) return "";
+        const d = new Date(ms);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function parseDateMs(raw) {
+        if (!raw) return 0;
+        const normalized = /^\d{4}-\d{2}-\d{2}$/.test(raw.trim()) ? `${raw.trim()}T12:00:00Z` : raw.trim();
+        const ms = Date.parse(normalized);
+        return Number.isNaN(ms) ? 0 : ms;
+      }
+
+      // Hide broken cover thumbnails cleanly
+      grid.querySelectorAll(".article-thumb img").forEach((img) => {
+        const wrap = img.closest(".article-thumb");
+        const removeThumb = () => { if (wrap) wrap.remove(); };
+        img.addEventListener("error", removeThumb);
+        if (img.complete && img.naturalWidth === 0) removeThumb();
+      });
+
+      // Read all article cards directly from DOM so adding a card requires zero JS edits
+      const items = Array.from(grid.querySelectorAll(":scope > .article-card")).map((node) => {
+        const titleEl = node.querySelector(".card-title");
+        const descEl = node.querySelector(".desc");
+        const timeEl = node.querySelector("time");
+        const tagEls = Array.from(node.querySelectorAll(".badge-tag"));
+        const title = titleEl ? titleEl.textContent.trim() : "";
+        const desc = descEl ? descEl.textContent.trim() : "";
+        const dateMs = timeEl ? parseDateMs(timeEl.getAttribute("datetime") || timeEl.textContent) : 0;
+        const tags = tagEls
+          .map((el) => el.textContent.trim().replace(/^#/, "").toLowerCase())
+          .filter(Boolean);
+
+        return {
+          node,
+          title,
+          dateMs,
+          tags,
+          searchText: [title, desc, timeEl ? timeEl.textContent.trim() : "", tags.map((t) => `#${t} ${t}`).join(" ")]
+            .join(" ")
+            .toLowerCase()
+        };
+      });
+
+      // Populate topic filter and stats row
+      const uniqueTags = Array.from(new Set(items.flatMap((i) => i.tags))).sort((a, b) =>
+        a.localeCompare(b, undefined, { sensitivity: "base" })
+      );
+
+      for (const tag of uniqueTags) {
+        const opt = document.createElement("option");
+        opt.value = tag;
+        opt.textContent = `#${tag}`;
+        tagSelect.appendChild(opt);
+      }
+
+      function makePill(strongText, beforeText, afterText) {
+        const pill = document.createElement("span");
+        pill.className = "stat-pill";
+        if (beforeText) pill.appendChild(document.createTextNode(beforeText));
+        const strong = document.createElement("strong");
+        strong.textContent = strongText;
+        pill.appendChild(strong);
+        if (afterText) pill.appendChild(document.createTextNode(afterText));
+        return pill;
+      }
+
+      const latestMs = items.reduce((max, i) => (i.dateMs > max ? i.dateMs : max), 0);
+      statsRow.textContent = "";
+      statsRow.appendChild(makePill(String(items.length), "", ` ${items.length === 1 ? "article" : "articles"}`));
+      if (uniqueTags.length > 0) {
+        statsRow.appendChild(makePill(String(uniqueTags.length), "", ` ${uniqueTags.length === 1 ? "topic" : "topics"}`));
+      }
+      if (latestMs > 0) {
+        statsRow.appendChild(makePill(formatShortDate(latestMs), "Latest ", ""));
+      }
+
+      function applyFilters() {
+        const rawQuery = searchInput.value.trim();
+        const query = rawQuery.toLowerCase();
+        const activeTag = tagSelect.value;
+        const sortBy = sortSelect.value;
+
+        const sorted = items.slice().sort((a, b) => {
+          if (sortBy === "title") return a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
+          if (sortBy === "title-desc") return b.title.localeCompare(a.title, undefined, { sensitivity: "base" });
+          if (sortBy === "oldest") {
+            if (a.dateMs !== b.dateMs) return a.dateMs - b.dateMs;
+            return a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
+          }
+          if (b.dateMs !== a.dateMs) return b.dateMs - a.dateMs;
+          return a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
+        });
+
+        let visibleCount = 0;
+        const frag = document.createDocumentFragment();
+        for (const item of sorted) {
+          const matchesQuery = !query || item.searchText.includes(query);
+          const matchesTag = !activeTag || item.tags.includes(activeTag);
+          const show = matchesQuery && matchesTag;
+          item.node.hidden = !show;
+          if (show) visibleCount++;
+          frag.appendChild(item.node);
+        }
+        grid.appendChild(frag);
+
+        const noun = items.length === 1 ? "article" : "articles";
+        statusEl.textContent = `Showing ${visibleCount} of ${items.length} ${noun}`;
+
+        if (visibleCount === 0) {
+          grid.hidden = true;
+          if (items.length === 0) {
+            noMatchesMsg.textContent = "No articles published yet.";
+          } else if (rawQuery && activeTag) {
+            noMatchesMsg.textContent = `Nothing matched "${rawQuery}" in #${activeTag}. Try clearing your filters.`;
+          } else if (rawQuery) {
+            noMatchesMsg.textContent = `Nothing matched "${rawQuery}". Try clearing the search box.`;
+          } else {
+            noMatchesMsg.textContent = `No articles tagged #${activeTag}.`;
+          }
+          noMatches.hidden = false;
+        } else {
+          noMatches.hidden = true;
+          grid.hidden = false;
+        }
+      }
+
+      searchInput.addEventListener("input", applyFilters);
+      tagSelect.addEventListener("change", applyFilters);
+      sortSelect.addEventListener("change", applyFilters);
+
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "/" &&
+          !e.ctrlKey &&
+          !e.metaKey &&
+          !e.altKey &&
+          document.activeElement !== searchInput &&
+          !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")
+        ) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
