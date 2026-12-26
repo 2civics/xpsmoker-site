@@ -234,7 +234,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: "2civics"
-        shell: python3
+        shell: python3 {0}
         run: |
           import json
           import os
@@ -243,7 +243,6 @@ jobs:
           import urllib.error
           import urllib.parse
           import urllib.request
-          PY
 
           owner = os.environ["OWNER"]
           token = os.environ.get("GH_TOKEN", "")
@@ -284,22 +283,6 @@ jobs:
           ASSET_URL_RE = re.compile(
               r"https://github\.com/user-attachments/assets/[A-Za-z0-9-]+"
           )
-
-	 def extract_note_attachments(notes_text):
-              if not notes_text:
-                  return []
-              urls, seen = [], set()
-              for m in TOKEN_RE.finditer(notes_text):
-                  found = next((g for g in m.groups() if g), "").strip().replace("&amp;", "&")
-                  if "github.com/user-attachments/" in found and found not in seen:
-                      seen.add(found)
-                      urls.append(found)
-              for m in ASSET_URL_RE.finditer(notes_text):
-                  u = m.group(0)
-                  if u not in seen:
-                      seen.add(u)
-                      urls.append(u)
-              return urls
 
           def gh_get(url, accept="application/vnd.github+json"):
               headers = {
@@ -443,10 +426,6 @@ jobs:
               if not repo_name:
                   continue
               shots = extract_screenshots(repo_name)
-              for u in extract_note_attachments(app.get("notes", "")):
-                  if u not in shots:
-                      shots.append(u)
-              shots = shots[:6]
               icon_url = find_icon_url(repo_name)
               app["screenshots"] = shots
               app["screenshotUrl"] = shots[0] if shots else ""
@@ -806,20 +785,7 @@ jobs:
                       f'</details>'
                   )
 
-              USER_ATTACH_IMG_RE = re.compile(
-                  r'<img\b[^>]*\bsrc\s*=\s*(?:"https?://github\.com/user-attachments/[^"]*"|\'https?://github\.com/user-attachments/[^\']*\')[^>]*/?>',
-                  re.I | re.S,
-              )
-              USER_ATTACH_MD_RE = re.compile(
-                  r'!\[[^\]]*\]\(\s*<?https?://github\.com/user-attachments/[^)>\s]+>?(?:\s+(?:"[^"]*"|\'[^\']*\'))?\s*\)',
-                  re.I | re.S,
-              )
-
-              notes = (
-                  re.sub(r"\n{3,}", "\n\n", USER_ATTACH_MD_RE.sub("", USER_ATTACH_IMG_RE.sub("", app.get("notes")))).strip()
-                  if isinstance(app.get("notes"), str)
-                  else ""
-              )
+              notes = app.get("notes").strip() if isinstance(app.get("notes"), str) else ""
               notes_html = ""
               if notes:
                   notes_html = (
