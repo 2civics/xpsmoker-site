@@ -234,9 +234,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: "2civics"
-        shell: bash
+        shell: python3
         run: |
-          python3 - <<'PY'
           import json
           import os
           import pathlib
