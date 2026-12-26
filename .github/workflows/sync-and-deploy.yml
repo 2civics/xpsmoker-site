@@ -234,7 +234,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: "2civics"
-        shell: python3
+        shell: python3 {0}
         run: |
           import json
           import os
@@ -463,7 +463,7 @@ jobs:
       - name: Pre-render static catalog into dist/index.html
         env:
           SITE_URL: "https://xpsmoker.com"
-        shell: python3
+        shell: python3 {0}
         run: |
           from datetime import datetime, timezone
           import html
