@@ -1,0 +1,140 @@
+{
+  "repo": "WareSoft-Software-Archive",
+  "fallbackReleaseUrl": "https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive",
+  "website": {
+    "name": "XPsmoker.com",
+    "description": "Direct Windows utility downloads from 2civics and the official archive of Danny Wareham's WareSoft Software (2003–2015). Former xp-smoker.com is no longer affiliated."
+  },
+  "person": {
+    "id": "danny-wareham",
+    "name": "Danny Wareham",
+    "alternateName": "2civics",
+    "sameAs": [
+      "https://github.com/2civics",
+      "https://www.gravatar.com/reallyxylophone1e91ac5c2a"
+    ]
+  },
+  "organization": {
+    "id": "waresoft",
+    "name": "WareSoft Software",
+    "foundingDate": "2003",
+    "dissolutionDate": "2015",
+    "description": "Historical Windows utility brand (2003–2015) founded by Danny Wareham. Unrelated to other businesses using the WareSoft name, and the former xp-smoker.com domain is no longer affiliated."
+  },
+  "categories": [
+    {
+      "id": "tweaker",
+      "label": "OS Tweakers"
+    },
+    {
+      "id": "utility",
+      "label": "Cleanup & Repair"
+    },
+    {
+      "id": "game",
+      "label": "Games"
+    }
+  ],
+  "items": [
+    {
+      "key": "xp-smoker-pro",
+      "filename": "xpspro.exe",
+      "name": "XP Smoker Pro",
+      "osLabel": "Windows XP",
+      "operatingSystem": "Windows XP",
+      "category": "tweaker",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Windows XP system tweaking, performance, and maintenance utility from WareSoft Software."
+    },
+    {
+      "key": "vista-smoker-pro",
+      "filename": "vistapro.exe",
+      "name": "Vista Smoker Pro",
+      "osLabel": "Windows Vista",
+      "operatingSystem": "Windows Vista",
+      "category": "tweaker",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "System tuning and configuration utility built for Windows Vista."
+    },
+    {
+      "key": "7-smoker-pro",
+      "filename": "7smokerpro.exe",
+      "name": "7Smoker Pro",
+      "osLabel": "Windows 7",
+      "operatingSystem": "Windows 7",
+      "category": "tweaker",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "System optimization and configuration utility built for Windows 7."
+    },
+    {
+      "key": "8-smoker-pro",
+      "filename": "8smokerpro.exe",
+      "name": "8Smoker Pro",
+      "osLabel": "Windows 8",
+      "operatingSystem": "Windows 8",
+      "category": "tweaker",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Windows 8 tuning and system customization utility from WareSoft Software."
+    },
+    {
+      "key": "98-smoker",
+      "filename": "98smoker.exe",
+      "name": "98/ME Smoker",
+      "osLabel": "Windows 98 / ME",
+      "operatingSystem": "Windows 98, Windows ME",
+      "category": "tweaker",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Legacy system tweaking utility aimed at Windows 98 and Windows ME PCs."
+    },
+    {
+      "key": "registry-smoker",
+      "filename": "regsm.exe",
+      "name": "Registry Smoker",
+      "osLabel": "Windows",
+      "operatingSystem": "Windows",
+      "category": "utility",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Windows registry cleanup and maintenance utility."
+    },
+    {
+      "key": "xp-tcp-ip-repair",
+      "filename": "xptcprep.exe",
+      "name": "XP TCP/IP Repair",
+      "osLabel": "Windows XP",
+      "operatingSystem": "Windows XP",
+      "category": "utility",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Network-stack repair and troubleshooting utility for Windows XP."
+    },
+    {
+      "key": "refreshpc",
+      "filename": "refreshpcinstall.exe",
+      "name": "RefreshPC",
+      "osLabel": "Windows",
+      "operatingSystem": "Windows",
+      "category": "utility",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Routine Windows cleanup and system refresh utility."
+    },
+    {
+      "key": "bad-shortcut-killer",
+      "filename": "bshkill.exe",
+      "name": "Bad Shortcut Killer",
+      "osLabel": "Windows",
+      "operatingSystem": "Windows",
+      "category": "utility",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Utility for finding and removing broken Windows shortcuts."
+    },
+    {
+      "key": "waresoft-sudoku",
+      "filename": "sudoku_setup.exe",
+      "name": "WareSoft Sudoku",
+      "osLabel": "Windows",
+      "operatingSystem": "Windows",
+      "category": "game",
+      "applicationCategory": "GameApplication",
+      "description": "Classic Windows Sudoku game from the WareSoft Software catalog."
+    }
+  ]
+}

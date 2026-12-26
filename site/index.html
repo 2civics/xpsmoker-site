@@ -40,6 +40,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <!-- Structured Data: Site, Author, Historical Brand & Archive -->
+  <!-- JSONLD_SSR_START -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -141,7 +142,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://xpsmoker.com/#98-smoker",
         "name": "98/ME Smoker",
-        "operatingSystem": "Windows 98",
+        "operatingSystem": "Windows 98, Windows ME",
         "applicationCategory": "UtilitiesApplication",
         "description": "Legacy system tweaking utility aimed at Windows 98 and Windows ME PCs.",
         "author": {
@@ -230,6 +231,7 @@
     ]
   }
   </script>
+  <!-- JSONLD_SSR_END -->
 
   <style>
     :root {
@@ -1416,15 +1418,18 @@
 
       <div class="archive-toolbar">
         <div class="archive-filters" role="group" aria-label="Filter archived software by category">
+          <!-- ARCHIVE_FILTERS_SSR_START -->
           <button type="button" class="btn btn-sm archive-filter is-active" data-filter="all" aria-pressed="true">All (10)</button>
           <button type="button" class="btn btn-sm archive-filter" data-filter="tweaker" aria-pressed="false">OS Tweakers (5)</button>
           <button type="button" class="btn btn-sm archive-filter" data-filter="utility" aria-pressed="false">Cleanup &amp; Repair (4)</button>
           <button type="button" class="btn btn-sm archive-filter" data-filter="game" aria-pressed="false">Games (1)</button>
+          <!-- ARCHIVE_FILTERS_SSR_END -->
         </div>
-        <span class="archive-sync-status" id="archive-sync-status" aria-live="polite">Original installers mirrored via GitHub Releases</span>
+        <span class="archive-sync-status" id="archive-sync-status" aria-live="polite"><!-- ARCHIVE_STATUS_SSR_START -->Original installers mirrored via GitHub Releases<!-- ARCHIVE_STATUS_SSR_END --></span>
       </div>
 
       <div class="archive-grid" id="archive-grid">
+        <!-- ARCHIVE_CARDS_SSR_START -->
         <article class="archive-item" id="archive-xp-smoker-pro" data-category="tweaker" data-archive-key="xp-smoker-pro">
           <div class="archive-item-head">
             <h3>XP Smoker Pro</h3>
@@ -1472,7 +1477,7 @@
         <article class="archive-item" id="archive-98-smoker" data-category="tweaker" data-archive-key="98-smoker">
           <div class="archive-item-head">
             <h3>98/ME Smoker</h3>
-            <span class="badge badge-os">Windows 98</span>
+            <span class="badge badge-os">Windows 98 / ME</span>
           </div>
           <p>Legacy system tweaking utility aimed at Windows 98 and Windows ME PCs.</p>
           <div class="archive-file-meta" hidden></div>
@@ -1535,6 +1540,7 @@
             <a class="btn btn-sm archive-gh-link" href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">GitHub release</a>
           </div>
         </article>
+        <!-- ARCHIVE_CARDS_SSR_END -->
       </div>
     </section>
   </main>
@@ -1593,7 +1599,6 @@
       const lbClose = document.getElementById("lb-close");
 
       let allApps = [];
-      let ssrItems = [];
       let lbState = { title: "", urls: [], index: 0, returnFocus: null };
 
       function getSavedTheme() {
@@ -2031,13 +2036,7 @@
         }
 
         if (isMulti) {
-          const isArchiveRepo = String(app.repo || "").toLowerCase() === "waresoft-software-archive";
-          const fileMatch = Boolean(query && files.some((f) => {
-            if (String(f.name || "").toLowerCase().includes(query)) return true;
-            if (!isArchiveRepo) return false;
-            const meta = getArchiveMetaForFile(f.name);
-            return Boolean(meta && `${meta.title} ${meta.os}`.toLowerCase().includes(query));
-          }));
+          const fileMatch = Boolean(query && files.some((f) => String(f.name || "").toLowerCase().includes(query)));
           const rows = files.map((file) => {
             const dlUrl = safeUrl(file.downloadUrl);
             const sizeText = formatSize(file.sizeMb);
@@ -2127,14 +2126,7 @@
         const filtered = allApps.filter((app) => {
           if (!query) return true;
           const files = normalizeFiles(app);
-          const isArchiveRepo = String(app.repo || "").toLowerCase() === "waresoft-software-archive";
-          const archiveTerms = isArchiveRepo
-            ? files.flatMap((f) => {
-                const meta = getArchiveMetaForFile(f.name);
-                return meta ? [meta.title, meta.os] : [];
-              })
-            : [];
-          return [app.repo, app.description, app.version, ...files.map((f) => f.name), ...archiveTerms]
+          return [app.repo, app.description, app.version, ...files.map((f) => f.name)]
             .filter(Boolean)
             .join(" ")
             .toLowerCase()
@@ -2179,7 +2171,6 @@
         }
 
         listEl.appendChild(el("div", { className: "grid" }, filtered.map((app) => renderCard(app, query))));
-        syncArchiveFromCatalog();
       }
 
       async function loadApps() {
@@ -2283,7 +2274,6 @@
             detailsEl: card.querySelector("details.files-details")
           };
         });
-        ssrItems = items;
 
         const noMatchMsg = el("span");
         const noMatchPanel = el(
@@ -2344,24 +2334,9 @@
 
       const archiveSection = document.getElementById("waresoft-archive");
       const archiveJumpBtn = document.getElementById("archive-jump-btn");
-      const archiveStatusEl = document.getElementById("archive-sync-status");
       const archiveFilterBtns = archiveSection ? Array.from(archiveSection.querySelectorAll(".archive-filter")) : [];
       const archiveItems = archiveSection ? Array.from(archiveSection.querySelectorAll(".archive-item")) : [];
-      const archiveMatches = new Map();
       let archiveFilter = "all";
-
-      const ARCHIVE_MATCHERS = [
-        ["98-smoker", (n) => /98[-_.\s]*smoker/i.test(n)],
-        ["vista-smoker-pro", (n) => /vista[-_.\s]*smoker/i.test(n)],
-        ["7-smoker-pro", (n) => /(?:^|[^0-9])(?:win(?:dows)?[-_.\s]*)?7[-_.\s]*smoker/i.test(n)],
-        ["8-smoker-pro", (n) => !/98[-_.\s]*smoker/i.test(n) && /(?:^|[^0-9])(?:win(?:dows)?[-_.\s]*)?8[-_.\s]*smoker/i.test(n)],
-        ["xp-smoker-pro", (n) => /xp[-_.\s]*smoker/i.test(n)],
-        ["registry-smoker", (n) => /(?:registry|reg)[-_.\s]*smoker/i.test(n)],
-        ["xp-tcp-ip-repair", (n) => /(?:xp[-_.\s]*tcp|tcp[-_.\s]*ip)/i.test(n)],
-        ["refreshpc", (n) => /refresh[-_.\s]*pc/i.test(n)],
-        ["bad-shortcut-killer", (n) => /(?:bad[-_.\s]*shortcut|shortcut[-_.\s]*killer|(?:^|[^a-z])bsk(?:[-_.\s0-9]|setup|$))/i.test(n)],
-        ["waresoft-sudoku", (n) => /sudoku/i.test(n)]
-      ];
 
       function prefersReducedMotion() {
         return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -2386,42 +2361,13 @@
         }) || null;
       }
 
-      function getArchiveRows(card) {
-        return card ? Array.from(card.querySelectorAll(".file-row")) : [];
-      }
-
       function findRowByFileName(card, fileName) {
         const target = String(fileName || "").toLowerCase();
-        if (!target) return null;
-        return getArchiveRows(card).find((row) => {
+        if (!card || !target) return null;
+        return Array.from(card.querySelectorAll(".file-row")).find((row) => {
           const name = (row.querySelector(".hash-filename")?.textContent || "").trim().toLowerCase();
           return name === target;
         }) || null;
-      }
-
-      function matchKeyForFileName(fileName) {
-        const raw = String(fileName || "");
-        for (const [key, test] of ARCHIVE_MATCHERS) {
-          if (test(raw)) return key;
-        }
-        return "";
-      }
-
-      function getArchiveMetaForKey(key) {
-        if (!key || !archiveItems.length) return null;
-        const item = archiveItems.find((node) => node.getAttribute("data-archive-key") === key);
-        if (!item) return null;
-        return {
-          key,
-          itemId: item.id || "",
-          title: (item.querySelector("h3")?.textContent || "").trim(),
-          os: (item.querySelector(".badge-os")?.textContent || "").trim(),
-          desc: (item.querySelector("p")?.textContent || "").trim()
-        };
-      }
-
-      function getArchiveMetaForFile(fileName) {
-        return getArchiveMetaForKey(matchKeyForFileName(fileName));
       }
 
       function jumpToArchiveDescription(itemId) {
@@ -2444,7 +2390,7 @@
         });
       }
 
-      function jumpToArchiveCatalog(fileName) {
+      function jumpToArchiveCatalog(fileName, rowId) {
         let card = findArchiveCard();
         if ((!card || card.hidden) && searchInput.value.trim()) {
           searchInput.value = "";
@@ -2459,8 +2405,13 @@
           Array.from(card.querySelectorAll("details")).find((d) => d.querySelector(".file-row"));
         if (details) details.open = true;
 
-        const targetRow = fileName ? findRowByFileName(card, fileName) : null;
+        const targetRow =
+          (rowId ? document.getElementById(rowId) : null) ||
+          (fileName ? findRowByFileName(card, fileName) : null);
         const scrollTarget = targetRow || card;
+        if (targetRow && targetRow.id && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", `#${targetRow.id}`);
+        }
         scrollTarget.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: targetRow ? "center" : "start" });
         pulseElement(scrollTarget);
 
@@ -2471,151 +2422,6 @@
           window.setTimeout(() => {
             try { focusEl.focus({ preventScroll: true }); } catch { focusEl.focus(); }
           }, prefersReducedMotion() ? 0 : 280);
-        }
-      }
-
-      function syncArchiveFromCatalog() {
-        if (!archiveSection || !archiveItems.length) return;
-        const card = findArchiveCard();
-        if (!card) return;
-
-        const cardActions = card.querySelector(".actions");
-        if (cardActions && !cardActions.querySelector("[data-archive-overview-link]")) {
-          cardActions.appendChild(
-            el("a", {
-              className: "btn",
-              href: "#waresoft-archive",
-              "data-archive-overview-link": "true",
-              text: "App descriptions"
-            })
-          );
-        }
-
-        const rows = getArchiveRows(card);
-        if (!rows.length) return;
-
-        const usedRows = new Set();
-        const ssrSearchExtras = [];
-        archiveMatches.clear();
-        for (const row of rows) {
-          const name = (row.querySelector(".hash-filename")?.textContent || "").trim();
-          const key = matchKeyForFileName(name);
-          if (!key || archiveMatches.has(key) || usedRows.has(row)) continue;
-
-          const meta = getArchiveMetaForKey(key);
-          row.setAttribute("data-archive-key", key);
-          if (meta && meta.title) {
-            ssrSearchExtras.push(meta.title.toLowerCase());
-            if (meta.os) ssrSearchExtras.push(meta.os.toLowerCase());
-            if (!row.querySelector(".file-product-line")) {
-              const productLink = el("a", {
-                className: "file-product-name",
-                href: meta.itemId ? `#${meta.itemId}` : "#waresoft-archive",
-                title: meta.desc || meta.title,
-                text: meta.title
-              });
-              const detailLink = el("a", {
-                className: "file-product-detail-link",
-                href: meta.itemId ? `#${meta.itemId}` : "#waresoft-archive",
-                "aria-label": `Jump to description for ${meta.title}`,
-                text: "Details \u2193"
-              });
-              if (meta.itemId) {
-                const onProductClick = (e) => {
-                  e.preventDefault();
-                  jumpToArchiveDescription(meta.itemId);
-                };
-                productLink.addEventListener("click", onProductClick);
-                detailLink.addEventListener("click", onProductClick);
-              }
-              const productLine = el(
-                "div",
-                { className: "file-product-line" },
-                productLink,
-                meta.os ? el("span", { className: "badge badge-os", text: meta.os }) : null,
-                detailLink
-              );
-              row.insertBefore(productLine, row.firstChild);
-            }
-          }
-
-          const dlLink =
-            row.querySelector("a.btn-primary[href]") ||
-            row.querySelector("a[download][href]") ||
-            row.querySelector("a[href]");
-          const sizeText = (row.querySelector(".file-size")?.textContent || "").trim();
-          const badgeEl = row.querySelector(".file-meta .badge") || row.querySelector(".badge:not(.badge-os)");
-          const isMirrored = Boolean(
-            (dlLink && dlLink.hasAttribute("download")) ||
-            (badgeEl && /mirrored/i.test(badgeEl.textContent || ""))
-          );
-          const hasHash = Boolean(row.querySelector(".hash-value"));
-
-          usedRows.add(row);
-          archiveMatches.set(key, {
-            name,
-            href: dlLink ? safeUrl(dlLink.getAttribute("href") || dlLink.href) : "",
-            isMirrored,
-            sizeText,
-            hasHash
-          });
-        }
-
-        if (ssrSearchExtras.length && ssrItems.length) {
-          const ssrItem = ssrItems.find((it) => it.node === card);
-          if (ssrItem) {
-            for (const term of ssrSearchExtras) {
-              if (!ssrItem.searchText.includes(term)) ssrItem.searchText += ` ${term}`;
-              if (!ssrItem.fileNames.includes(term)) ssrItem.fileNames.push(term);
-            }
-          }
-        }
-
-        let linkedCount = 0;
-        for (const item of archiveItems) {
-          const key = item.getAttribute("data-archive-key") || "";
-          const info = archiveMatches.get(key);
-          const metaEl = item.querySelector(".archive-file-meta");
-          const actionsEl = item.querySelector(".archive-actions");
-          if (!info || !actionsEl) continue;
-
-          linkedCount++;
-          if (metaEl) {
-            metaEl.textContent = "";
-            if (info.name) metaEl.appendChild(el("span", { className: "hash-filename", text: info.name }));
-            if (info.sizeText) metaEl.appendChild(el("span", { className: "file-size", text: info.sizeText }));
-            metaEl.appendChild(
-              el("span", {
-                className: info.isMirrored ? "badge badge-ok" : "badge badge-warn",
-                text: info.isMirrored ? "Mirrored" : "GitHub"
-              })
-            );
-            metaEl.hidden = false;
-          }
-
-          actionsEl.textContent = "";
-          if (info.href) {
-            actionsEl.appendChild(
-              el("a", {
-                className: "btn btn-primary btn-sm",
-                href: info.href,
-                download: info.isMirrored ? "" : false,
-                rel: "noopener noreferrer",
-                text: info.sizeText ? `Download (${info.sizeText})` : "Download"
-              })
-            );
-          }
-          const jumpBtn = el("button", {
-            type: "button",
-            className: "btn btn-sm",
-            text: info.hasHash ? "Show hash" : "Show in catalog"
-          });
-          jumpBtn.addEventListener("click", () => jumpToArchiveCatalog(info.name));
-          actionsEl.appendChild(jumpBtn);
-        }
-
-        if (archiveStatusEl && linkedCount > 0) {
-          archiveStatusEl.textContent = `${linkedCount} / ${archiveItems.length} linked to live downloads above`;
         }
       }
 
@@ -2635,15 +2441,24 @@
       function revealArchiveHashTarget() {
         const hash = window.location.hash;
         if (!hash || hash.length < 2) return;
-        let target = null;
+        let id = "";
         try {
-          target = document.getElementById(decodeURIComponent(hash.slice(1)));
+          id = decodeURIComponent(hash.slice(1));
         } catch {
           return;
         }
-        if (target && target.classList.contains("archive-item") && target.hidden) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        if (target.classList.contains("archive-item") && target.hidden) {
           applyArchiveFilter("all");
           window.requestAnimationFrame(() => target.scrollIntoView({ behavior: "auto", block: "start" }));
+        } else if (target.classList.contains("file-row")) {
+          const details = target.closest("details");
+          if (details) details.open = true;
+          window.requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: "auto", block: "center" });
+            pulseElement(target);
+          });
         }
       }
 
@@ -2654,11 +2469,26 @@
         if (archiveJumpBtn) {
           archiveJumpBtn.addEventListener("click", (e) => {
             e.preventDefault();
-            jumpToArchiveCatalog("");
+            jumpToArchiveCatalog("", "");
           });
         }
+        archiveSection.addEventListener("click", (e) => {
+          const jumpLink = e.target.closest("[data-jump-file]");
+          if (!jumpLink) return;
+          e.preventDefault();
+          const href = jumpLink.getAttribute("href") || "";
+          const rowId = href.startsWith("#") ? href.slice(1) : "";
+          jumpToArchiveCatalog(jumpLink.getAttribute("data-jump-file") || "", rowId);
+        });
+        listEl.addEventListener("click", (e) => {
+          const link = e.target.closest(".file-product-name, .file-product-detail-link");
+          if (!link) return;
+          const href = link.getAttribute("href") || "";
+          if (!href.startsWith("#") || href.length < 2) return;
+          e.preventDefault();
+          jumpToArchiveDescription(href.slice(1));
+        });
         window.addEventListener("hashchange", revealArchiveHashTarget);
-        revealArchiveHashTarget();
       }
 
       if (!hydrateSsr()) {
@@ -2666,10 +2496,7 @@
         sortSelect.addEventListener("change", render);
         loadApps();
       } else {
-        syncArchiveFromCatalog();
-        if (searchInput.value.trim()) {
-          searchInput.dispatchEvent(new Event("input"));
-        }
+        revealArchiveHashTarget();
       }
     })();
   </script>

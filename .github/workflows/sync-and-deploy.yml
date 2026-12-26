@@ -7,6 +7,7 @@ on:
     paths:
       - 'site/**'
       - 'store-ids.json'
+      - 'archive-metadata.json'
       - 'wrangler.toml'
       - '.github/workflows/sync-and-deploy.yml'
   workflow_dispatch:
@@ -455,6 +456,8 @@ jobs:
 
           apps_path = pathlib.Path("dist/apps.json")
           index_path = pathlib.Path("dist/index.html")
+          archive_meta_path = pathlib.Path("archive-metadata.json")
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "")
           site_url = os.environ.get("SITE_URL", "https://xpsmoker.com").rstrip("/")
 
           if not apps_path.exists() or not index_path.exists():
@@ -462,6 +465,25 @@ jobs:
 
           apps = json.loads(apps_path.read_text(encoding="utf-8"))
           page = index_path.read_text(encoding="utf-8")
+
+          archive_cfg = None
+          archive_repo_lower = ""
+          archive_items = []
+          archive_by_filename = {}
+          archive_fallback_url = ""
+          archive_matched = {}
+          unmapped_archive_files = []
+          if archive_meta_path.exists():
+              archive_cfg = json.loads(archive_meta_path.read_text(encoding="utf-8"))
+              archive_repo_lower = str(archive_cfg.get("repo") or "WareSoft-Software-Archive").strip().lower()
+              archive_items = list(archive_cfg.get("items") or [])
+              archive_fallback_url = str(archive_cfg.get("fallbackReleaseUrl") or "").strip()
+              for it in archive_items:
+                  fn = str(it.get("filename") or "").strip().lower()
+                  if fn:
+                      archive_by_filename[fn] = it
+          else:
+              print("::warning::archive-metadata.json not found; leaving static archive fallback blocks in place.")
 
           def esc(val):
               return html.escape(str(val if val is not None else ""), quote=True)
@@ -624,10 +646,30 @@ jobs:
               shots = get_screenshots(app)
               lb_title = repo or "Preview"
 
+              is_archive_repo = bool(archive_cfg and repo.lower() == archive_repo_lower)
               file_names_lower = [str(f.get("name") or "").lower() for f in files]
-              search_blob = " ".join(
-                  p for p in ([repo, desc, version] + [str(f.get("name") or "") for f in files]) if p
-              ).lower()
+              search_parts = [repo, desc, version] + [str(f.get("name") or "") for f in files]
+              if is_archive_repo:
+                  for f in files:
+                      ameta = archive_by_filename.get(str(f.get("name") or "").strip().lower())
+                      if not ameta:
+                          continue
+                      extras = [
+                          str(ameta.get("name") or "").strip(),
+                          str(ameta.get("osLabel") or "").strip(),
+                      ]
+                      extras.extend(
+                          part.strip()
+                          for part in str(ameta.get("operatingSystem") or "").split(",")
+                          if part.strip()
+                      )
+                      for term in extras:
+                          low_term = term.lower()
+                          if low_term:
+                              search_parts.append(low_term)
+                              if low_term not in file_names_lower:
+                                  file_names_lower.append(low_term)
+              search_blob = " ".join(p for p in search_parts if p).lower()
 
               card_class = "card card-wide" if is_multi else "card"
               media_html = ""
@@ -711,6 +753,10 @@ jobs:
                       f'<a class="btn" href="{esc(gh_url)}" '
                       f'target="_blank" rel="noopener noreferrer">GitHub</a>'
                   )
+              if is_archive_repo:
+                  actions.append(
+                      '<a class="btn" href="#waresoft-archive">App descriptions</a>'
+                  )
 
               hash_html = ""
               if is_single:
@@ -765,8 +811,40 @@ jobs:
                       sha_div = (
                           f'<div class="hash-value">SHA-256: {esc(sha)}</div>' if sha else ""
                       )
+                      row_attrs = ""
+                      product_line_html = ""
+                      if is_archive_repo:
+                          ameta = archive_by_filename.get(fname.strip().lower())
+                          if ameta:
+                              akey = str(ameta.get("key") or "").strip()
+                              aname = str(ameta.get("name") or fname).strip()
+                              aos = str(ameta.get("osLabel") or "").strip()
+                              adesc = str(ameta.get("description") or aname).strip()
+                              row_attrs = f' id="file-{esc(akey)}" data-archive-key="{esc(akey)}"'
+                              os_badge_html = (
+                                  f'<span class="badge badge-os">{esc(aos)}</span>' if aos else ""
+                              )
+                              product_line_html = (
+                                  f'<div class="file-product-line">'
+                                  f'<a class="file-product-name" href="#archive-{esc(akey)}" '
+                                  f'title="{esc(adesc)}">{esc(aname)}</a>'
+                                  f'{os_badge_html}'
+                                  f'<a class="file-product-detail-link" href="#archive-{esc(akey)}" '
+                                  f'aria-label="Jump to description for {esc(aname)}">Details &#8595;</a>'
+                                  f'</div>'
+                              )
+                              archive_matched[akey] = {
+                                  "name": fname,
+                                  "sizeText": size_text,
+                                  "downloadUrl": dl_url,
+                                  "mirrored": mirrored,
+                                  "hasHash": bool(sha),
+                              }
+                          else:
+                              unmapped_archive_files.append(fname)
                       rows.append(
-                          f'<div class="file-row">'
+                          f'<div class="file-row"{row_attrs}>'
+                          f'{product_line_html}'
                           f'<div class="file-row-top">'
                           f'<div class="file-meta">'
                           f'<span class="hash-filename">{esc(fname)}</span>'
@@ -856,6 +934,180 @@ jobs:
           page = replace_block(page, "<!-- STATS_SSR_START -->", "<!-- STATS_SSR_END -->", "".join(stats_pills))
           page = replace_block(page, "<!-- STATUS_SSR_START -->", "<!-- STATUS_SSR_END -->", status_html)
           page = replace_block(page, "<!-- APPS_SSR_START -->", "<!-- APPS_SSR_END -->", apps_html)
+
+          if archive_cfg:
+              website_cfg = archive_cfg.get("website") or {}
+              person_cfg = archive_cfg.get("person") or {}
+              org_cfg = archive_cfg.get("organization") or {}
+              person_id = f"{site_url}/#{person_cfg.get('id', 'danny-wareham')}"
+              org_id = f"{site_url}/#{org_cfg.get('id', 'waresoft')}"
+              graph_nodes = [
+                  {
+                      "@type": "WebSite",
+                      "@id": f"{site_url}/#website",
+                      "name": str(website_cfg.get("name") or "XPsmoker.com"),
+                      "url": f"{site_url}/",
+                      "description": str(website_cfg.get("description") or ""),
+                      "publisher": {"@id": org_id},
+                  },
+                  {
+                      "@type": "Person",
+                      "@id": person_id,
+                      "name": str(person_cfg.get("name") or "Danny Wareham"),
+                      "alternateName": str(person_cfg.get("alternateName") or "2civics"),
+                      "url": f"{site_url}/",
+                      "sameAs": list(person_cfg.get("sameAs") or []),
+                  },
+                  {
+                      "@type": "Organization",
+                      "@id": org_id,
+                      "name": str(org_cfg.get("name") or "WareSoft Software"),
+                      "url": f"{site_url}/#waresoft-archive",
+                      "founder": {"@id": person_id},
+                      "foundingDate": str(org_cfg.get("foundingDate") or "2003"),
+                      "dissolutionDate": str(org_cfg.get("dissolutionDate") or "2015"),
+                      "description": str(org_cfg.get("description") or ""),
+                  },
+              ]
+              for it in archive_items:
+                  akey = str(it.get("key") or "").strip()
+                  graph_nodes.append({
+                      "@type": "SoftwareApplication",
+                      "@id": f"{site_url}/#{akey}",
+                      "name": str(it.get("name") or ""),
+                      "operatingSystem": str(it.get("operatingSystem") or "Windows"),
+                      "applicationCategory": str(it.get("applicationCategory") or "UtilitiesApplication"),
+                      "description": str(it.get("description") or ""),
+                      "author": {"@id": person_id},
+                      "publisher": {"@id": org_id},
+                      "url": f"{site_url}/#archive-{akey}",
+                  })
+              ld_json = json.dumps(
+                  {"@context": "https://schema.org", "@graph": graph_nodes},
+                  indent=2,
+                  ensure_ascii=False,
+              ).replace("</", "<\\/")
+              ld_indented = "\n".join("  " + line for line in ld_json.splitlines())
+              ld_block = f'  <script type="application/ld+json">\n{ld_indented}\n  </script>'
+              page = replace_block(page, "<!-- JSONLD_SSR_START -->", "<!-- JSONLD_SSR_END -->", ld_block)
+
+              cat_counts = {}
+              for it in archive_items:
+                  cid = str(it.get("category") or "")
+                  cat_counts[cid] = cat_counts.get(cid, 0) + 1
+              filter_lines = [
+                  f'          <button type="button" class="btn btn-sm archive-filter is-active" data-filter="all" aria-pressed="true">All ({len(archive_items)})</button>'
+              ]
+              for cat in (archive_cfg.get("categories") or []):
+                  cid = str(cat.get("id") or "")
+                  clabel = str(cat.get("label") or cid)
+                  filter_lines.append(
+                      f'          <button type="button" class="btn btn-sm archive-filter" data-filter="{esc(cid)}" aria-pressed="false">{esc(clabel)} ({cat_counts.get(cid, 0)})</button>'
+                  )
+              page = replace_block(
+                  page,
+                  "<!-- ARCHIVE_FILTERS_SSR_START -->",
+                  "<!-- ARCHIVE_FILTERS_SSR_END -->",
+                  "\n".join(filter_lines),
+              )
+
+              arch_cards = []
+              linked_count = 0
+              missing_meta_keys = []
+              safe_fallback = safe_url(archive_fallback_url)
+              for it in archive_items:
+                  akey = str(it.get("key") or "").strip()
+                  aname = str(it.get("name") or "").strip()
+                  aos = str(it.get("osLabel") or "").strip()
+                  acat = str(it.get("category") or "").strip()
+                  adesc = str(it.get("description") or "").strip()
+                  info = archive_matched.get(akey)
+                  os_badge = f'<span class="badge badge-os">{esc(aos)}</span>' if aos else ""
+                  if info:
+                      linked_count += 1
+                      size_span = f'<span class="file-size">{esc(info["sizeText"])}</span>' if info["sizeText"] else ""
+                      m_cls = "badge badge-ok" if info["mirrored"] else "badge badge-warn"
+                      m_lbl = "Mirrored" if info["mirrored"] else "GitHub"
+                      meta_html = (
+                          f'          <div class="archive-file-meta">'
+                          f'<span class="hash-filename">{esc(info["name"])}</span>'
+                          f'{size_span}'
+                          f'<span class="{m_cls}">{m_lbl}</span>'
+                          f'</div>'
+                      )
+                      act_btns = []
+                      if info["downloadUrl"]:
+                          dl_lbl = f'Download ({info["sizeText"]})' if info["sizeText"] else "Download"
+                          dl_attr = " download" if info["mirrored"] else ""
+                          act_btns.append(
+                              f'<a class="btn btn-primary btn-sm" href="{esc(info["downloadUrl"])}"{dl_attr} rel="noopener noreferrer">{esc(dl_lbl)}</a>'
+                          )
+                      jump_lbl = "Show hash" if info["hasHash"] else "Show in catalog"
+                      act_btns.append(
+                          f'<a class="btn btn-sm" href="#file-{esc(akey)}" data-jump-file="{esc(info["name"])}">{jump_lbl}</a>'
+                      )
+                      actions_html = f'          <div class="archive-actions">{"".join(act_btns)}</div>'
+                  else:
+                      missing_meta_keys.append(akey)
+                      meta_html = '          <div class="archive-file-meta" hidden></div>'
+                      if safe_fallback:
+                          actions_html = (
+                              f'          <div class="archive-actions">'
+                              f'<a class="btn btn-sm archive-gh-link" href="{esc(safe_fallback)}" target="_blank" rel="noopener noreferrer">GitHub release</a>'
+                              f'</div>'
+                          )
+                      else:
+                          actions_html = '          <div class="archive-actions"></div>'
+                  arch_cards.append(
+                      f'        <article class="archive-item" id="archive-{esc(akey)}" data-category="{esc(acat)}" data-archive-key="{esc(akey)}">\n'
+                      f'          <div class="archive-item-head">\n'
+                      f'            <h3>{esc(aname)}</h3>\n'
+                      f'            {os_badge}\n'
+                      f'          </div>\n'
+                      f'          <p>{esc(adesc)}</p>\n'
+                      f'{meta_html}\n'
+                      f'{actions_html}\n'
+                      f'        </article>'
+                  )
+
+              arch_status = (
+                  f"{linked_count} / {len(archive_items)} linked to live downloads above"
+                  if linked_count > 0
+                  else "Original installers mirrored via GitHub Releases"
+              )
+              page = replace_block(page, "<!-- ARCHIVE_STATUS_SSR_START -->", "<!-- ARCHIVE_STATUS_SSR_END -->", arch_status)
+              # Inline status replacement without extra newlines inside <span>
+              page = page.replace(
+                  f"<!-- ARCHIVE_STATUS_SSR_START -->\n{arch_status}\n<!-- ARCHIVE_STATUS_SSR_END -->",
+                  f"<!-- ARCHIVE_STATUS_SSR_START -->{arch_status}<!-- ARCHIVE_STATUS_SSR_END -->",
+                  1,
+              )
+              page = replace_block(
+                  page,
+                  "<!-- ARCHIVE_CARDS_SSR_START -->",
+                  "<!-- ARCHIVE_CARDS_SSR_END -->",
+                  "\n".join(arch_cards),
+              )
+
+              if unmapped_archive_files:
+                  print(
+                      f"::warning::Unmapped file(s) in {archive_cfg.get('repo')}: "
+                      + ", ".join(unmapped_archive_files)
+                  )
+              if missing_meta_keys:
+                  print(
+                      "::warning::archive-metadata.json entries not found in latest release: "
+                      + ", ".join(missing_meta_keys)
+                  )
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as sf:
+                      sf.write("\n### WareSoft Archive Pre-render\n\n")
+                      sf.write(f"- Linked **{linked_count} / {len(archive_items)}** installers into static HTML.\n")
+                      if unmapped_archive_files:
+                          sf.write(f"- Unmapped `.exe` files: {', '.join(unmapped_archive_files)}\n")
+                      if missing_meta_keys:
+                          sf.write(f"- Metadata keys missing from release: `{chr(44).join(missing_meta_keys)}`\n")
+              print(f"Pre-rendered WareSoft archive: {linked_count}/{len(archive_items)} linked.")
 
           index_path.write_text(page, encoding="utf-8")
           print(f"Pre-rendered {total_apps} apps ({total_files} files) into dist/index.html.")
