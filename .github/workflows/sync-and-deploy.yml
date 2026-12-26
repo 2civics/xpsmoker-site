@@ -234,8 +234,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: "2civics"
-        shell: python3 {0}
+        shell: bash
         run: |
+          python3 - <<'PY'
           import json
           import os
           import pathlib
@@ -243,6 +244,7 @@ jobs:
           import urllib.error
           import urllib.parse
           import urllib.request
+          PY
 
           owner = os.environ["OWNER"]
           token = os.environ.get("GH_TOKEN", "")
