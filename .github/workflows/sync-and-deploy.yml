@@ -1114,7 +1114,7 @@ jobs:
           index_path.write_text(page, encoding="utf-8")
           print(f"Pre-rendered {total_apps} apps ({total_files} files) into dist/index.html.")
 
-     - name: Update PAD 3.11 XML files
+      - name: Update PAD 3.11 XML files
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
