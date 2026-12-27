@@ -47,10 +47,35 @@ def clean_text(text: str, max_len: int | None = None) -> str:
 def clean_release_notes(md: str) -> str:
     if not md:
         return ""
+    # Strip HTML <img> tags (single- or multi-line) pointing at GitHub user-attachments
+    md = re.sub(
+        r"<img\b[^>]*github\.com/user-attachments/[^>]*>",
+        "",
+        md,
+        flags=re.I | re.S,
+    )
     lines = []
     for raw in md.splitlines():
         s = raw.strip()
         if not s or s == "---":
+            continue
+        # Strip inline Markdown images pointing at GitHub user-attachments
+        s = re.sub(
+            r"!\[[^\]]*\]\(\s*<?https?://github\.com/user-attachments/[^)\s>]+>?\s*(?:\"[^\"]*\"|'[^']*')?\s*\)",
+            "",
+            s,
+            flags=re.I,
+        )
+        # Drop any line still referencing github.com/user-attachments/ (matches sync-and-deploy.yml)
+        if "github.com/user-attachments/" in s.lower():
+            continue
+        s = s.strip()
+        if not s or s == "---":
+            continue
+        # Skip empty HTML wrapper tags left behind after stripping an <img> tag
+        if re.fullmatch(r"</?(p|div|br)\b[^>]*>", s, flags=re.I):
+            continue
+        if re.fullmatch(r"<(p|div)\b[^>]*>\s*</\1>", s, flags=re.I):
             continue
         s = re.sub(r"^#+\s*", "", s)
         s = re.sub(r"\*\*(.*?)\*\*", r"\1", s)
