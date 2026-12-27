@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+  <MASTER_PAD_VERSION_INFO>
+    <MASTER_PAD_VERSION>3.11</MASTER_PAD_VERSION>
+    <MASTER_PAD_EDITOR>XPsmoker PAD Generator 1.0</MASTER_PAD_EDITOR>
+    <MASTER_PAD_INFO>Portable Application Description, or PAD for short, is a data set used by software authors to share structured release information with software directories (archived PAD 3.11 specification).</MASTER_PAD_INFO>
+  </MASTER_PAD_VERSION_INFO>
+  <Company_Info>
+    <Company_Name>WareSoft Software</Company_Name>
+    <Address_1 />
+    <Address_2 />
+    <City_Town />
+    <State_Province />
+    <Zip_Postal_Code />
+    <Country />
+    <Company_WebSite_URL>https://xpsmoker.com/</Company_WebSite_URL>
+    <Contact_Info>
+      <Author_First_Name>Danny</Author_First_Name>
+      <Author_Last_Name>Wareham</Author_Last_Name>
+      <Author_Email>xpsmoker+submissions@gmail.com</Author_Email>
+      <Contact_First_Name>Danny</Contact_First_Name>
+      <Contact_Last_Name>Wareham</Contact_Last_Name>
+      <Contact_Email>xpsmoker+submissions@gmail.com</Contact_Email>
+    </Contact_Info>
+    <Support_Info>
+      <Sales_Email>xpsmoker+submissions@gmail.com</Sales_Email>
+      <Support_Email>xpsmoker+submissions@gmail.com</Support_Email>
+      <General_Email>xpsmoker+submissions@gmail.com</General_Email>
+      <Sales_Phone />
+      <Support_Phone />
+      <General_Phone />
+      <Fax_Phone />
+    </Support_Info>
+  </Company_Info>
+  <Program_Info>
+    <Program_Name>8Smoker Pro</Program_Name>
+    <Program_Version>1.0-archive</Program_Version>
+    <Program_Release_Month>12</Program_Release_Month>
+    <Program_Release_Day>08</Program_Release_Day>
+    <Program_Release_Year>2026</Program_Release_Year>
+    <Program_Cost_Dollars>0</Program_Cost_Dollars>
+    <Program_Cost_Other_Code />
+    <Program_Cost_Other />
+    <Program_Type>Freeware</Program_Type>
+    <Program_Release_Status>New Release</Program_Release_Status>
+    <Program_Install_Support>Install and Uninstall</Program_Install_Support>
+    <Program_OS_Support>Win8</Program_OS_Support>
+    <Program_Language>English</Program_Language>
+    <Program_Change_Info>Original Authenticode-signed installers for classic WareSoft Software Windows utilities and games (2003-2015). Source code is no longer available. Note: superfast.exe invokes NtShutdownSystem in ntdll.dll directly for zero-delay shutdowns, which may trigger heuristic antivirus warnings.</Program_Change_Info>
+    <Program_Specific_Category>Utilities</Program_Specific_Category>
+    <Program_Category_Class>System Utilities::System Maintenance</Program_Category_Class>
+    <Program_System_Requirements>Windows 8 (legacy 2003-2015 archive release)</Program_System_Requirements>
+    <File_Info>
+      <File_Size_Bytes>1625293</File_Size_Bytes>
+      <File_Size_K>1587</File_Size_K>
+      <File_Size_MB>1.55</File_Size_MB>
+    </File_Info>
+    <Expire_Info>
+      <Has_Expire_Info>N</Has_Expire_Info>
+      <Expire_Count />
+      <Expire_Based_On>Days</Expire_Based_On>
+      <Expire_Other_Info />
+      <Expire_Month />
+      <Expire_Day />
+      <Expire_Year />
+    </Expire_Info>
+  </Program_Info>
+  <Program_Descriptions>
+    <English>
+      <Keywords>8Smoker Pro, Windows 8, tweaker, customization, system tuning, WareSoft Software, legacy archive</Keywords>
+      <Char_Desc_45>Windows 8 tuning &amp; customization utility.</Char_Desc_45>
+      <Char_Desc_80>Legacy Windows 8 tuning and customization utility (2003-2015 archive).</Char_Desc_80>
+      <Char_Desc_250>Windows 8 tuning and system customization utility from Danny Wareham's original WareSoft Software catalog (2003-2015). Provided as an original Authenticode-signed archival installer; source code is no longer available.</Char_Desc_250>
+      <Char_Desc_450>Windows 8 tuning and system customization utility from WareSoft Software. This is the official archived, original Authenticode-signed installer from Danny Wareham's WareSoft Software catalog (2003-2015). Source code is no longer available. XPsmoker.com is the official archive; the former xp-smoker.com domain is no longer affiliated.</Char_Desc_450>
+      <Char_Desc_2000>Windows 8 tuning and system customization utility from WareSoft Software. This is the official archived, original Authenticode-signed installer from Danny Wareham's WareSoft Software catalog (2003-2015). Source code is no longer available. XPsmoker.com is the official archive; the former xp-smoker.com domain is no longer affiliated. Preserved as part of the WareSoft Software Archive (github.com/2civics/WareSoft-Software-Archive, release v1.0-archive). Provided strictly for historical preservation and legacy Windows 8 systems with SHA-256 verification on XPsmoker.com.</Char_Desc_2000>
+    </English>
+  </Program_Descriptions>
+  <Web_Info>
+    <Application_URLs>
+      <Application_Info_URL>https://xpsmoker.com/#archive-8-smoker-pro</Application_Info_URL>
+      <Application_Order_URL />
+      <Application_Screenshot_URL />
+      <Application_Icon_URL>https://xpsmoker.com/favicon-96x96.png</Application_Icon_URL>
+      <Application_XML_File_URL>https://xpsmoker.com/pad/8-smoker-pro.xml</Application_XML_File_URL>
+    </Application_URLs>
+    <Download_URLs>
+      <Primary_Download_URL>https://xpsmoker.com/downloads/WareSoft-Software-Archive/v1.0-archive/8smokerpro.exe</Primary_Download_URL>
+      <Secondary_Download_URL>https://github.com/2civics/WareSoft-Software-Archive/releases/download/v1.0-archive/8smokerpro.exe</Secondary_Download_URL>
+      <Additional_Download_URL_1 />
+      <Additional_Download_URL_2 />
+    </Download_URLs>
+  </Web_Info>
+  <Permissions>
+    <Distribution_Permissions>Freeware archival installer. May be freely distributed unmodified with attribution to Danny Wareham / XPsmoker.com.</Distribution_Permissions>
+    <EULA>Original archival software provided as-is without warranty or active support. Source code is no longer available.</EULA>
+  </Permissions>
+</XML_DIZ_INFO>

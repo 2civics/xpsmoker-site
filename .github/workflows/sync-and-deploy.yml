@@ -8,6 +8,8 @@ on:
       - 'site/**'
       - 'store-ids.json'
       - 'archive-metadata.json'
+      - 'pad-config.json'
+      - 'scripts/update-pad-files.py'
       - 'wrangler.toml'
       - '.github/workflows/sync-and-deploy.yml'
   workflow_dispatch:
@@ -1111,6 +1113,16 @@ jobs:
 
           index_path.write_text(page, encoding="utf-8")
           print(f"Pre-rendered {total_apps} apps ({total_files} files) into dist/index.html.")
+
+     - name: Update PAD 3.11 XML files
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/update-pad-files.py \
+            --config pad-config.json \
+            --apps-json dist/apps.json \
+            --site-root dist \
+            --out-dir dist/pad
 
       - name: Compute deploy fingerprint
         id: fingerprint

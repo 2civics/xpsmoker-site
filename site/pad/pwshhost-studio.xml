@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+  <MASTER_PAD_VERSION_INFO>
+    <MASTER_PAD_VERSION>3.11</MASTER_PAD_VERSION>
+    <MASTER_PAD_EDITOR>XPsmoker PAD Generator 1.0</MASTER_PAD_EDITOR>
+    <MASTER_PAD_INFO>Portable Application Description, or PAD for short, is a data set used by software authors to share structured release information with software directories (archived PAD 3.11 specification).</MASTER_PAD_INFO>
+  </MASTER_PAD_VERSION_INFO>
+  <Company_Info>
+    <Company_Name>2civics</Company_Name>
+    <Address_1 />
+    <Address_2 />
+    <City_Town />
+    <State_Province />
+    <Zip_Postal_Code />
+    <Country />
+    <Company_WebSite_URL>https://xpsmoker.com/</Company_WebSite_URL>
+    <Contact_Info>
+      <Author_First_Name>Danny</Author_First_Name>
+      <Author_Last_Name>Wareham</Author_Last_Name>
+      <Author_Email>xpsmoker+submissions@gmail.com</Author_Email>
+      <Contact_First_Name>Danny</Contact_First_Name>
+      <Contact_Last_Name>Wareham</Contact_Last_Name>
+      <Contact_Email>xpsmoker+submissions@gmail.com</Contact_Email>
+    </Contact_Info>
+    <Support_Info>
+      <Sales_Email>xpsmoker+submissions@gmail.com</Sales_Email>
+      <Support_Email>xpsmoker+submissions@gmail.com</Support_Email>
+      <General_Email>xpsmoker+submissions@gmail.com</General_Email>
+      <Sales_Phone />
+      <Support_Phone />
+      <General_Phone />
+      <Fax_Phone />
+    </Support_Info>
+  </Company_Info>
+  <Program_Info>
+    <Program_Name>PwshHost Studio</Program_Name>
+    <Program_Version>1.1.2</Program_Version>
+    <Program_Release_Month>12</Program_Release_Month>
+    <Program_Release_Day>23</Program_Release_Day>
+    <Program_Release_Year>2026</Program_Release_Year>
+    <Program_Cost_Dollars>0</Program_Cost_Dollars>
+    <Program_Cost_Other_Code />
+    <Program_Cost_Other />
+    <Program_Type>Freeware</Program_Type>
+    <Program_Release_Status>Minor Update</Program_Release_Status>
+    <Program_Install_Support>Install and Uninstall</Program_Install_Support>
+    <Program_OS_Support>Win10,Win11</Program_OS_Support>
+    <Program_Language>English</Program_Language>
+    <Program_Change_Info>v1.1.2 - .ps1 Authenticode Signing &amp; Verification Fix Fixed - Stale signature block stripping: Fixed the regex in Invoke-SignScriptInPlace (which previously looked for # SIG # prefixes on signature body lines and failed to match real # MII... blocks) so existing and stacked signature blocks are cleanly removed before re-signing. - UTF-8 BOM &amp; CRLF normalization: Updated Copy-ScriptAsUtf8Bom to strictly validate UTF-8/UTF-16 bytes even when a BOM is already present, normalize line endings to Windows CRLF, strip any prior signature blocks, and write clean UTF-8 with BOM for both staged and in-place signing. Added - Full post-sign .ps1 verification (Assert-ScriptSignatureValid): After signing (and after overwriting the original file in in-place mode), verifies UTF-8 BOM, single trailing signature block structure, Get-AuthenticodeSignature (Valid + signer + RFC 3161 timestamp), and signtool.exe verify /pa /q, logging verified signer details in the Build Log.</Program_Change_Info>
+    <Program_Specific_Category>Development</Program_Specific_Category>
+    <Program_Category_Class>Development::Other</Program_Category_Class>
+    <Program_System_Requirements>Windows 10 or Windows 11; PowerShell 5.1 or 7.x</Program_System_Requirements>
+    <File_Info>
+      <File_Size_Bytes>2673869</File_Size_Bytes>
+      <File_Size_K>2611</File_Size_K>
+      <File_Size_MB>2.55</File_Size_MB>
+    </File_Info>
+    <Expire_Info>
+      <Has_Expire_Info>N</Has_Expire_Info>
+      <Expire_Count />
+      <Expire_Based_On>Days</Expire_Based_On>
+      <Expire_Other_Info />
+      <Expire_Month />
+      <Expire_Day />
+      <Expire_Year />
+    </Expire_Info>
+  </Program_Info>
+  <Program_Descriptions>
+    <English>
+      <Keywords>PowerShell, exe wrapper, Inno Setup, GUI, installer builder, PSScriptInfo, Windows, packaging, Authenticode</Keywords>
+      <Char_Desc_45>GUI for PowerShell exe wrappers &amp; installers.</Char_Desc_45>
+      <Char_Desc_80>PowerShell GUI for building PS 7.x .exe wrappers and Inno Setup installers.</Char_Desc_80>
+      <Char_Desc_250>A PowerShell GUI for building PowerShell 7.x Windows .exe wrappers and Inno Setup installers without CLI flags. Runs on PowerShell 5.1 or 7.x, reads #PSScriptInfo metadata, keeps AppId steady across upgrades, and attaches multi-size icons.</Char_Desc_250>
+      <Char_Desc_450>A PowerShell GUI for building PowerShell 7.x Windows .exe wrappers and Inno Setup installers without fighting CLI flags. Run the studio from PowerShell 5.1 or 7.x. It reads .GUID and .VERSION from a source script's #PSScriptInfo header, keeps AppId steady across upgrades, and attaches multi-size icons. Signed with Microsoft Azure Artifact Signing (Authenticode).</Char_Desc_450>
+      <Char_Desc_2000>A PowerShell GUI for building PowerShell 7.x Windows .exe wrappers and Inno Setup installers without fighting CLI flags. Run the studio from PowerShell 5.1 or 7.x. It reads .GUID and .VERSION from a source script's #PSScriptInfo header, keeps AppId steady across upgrades, and attaches multi-size icons. Signed with Microsoft Azure Artifact Signing (Authenticode). Distributed as a signed installer mirrored directly from GitHub Releases (github.com/2civics/PwshHost-Studio) with SHA-256 verification on XPsmoker.com. Version 1.1.2 also fixes stale .ps1 signature block stripping, tightens UTF-8 BOM and CRLF normalization, and adds full post-sign .ps1 verification via Get-AuthenticodeSignature and signtool.exe.</Char_Desc_2000>
+    </English>
+  </Program_Descriptions>
+  <Web_Info>
+    <Application_URLs>
+      <Application_Info_URL>https://github.com/2civics/PwshHost-Studio</Application_Info_URL>
+      <Application_Order_URL />
+      <Application_Screenshot_URL>https://github.com/user-attachments/assets/1574174a-70de-4faa-bf7e-212f9795fd0b</Application_Screenshot_URL>
+      <Application_Icon_URL>https://xpsmoker.com/pad/icons/pwshhost-studio_icon.png</Application_Icon_URL>
+      <Application_XML_File_URL>https://xpsmoker.com/pad/pwshhost-studio.xml</Application_XML_File_URL>
+    </Application_URLs>
+    <Download_URLs>
+      <Primary_Download_URL>https://xpsmoker.com/downloads/PwshHost-Studio/v1.1.2/PwshHost-Studio-Setup-1.1.2.exe</Primary_Download_URL>
+      <Secondary_Download_URL>https://github.com/2civics/PwshHost-Studio/releases/download/v1.1.2/PwshHost-Studio-Setup-1.1.2.exe</Secondary_Download_URL>
+      <Additional_Download_URL_1 />
+      <Additional_Download_URL_2 />
+    </Download_URLs>
+  </Web_Info>
+  <Permissions>
+    <Distribution_Permissions>Freeware. May be freely distributed unmodified with attribution to Danny Wareham / XPsmoker.com.</Distribution_Permissions>
+    <EULA>This software is provided free of charge, as-is, without warranty of any kind. See the GitHub repository for full license details.</EULA>
+  </Permissions>
+</XML_DIZ_INFO>

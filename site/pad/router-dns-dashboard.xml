@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+  <MASTER_PAD_VERSION_INFO>
+    <MASTER_PAD_VERSION>3.11</MASTER_PAD_VERSION>
+    <MASTER_PAD_EDITOR>XPsmoker PAD Generator 1.0</MASTER_PAD_EDITOR>
+    <MASTER_PAD_INFO>Portable Application Description, or PAD for short, is a data set used by software authors to share structured release information with software directories (archived PAD 3.11 specification).</MASTER_PAD_INFO>
+  </MASTER_PAD_VERSION_INFO>
+  <Company_Info>
+    <Company_Name>2civics</Company_Name>
+    <Address_1 />
+    <Address_2 />
+    <City_Town />
+    <State_Province />
+    <Zip_Postal_Code />
+    <Country />
+    <Company_WebSite_URL>https://xpsmoker.com/</Company_WebSite_URL>
+    <Contact_Info>
+      <Author_First_Name>Danny</Author_First_Name>
+      <Author_Last_Name>Wareham</Author_Last_Name>
+      <Author_Email>xpsmoker+submissions@gmail.com</Author_Email>
+      <Contact_First_Name>Danny</Contact_First_Name>
+      <Contact_Last_Name>Wareham</Contact_Last_Name>
+      <Contact_Email>xpsmoker+submissions@gmail.com</Contact_Email>
+    </Contact_Info>
+    <Support_Info>
+      <Sales_Email>xpsmoker+submissions@gmail.com</Sales_Email>
+      <Support_Email>xpsmoker+submissions@gmail.com</Support_Email>
+      <General_Email>xpsmoker+submissions@gmail.com</General_Email>
+      <Sales_Phone />
+      <Support_Phone />
+      <General_Phone />
+      <Fax_Phone />
+    </Support_Info>
+  </Company_Info>
+  <Program_Info>
+    <Program_Name>Router DNS Dashboard</Program_Name>
+    <Program_Version>1.0.5</Program_Version>
+    <Program_Release_Month>12</Program_Release_Month>
+    <Program_Release_Day>23</Program_Release_Day>
+    <Program_Release_Year>2026</Program_Release_Year>
+    <Program_Cost_Dollars>0</Program_Cost_Dollars>
+    <Program_Cost_Other_Code />
+    <Program_Cost_Other />
+    <Program_Type>Freeware</Program_Type>
+    <Program_Release_Status>Minor Update</Program_Release_Status>
+    <Program_Install_Support>Install and Uninstall</Program_Install_Support>
+    <Program_OS_Support>Win10,Win11</Program_OS_Support>
+    <Program_Language>English</Program_Language>
+    <Program_Change_Info>What's New in v1.0.5 - Code signing: Now signed with Microsoft Azure Artifact Signing (Authenticode). - No functional changes: Same code and behavior as the previous version - this patch bump is strictly to ship the signed release.</Program_Change_Info>
+    <Program_Specific_Category>Internet</Program_Specific_Category>
+    <Program_Category_Class>Network &amp; Internet::Network Monitoring</Program_Category_Class>
+    <Program_System_Requirements>Windows 10 or Windows 11; SSH access to supported router</Program_System_Requirements>
+    <File_Info>
+      <File_Size_Bytes>2600468</File_Size_Bytes>
+      <File_Size_K>2540</File_Size_K>
+      <File_Size_MB>2.48</File_Size_MB>
+    </File_Info>
+    <Expire_Info>
+      <Has_Expire_Info>N</Has_Expire_Info>
+      <Expire_Count />
+      <Expire_Based_On>Days</Expire_Based_On>
+      <Expire_Other_Info />
+      <Expire_Month />
+      <Expire_Day />
+      <Expire_Year />
+    </Expire_Info>
+  </Program_Info>
+  <Program_Descriptions>
+    <English>
+      <Keywords>router, DNS cache, WireGuard, SSH, GL.iNet, OpenWrt, Merlin, UniFi, pfSense, OPNsense, firewall</Keywords>
+      <Char_Desc_45>Monitor router DNS cache and WireGuard stats.</Char_Desc_45>
+      <Char_Desc_80>SSH desktop app to view router DNS caching, WireGuard VPN, and firewall rules.</Char_Desc_80>
+      <Char_Desc_250>Windows desktop app that connects to your router over SSH to inspect DNS caching, upstream lookups, WireGuard VPN activity, and DNS firewall rules. Auto-detects GL.iNet, OpenWrt, Merlin, UniFi, and pfSense/OPNsense with multiple router profiles.</Char_Desc_250>
+      <Char_Desc_450>A Windows desktop app that connects to your router over SSH to show how well DNS caching is working, where lookups are sent, WireGuard VPN activity, and DNS firewall rules. Auto-detects GL.iNet, OpenWrt, Merlin, UniFi, and pfSense/OPNsense, saves multiple router profiles, and adapts to Dark or Light mode. Signed with Microsoft Azure Artifact Signing (Authenticode).</Char_Desc_450>
+      <Char_Desc_2000>A Windows desktop app that connects to your router over SSH to show how well DNS caching is working, where lookups are sent, WireGuard VPN activity, and DNS firewall rules. Auto-detects GL.iNet, OpenWrt, Merlin, UniFi, and pfSense/OPNsense, saves multiple router profiles, and adapts to Dark or Light mode. Signed with Microsoft Azure Artifact Signing (Authenticode). Mirrored directly from GitHub Releases (github.com/2civics/Router-DNS-Dashboard) with SHA-256 verification available on XPsmoker.com.</Char_Desc_2000>
+    </English>
+  </Program_Descriptions>
+  <Web_Info>
+    <Application_URLs>
+      <Application_Info_URL>https://github.com/2civics/Router-DNS-Dashboard</Application_Info_URL>
+      <Application_Order_URL />
+      <Application_Screenshot_URL>https://github.com/user-attachments/assets/4d689ad8-447f-43a0-9261-9c55e2750342</Application_Screenshot_URL>
+      <Application_Icon_URL>https://xpsmoker.com/pad/icons/router-dns-dashboard_icon.png</Application_Icon_URL>
+      <Application_XML_File_URL>https://xpsmoker.com/pad/router-dns-dashboard.xml</Application_XML_File_URL>
+    </Application_URLs>
+    <Download_URLs>
+      <Primary_Download_URL>https://xpsmoker.com/downloads/Router-DNS-Dashboard/v1.0.5/Router_DNSDashboard-Setup-1.0.5.exe</Primary_Download_URL>
+      <Secondary_Download_URL>https://github.com/2civics/Router-DNS-Dashboard/releases/download/v1.0.5/Router_DNSDashboard-Setup-1.0.5.exe</Secondary_Download_URL>
+      <Additional_Download_URL_1 />
+      <Additional_Download_URL_2 />
+    </Download_URLs>
+  </Web_Info>
+  <Permissions>
+    <Distribution_Permissions>Freeware. May be freely distributed unmodified with attribution to Danny Wareham / XPsmoker.com.</Distribution_Permissions>
+    <EULA>This software is provided free of charge, as-is, without warranty of any kind. See the GitHub repository for full license details.</EULA>
+  </Permissions>
+</XML_DIZ_INFO>
