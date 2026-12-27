@@ -503,4 +503,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-[file-tag: code-generated-file-baa1c4b0-8294-4ec3-8444-dac19c686c63] Processing image format validation rules
