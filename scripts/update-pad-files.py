@@ -5,6 +5,9 @@ Zero third-party dependencies (Python 3.9+ stdlib only).
 Reads exact byte sizes from local mirrored files first, then GitHub Releases API
 (using GITHUB_TOKEN when available), then HTTP HEAD Content-Length, and only
 falls back to rounded sizeMb * 1024 * 1024 as a last resort.
+Automatically mirrors remote README screenshots into <out-dir>/screenshots/
+as .png, .jpg, or .gif (verified by magic bytes) so Application_Screenshot_URL
+always uses a direct same-origin image URL with a PAD 3.11-valid extension.
 """
 from __future__ import annotations
 
@@ -145,6 +148,107 @@ def resolve_exact_size(
     return int(round(mb_val * 1024 * 1024)), "sizeMb-approx"
 
 
+ALLOWED_SCREENSHOT_EXTS = (".png", ".jpg", ".gif")
+MAX_SCREENSHOT_BYTES = 25 * 1024 * 1024  # Matches Cloudflare Workers Static Assets 25 MiB limit
+
+
+def detect_screenshot_ext(data: bytes) -> str:
+    """Return '.png', '.jpg', or '.gif' based strictly on image magic bytes."""
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return ".jpg"
+    if data.startswith((b"GIF87a", b"GIF89a")):
+        return ".gif"
+    return ""
+
+
+def find_local_screenshot(screenshots_dir: Path, slug: str, pad_base_url: str) -> str:
+    for ext in ALLOWED_SCREENSHOT_EXTS:
+        cand = screenshots_dir / f"{slug}{ext}"
+        if cand.is_file():
+            return f"{pad_base_url}/screenshots/{slug}{ext}"
+    return ""
+
+
+def mirror_screenshot(
+    slug: str,
+    raw_url: str,
+    screenshots_dir: Path,
+    pad_base_url: str,
+    cache: dict[str, tuple[str, bytes] | None],
+) -> tuple[str, str]:
+    """Download raw_url and save as <slug>.(png|jpg|gif) in screenshots_dir.
+
+    Returns (final_url, status_label). Falls back to an existing local file
+    or raw_url if download fails or the response is not PNG/JPEG/GIF.
+    """
+    if raw_url not in cache:
+        req = urllib.request.Request(
+            raw_url,
+            headers={
+                "User-Agent": "xpsmoker-pad-updater/1.0",
+                "Accept": "image/png,image/jpeg,image/gif,image/*;q=0.8,*/*;q=0.5",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                cl = resp.headers.get("Content-Length")
+                if cl and cl.isdigit() and int(cl) > MAX_SCREENSHOT_BYTES:
+                    print(
+                        f"  [warn] Screenshot for {slug} exceeds 25 MiB ({cl} B); keeping original URL",
+                        file=sys.stderr,
+                    )
+                    cache[raw_url] = None
+                else:
+                    data = resp.read(MAX_SCREENSHOT_BYTES + 1)
+                    if len(data) > MAX_SCREENSHOT_BYTES:
+                        print(
+                            f"  [warn] Screenshot for {slug} exceeds 25 MiB; keeping original URL",
+                            file=sys.stderr,
+                        )
+                        cache[raw_url] = None
+                    else:
+                        ext = detect_screenshot_ext(data)
+                        if not ext:
+                            if len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+                                reason = "unsupported WebP format (PAD 3.11 expects PNG/JPG/GIF)"
+                            else:
+                                reason = "response is not a valid PNG/JPEG/GIF image"
+                            print(
+                                f"  [warn] Screenshot for {slug} skipped ({reason}); keeping fallback URL",
+                                file=sys.stderr,
+                            )
+                            cache[raw_url] = None
+                        else:
+                            cache[raw_url] = (ext, data)
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
+            print(
+                f"  [warn] Screenshot download failed for {slug} ({raw_url}): {exc}",
+                file=sys.stderr,
+            )
+            cache[raw_url] = None
+
+    fetched = cache[raw_url]
+    if not fetched:
+        existing = find_local_screenshot(screenshots_dir, slug, pad_base_url)
+        if existing:
+            return existing, "existing-local"
+        return raw_url, "remote-fallback"
+
+    ext, data = fetched
+    screenshots_dir.mkdir(parents=True, exist_ok=True)
+    target = screenshots_dir / f"{slug}{ext}"
+    for other_ext in ALLOWED_SCREENSHOT_EXTS:
+        if other_ext != ext:
+            stale = screenshots_dir / f"{slug}{other_ext}"
+            if stale.is_file():
+                stale.unlink()
+    if not target.is_file() or target.read_bytes() != data:
+        target.write_bytes(data)
+    return f"{pad_base_url}/screenshots/{slug}{ext}", f"mirrored:{slug}{ext} ({len(data)} B)"
+
+
 def add_text(parent: ET.Element, tag: str, value: str) -> ET.Element:
     el = ET.SubElement(parent, tag)
     el.text = "" if value is None else str(value)
@@ -263,6 +367,7 @@ def main() -> int:
     parser.add_argument("--out-dir", default="site/pad", help="Output folder for *.xml files")
     parser.add_argument("--skip-github-api", action="store_true", help="Do not query GitHub Releases API")
     parser.add_argument("--skip-http-head", action="store_true", help="Do not run HTTP HEAD for Content-Length")
+    parser.add_argument("--skip-screenshots", action="store_true", help="Do not download/mirror remote screenshots")
     args = parser.parse_args()
 
     cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
@@ -274,8 +379,10 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     gh_cache: dict[tuple[str, str], dict[str, dict]] = {}
+    screenshot_cache: dict[str, tuple[str, bytes] | None] = {}
     owner = defaults.get("github_owner", "2civics")
     pad_base_url = defaults["pad_base_url"].rstrip("/")
+    screenshots_dir = out_dir / "screenshots"
     updated = 0
 
     for item in cfg["apps"]:
@@ -327,7 +434,26 @@ def main() -> int:
 
         ss_override = (item.get("screenshot_url_override") or "").strip()
         ss_list = app.get("screenshots") or []
-        screenshot_url = ss_override or app.get("screenshotUrl") or (ss_list[0] if ss_list else "")
+        raw_ss_url = (app.get("screenshotUrl") or (ss_list[0] if ss_list else "")).strip()
+        ss_status = "none"
+        if ss_override:
+            screenshot_url = ss_override
+            ss_status = "override"
+        elif raw_ss_url:
+            if not args.skip_screenshots and raw_ss_url.startswith(("https://", "http://")):
+                screenshot_url, ss_status = mirror_screenshot(
+                    slug, raw_ss_url, screenshots_dir, pad_base_url, screenshot_cache
+                )
+            else:
+                screenshot_url = raw_ss_url
+                ss_status = "remote-skip"
+        else:
+            local_ss = find_local_screenshot(screenshots_dir, slug, pad_base_url)
+            if local_ss:
+                screenshot_url = local_ss
+                ss_status = "local-auto"
+            else:
+                screenshot_url = ""
 
         icon_override = (item.get("icon_url_override") or "").strip()
         local_icon_name = f"{slug}_icon.png"
@@ -365,7 +491,10 @@ def main() -> int:
 
         out_path = out_dir / f"{slug}.xml"
         out_path.write_bytes(build_pad_xml(entry))
-        print(f"Updated {out_path} | v{ver_clean} | {rel_year}-{rel_month}-{rel_day} | {size_bytes} B ({size_src})")
+        print(
+            f"Updated {out_path} | v{ver_clean} | {rel_year}-{rel_month}-{rel_day} "
+            f"| {size_bytes} B ({size_src}) | ss={ss_status}"
+        )
         updated += 1
 
     print(f"Done: {updated} PAD 3.11 XML file(s) written to {out_dir}")
@@ -374,3 +503,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+[file-tag: code-generated-file-baa1c4b0-8294-4ec3-8444-dac19c686c63] Processing image format validation rules
