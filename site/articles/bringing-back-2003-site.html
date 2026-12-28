@@ -925,7 +925,7 @@
         <div class="article-body">
           <p>Earlier this month, I dug through an old backup drive, found my original WareSoft Software installers from 2003&ndash;2015, and <a href="/articles/waresoft-software-archive">archived them on GitHub</a> for retro-computing enthusiasts. That post was the nostalgia trip&mdash;what the tools did, how they tuned vintage OS environments, and which ones still run on Windows 11.</p>
 
-          <p>This is the engineering reality I left out: what actually broke once I decided to revive <code>xpsmoker.com</code> as a permanent home for both those legacy builds and the open-source PowerShell tools I write today.</p>
+          <p>This is the engineering reality I left out: what actually broke once I decided to revive <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> as a permanent home for both those legacy builds and the open-source PowerShell tools I write today.</p>
 
           <p>I thought throwing a static archive online would take an afternoon. It didn&rsquo;t. Between modern antivirus heuristics, security-minded DNS, decades-old XML metadata standards, and store testing pitfalls, resurrecting a 23-year-old software brand in 2026 came with plenty of friction.</p>
 
@@ -945,7 +945,7 @@
 
           <h2 id="ditching-bloat-cloudflare-pages">Ditching Bloat: Static HTML on Cloudflare Pages<a class="heading-anchor" href="#ditching-bloat-cloudflare-pages" aria-label="Link to section">#</a></h2>
 
-          <p>I didn&rsquo;t want a CMS, a database, or a server to babysit. I moved <code>xpsmoker.com</code> off GoDaddy to Cloudflare Registrar, enabled DNSSEC, and hosted the site on Cloudflare Pages powered by a public repository (<code>github.com/2civics/xpsmoker-site</code>).</p>
+          <p>I didn&rsquo;t want a CMS, a database, or a server to babysit. I moved <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> off GoDaddy to Cloudflare Registrar, enabled DNSSEC, and hosted the site on Cloudflare Pages powered by a public repository (<a href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer"><code>github.com/2civics/xpsmoker-site</code></a>).</p>
 
           <p>The architecture is entirely plain HTML and CSS with zero build-step overhead:</p>
 
@@ -961,7 +961,7 @@
 
           <h2 id="locking-down-email-dns">Locking Down Email DNS (And Breaking My Own Lookups)<a class="heading-anchor" href="#locking-down-email-dns" aria-label="Link to section">#</a></h2>
 
-          <p>Active old domains are prime targets for spoofing tests. Since <code>xpsmoker.com</code> doesn&rsquo;t send email at all, I locked it down with strict anti-spoofing records:</p>
+          <p>Active old domains are prime targets for spoofing tests. Since <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> doesn&rsquo;t send email at all, I locked it down with strict anti-spoofing records:</p>
 
           <ul>
             <li>A <strong>Null MX</strong> record advertising that the domain does not accept incoming mail (<code>0 .</code>)</li>
@@ -1018,7 +1018,7 @@
 
           <p>The final rule I established for this revival was simple: own the original copy.</p>
 
-          <p>Everything&mdash;legacy archives, network troubleshooting, PowerShell tooling, and infrastructure retrospectives&mdash;lands on <code>xpsmoker.com</code> first. I cross-post to DEV Community with the <code>canonical_url</code> pointed directly back to my site, and share condensed takeaways on X.com.</p>
+          <p>Everything&mdash;legacy archives, network troubleshooting, PowerShell tooling, and infrastructure retrospectives&mdash;lands on <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> first. I cross-post to DEV Community with the <code>canonical_url</code> pointed directly back to my site, and share condensed takeaways on X.com.</p>
 
           <p>Third-party platforms are fantastic for reach, but the domain is where the permanent archive, direct SHA-256 hash verifications, and signed downloads live.</p>
 
