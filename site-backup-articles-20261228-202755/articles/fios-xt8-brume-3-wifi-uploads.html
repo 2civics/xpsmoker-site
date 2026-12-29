@@ -6,38 +6,38 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d17">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6fb">
-  <meta name="description" content="Two free, open-source Windows PowerShell tools—Asus-DNS-Watchdog and Asus-Nat-View—to enforce port 53 DNS redirection on stock ASUSWRT routers over SSH and verify live NAT hit counters.">
+  <meta name="description" content="After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber, wireless uploads hit a wall on an ASUS ZenWiFi XT8 v2 until moving routing to a GL.iNet Brume 3 (GL-MT5000).">
   <meta name="author" content="Danny Wareham">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://xpsmoker.com/articles/force-adguard-dns-stock-asus-router">
-  <title>How to Force AdGuard DNS on a Stock ASUS Router—and Prove It's Working | XPsmoker.com</title>
+  <link rel="canonical" href="https://xpsmoker.com/articles/fios-xt8-brume-3-wifi-uploads">
+  <title>Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3 | XPsmoker.com</title>
 
   <!-- Open Graph (Facebook, LinkedIn, Discord, iMessage) -->
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="XPsmoker.com">
-  <meta property="og:title" content="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working">
-  <meta property="og:description" content="Two free, open-source Windows PowerShell tools—Asus-DNS-Watchdog and Asus-Nat-View—to enforce port 53 DNS redirection on stock ASUSWRT routers over SSH and verify live NAT hit counters.">
-  <meta property="og:url" content="https://xpsmoker.com/articles/force-adguard-dns-stock-asus-router">
-  <meta property="og:image" content="https://xpsmoker.com/articles/img/asus-adguard-dns-cover.webp">
-  <meta property="og:image:width" content="766">
-  <meta property="og:image:height" content="306">
-  <meta property="og:image:alt" content="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working">
-  <meta property="article:published_time" content="2026-12-05T10:05:35Z">
+  <meta property="og:title" content="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3">
+  <meta property="og:description" content="After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber, wireless uploads hit a wall on an ASUS ZenWiFi XT8 v2 until moving routing to a GL.iNet Brume 3 (GL-MT5000).">
+  <meta property="og:url" content="https://xpsmoker.com/articles/fios-xt8-brume-3-wifi-uploads">
+  <meta property="og:image" content="https://xpsmoker.com/articles/img/rqvuwi4orqwn88270zwq.webp">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3">
+  <meta property="article:published_time" content="2026-12-06T21:28:31Z">
   <meta property="article:author" content="Danny Wareham">
   <meta property="article:tag" content="networking">
-  <meta property="article:tag" content="dns">
-  <meta property="article:tag" content="powershell">
-  <meta property="article:tag" content="opensource">
+  <meta property="article:tag" content="homelab">
+  <meta property="article:tag" content="openwrt">
+  <meta property="article:tag" content="wifi">
 
   <!-- X / Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@2civicswaresoft">
   <meta name="twitter:creator" content="@2civicswaresoft">
-  <meta name="twitter:title" content="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working">
-  <meta name="twitter:description" content="Two free, open-source Windows PowerShell tools—Asus-DNS-Watchdog and Asus-Nat-View—to enforce port 53 DNS redirection on stock ASUSWRT routers over SSH and verify live NAT hit counters.">
-  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/asus-adguard-dns-cover.webp">
-  <meta name="twitter:image:alt" content="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working">
+  <meta name="twitter:title" content="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3">
+  <meta name="twitter:description" content="After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber, wireless uploads hit a wall on an ASUS ZenWiFi XT8 v2 until moving routing to a GL.iNet Brume 3 (GL-MT5000).">
+  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/rqvuwi4orqwn88270zwq.webp">
+  <meta name="twitter:image:alt" content="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3">
 
   <!-- Favicons (root-relative so they resolve cleanly from /articles/) -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -50,14 +50,14 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "How to Force AdGuard DNS on a Stock ASUS Router\u2014and Prove It's Working",
-  "description": "Two free, open-source Windows PowerShell tools\u2014Asus-DNS-Watchdog and Asus-Nat-View\u2014to enforce port 53 DNS redirection on stock ASUSWRT routers over SSH and verify live NAT hit counters.",
-  "datePublished": "2026-12-05T10:05:35Z",
-  "dateModified": "2026-12-05T10:05:35Z",
+  "headline": "Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3",
+  "description": "After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber, wireless uploads hit a wall on an ASUS ZenWiFi XT8 v2 until moving routing to a GL.iNet Brume 3 (GL-MT5000).",
+  "datePublished": "2026-12-06T21:28:31Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "image": [
-    "https://xpsmoker.com/articles/img/asus-adguard-dns-cover.webp"
+    "https://xpsmoker.com/articles/img/rqvuwi4orqwn88270zwq.webp"
   ],
-  "keywords": "networking, dns, powershell, opensource",
+  "keywords": "networking, homelab, openwrt, wifi",
   "author": {
     "@type": "Person",
     "name": "Danny Wareham",
@@ -70,20 +70,12 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://xpsmoker.com/articles/force-adguard-dns-stock-asus-router"
+    "@id": "https://xpsmoker.com/articles/fios-xt8-brume-3-wifi-uploads"
   }
 }
   </script>
 
   <!-- Prevent theme flash when navigating between pages -->
-  <script>
-    try {
-      const saved = localStorage.getItem("xpsmoker-theme");
-      if (saved === "light" || saved === "dark") {
-        document.documentElement.setAttribute("data-theme", saved);
-      }
-    } catch {}
-  </script>
 
   <style>
     :root {
@@ -888,12 +880,12 @@
     <div class="article-shell">
       <nav class="crumb" aria-label="Breadcrumb">
         <a href="/articles/">← Back to Articles</a>
-        <span>Also published on <a href="https://x.com/2civicswaresoft/status/2129155214078812366" target="_blank" rel="noopener noreferrer">X.com</a></span>
+        <span>Also published on <a href="https://dev.to/2civics/fixing-slow-wi-fi-upload-speeds-on-verizon-fios-with-an-asus-zenwifi-xt8-v2-and-glinet-brume-3-1lma" target="_blank" rel="noopener noreferrer">DEV Community</a> and <a href="https://x.com/2civicswaresoft/status/2129683914453352781" target="_blank" rel="noopener noreferrer">X.com</a></span>
       </nav>
 
       <article class="article-card">
-        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/asus-adguard-dns-cover.webp" data-lightbox-title="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working" aria-label="Expand cover image">
-          <img src="/articles/img/asus-adguard-dns-cover.webp" alt="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working" width="766" height="306" loading="eager" referrerpolicy="no-referrer">
+        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/rqvuwi4orqwn88270zwq.webp" data-lightbox-title="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3" aria-label="Expand cover image">
+          <img src="/articles/img/rqvuwi4orqwn88270zwq.webp" alt="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3" width="1000" height="420" loading="eager" referrerpolicy="no-referrer">
           <span class="media-pill">Expand</span>
         </button>
 
@@ -904,91 +896,120 @@
               <span>Danny Wareham</span>
             </a>
             <span aria-hidden="true">·</span>
-            <time datetime="2026-12-05T10:05:35Z">December 5, 2026</time>
+            <time datetime="2026-12-06T21:28:31Z">December 6, 2026</time>
             <span aria-hidden="true">·</span>
-            <span>1 min read</span>
+            <span>4 min read</span>
           </div>
 
-          <h1 class="article-title">How to Force AdGuard DNS on a Stock ASUS Router—and Prove It's Working</h1>
-          <p class="article-lead">Two free, open-source Windows PowerShell tools—Asus-DNS-Watchdog and Asus-Nat-View—to enforce port 53 DNS redirection on stock ASUSWRT routers over SSH and verify live NAT hit counters.</p>
+          <h1 class="article-title">Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3</h1>
+          <p class="article-lead">After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber, wireless uploads hit a wall on an ASUS ZenWiFi XT8 v2 until moving routing to a GL.iNet Brume 3 (GL-MT5000).</p>
 
           <div class="tag-row" aria-label="Article tags">
-            <span class="badge badge-tag">#networking</span>
-            <span class="badge badge-tag">#dns</span>
-            <span class="badge badge-tag">#powershell</span>
-            <span class="badge badge-tag">#opensource</span>
+          <span class="badge badge-tag">#networking</span>
+          <span class="badge badge-tag">#homelab</span>
+          <span class="badge badge-tag">#openwrt</span>
+          <span class="badge badge-tag">#wifi</span>
           </div>
         </div>
 
         <div class="article-body">
-          <p>Most smart TVs, streaming sticks, and IoT devices flat-out ignore the DNS server you hand out over DHCP. They hardcode 8.8.8.8 or 1.1.1.1 straight into their firmware, silently bypassing your AdGuard Private DNS filters and tracking protections.</p>
+          <p>After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber on November 28, I ran straight into one of the most frustrating home networking bottlenecks I have dealt with in years.</p>
 
-          <p>On ASUS routers running Merlin firmware, DNS Director handles this out of the box. On stock ASUSWRT firmware—like the ZenWiFi XT8—you don't have that option.</p>
+          <p>On Xfinity, using my <strong>ARRIS SURFboard S34</strong> cable modem paired with an <strong>ASUS ZenWiFi XT8 (v2)</strong> mesh system, wireless performance was never a problem. Downloads regularly hit around 880 Mbps over Wi-Fi, and uploads sat right at Xfinity's 40 Mbps cap. When Verizon Fios became an option for symmetrical 1 Gbps fiber through a <strong>Nokia G-211M-C ONT</strong>, I expected my wireless speeds to jump—especially on the upload side.</p>
 
-          <p>So I built two free, open-source Windows PowerShell tools to close that gap without flashing third-party firmware.</p>
+          <p>Instead, my wireless upload speeds hit a wall.</p>
 
-          <h2 id="1-enforcing-dns-rules-with-asus-dns-watchdog">1. Enforcing DNS Rules With Asus-DNS-Watchdog<a class="heading-anchor" href="#1-enforcing-dns-rules-with-asus-dns-watchdog" aria-label="Link to section">#</a></h2>
+          <h2 id="the-symptom-great-wired-speeds-crippled-wifi-uploads">The Symptom: Great Wired Speeds, Crippled Wi-Fi Uploads<a class="heading-anchor" href="#the-symptom-great-wired-speeds-crippled-wifi-uploads" aria-label="Link to section">#</a></h2>
 
-          <p><strong>Asus-DNS-Watchdog</strong> connects to your stock ASUS router over key-based SSH and deploys a persistent watchdog script (<code>/jffs/dns_watchdog.sh</code>). It injects <code>iptables</code> NAT rules into the <code>PREROUTING</code> chain to intercept outbound port 53 DNS traffic, redirect those queries to your chosen DNS resolver, and block DNS-over-HTTPS bypass attempts—automatically re-applying the rules after WAN resets or router reboots.</p>
-
-          <figure class="article-figure">
-            <button type="button" class="article-media" data-lightbox-src="/articles/img/asus-dns-watchdog.png" data-lightbox-title="Asus-DNS-Watchdog deploying persistent iptables PREROUTING rules" aria-label="Expand screenshot: Asus-DNS-Watchdog deploying persistent iptables PREROUTING rules">
-              <img src="/articles/img/asus-dns-watchdog.png" alt="Asus-DNS-Watchdog deploying persistent iptables PREROUTING rules over SSH to force port 53 DNS traffic to AdGuard Private DNS on stock ASUSWRT." loading="lazy" width="766" height="509" referrerpolicy="no-referrer">
-              <span class="media-pill">Expand</span>
-            </button>
-            <figcaption>Asus-DNS-Watchdog deploying persistent iptables PREROUTING rules over SSH to force port 53 DNS traffic to AdGuard Private DNS on stock ASUSWRT.</figcaption>
-          </figure>
-
-          <h2 id="2-verifying-live-interceptions-with-asus-nat-view">2. Verifying Live Interceptions With Asus-Nat-View<a class="heading-anchor" href="#2-verifying-live-interceptions-with-asus-nat-view" aria-label="Link to section">#</a></h2>
-
-          <p>Writing firewall rules is one thing; knowing they are actively catching rogue traffic is another. <strong>Asus-Nat-View</strong> pulls your router's live <code>PREROUTING</code>, <code>POSTROUTING</code>, and <code>VSERVER</code> NAT tables into a clean Windows GUI so you don't have to stare at raw SSH terminal output.</p>
-
-          <p>To see Asus-DNS-Watchdog working in real time:</p>
+          <p>Right after the Fios install, I ran baseline tests to isolate where the slowdown was happening:</p>
 
           <ul>
-            <li>Open Asus-Nat-View and look at the <code>PREROUTING</code> chain for the port 53 redirection rules.</li>
-            <li>Run a hardcoded lookup from PowerShell on any PC on your LAN: <code>Resolve-DnsName example.com -Server 8.8.8.8</code> or <code>nslookup example.com 8.8.8.8</code></li>
-            <li>Hit <strong>Refresh</strong> in Asus-Nat-View and watch the <strong>Packets</strong> and <strong>Bytes</strong> hit counters jump immediately—proving your router caught the bypass attempt on the wire.</li>
+            <li><strong>Wired directly to the ASUS ZenWiFi XT8 v2:</strong> ~947 Mbps down / ~922 Mbps up</li>
+            <li><strong>Wireless on the ASUS ZenWiFi XT8 v2:</strong> ~700–720 Mbps down / ~200–250 Mbps up (with occasional dips down to 100–150 Mbps)</li>
           </ul>
+
+          <p>That gap made no sense on paper. Even more telling, running local <code>iperf3</code> tests over Wi-Fi between my devices and a wired PC hit roughly 806 Mbps down and 697 Mbps up. The Wi-Fi radios on the <strong>ASUS ZenWiFi XT8 v2</strong> were more than capable of pushing fast upload traffic across my local network. The bottleneck only appeared when wireless traffic crossed the XT8's WAN interface out to the <strong>Nokia G-211M-C ONT</strong>.</p>
+
+          <h2 id="going-down-the-troubleshooting-rabbit-hole">Going Down the Troubleshooting Rabbit Hole<a class="heading-anchor" href="#going-down-the-troubleshooting-rabbit-hole" aria-label="Link to section">#</a></h2>
+
+          <p>Before spending a dime on new hardware, I tried every wireless and router-level adjustment available on the <strong>ASUS ZenWiFi XT8 v2</strong>:</p>
+
+          <ol>
+            <li><strong>Channel and bandwidth tuning:</strong> I tested multiple 5 GHz channels (36, 40, 48, and 153), switched between 80 MHz and 160 MHz channel widths, and tested both dedicated <code>5 GHz-2</code> backhaul and shared backhaul configurations.</li>
+            <li><strong>Router feature toggles:</strong> I disabled IPv6, checked QoS and Bandwidth Limiter settings to ensure nothing was throttling traffic, and tested Dual WAN failover routing through a 1 Gbps LAN port instead of the 2.5G WAN port.</li>
+            <li><strong>Deep SSH diagnostics:</strong> Logging into the XT8 over SSH, I inspected Broadcom packet acceleration and traffic-shaping internals—testing <code>fcctl</code> Flow Cache states, checking interface counters with <code>ethctl</code> and <code>ethtool</code>, and inspecting <code>wl</code> and <code>tmctl</code> shaper queues.</li>
+          </ol>
+
+          <p>None of it produced a lasting fix. This turns out to be a well-known friction point between certain Broadcom-based ASUS routers (especially their 2.5G WAN ports) and Verizon Fios ONTs, where Ethernet flow-control and packet-buffering mismatches throttle WAN-bound wireless traffic even while wired Ethernet passes right through at full line rate.</p>
+
+          <h2 id="the-unmanaged-switch-experiment">The Unmanaged Switch Experiment<a class="heading-anchor" href="#the-unmanaged-switch-experiment" aria-label="Link to section">#</a></h2>
+
+          <p>While digging through Fios and ASUS networking threads, one recurring workaround kept coming up: placing an unmanaged Gigabit switch between the ONT and the router's WAN port to buffer and normalize link negotiation and flow control.</p>
+
+          <p>I picked up a <strong>TP-Link TL-SG705</strong> 5-port unmanaged Gigabit switch and placed it directly between the <strong>Nokia G-211M-C ONT</strong> and the <strong>ASUS ZenWiFi XT8 v2</strong> WAN port.</p>
+
+          <p>It helped—slightly. Wireless downloads crept up into the 790–850 Mbps range, and uploads occasionally bumped closer to 250–280 Mbps. Still, it was inconsistent and nowhere near the ~922 Mbps upload speeds my wired connection was getting. A Band-Aid on the physical link layer wasn't going to fix how the XT8 was handling WAN routing and NAT.</p>
+
+          <h2 id="taking-routing-away-from-the-xt8-with-the-glinet-brume-3">Taking Routing Away from the XT8 with the GL.iNet Brume 3<a class="heading-anchor" href="#taking-routing-away-from-the-xt8-with-the-glinet-brume-3" aria-label="Link to section">#</a></h2>
+
+          <p>At that point, I stopped trying to force the <strong>ASUS ZenWiFi XT8 v2</strong> to act as both my primary gateway and my wireless system. The XT8's Wi-Fi hardware was solid; its WAN routing behavior against the Fios ONT was the weak link.</p>
+
+          <p>I decided to put a dedicated wired gateway in front of it and ordered the <strong>GL.iNet Brume 3 (GL-MT5000)</strong>. Built around a quad-core MediaTek processor with three 2.5GbE ports and OpenWrt-based firmware, the Brume 3 has no built-in Wi-Fi—its entire job is fast, clean routing, firewalling, and VPN throughput.</p>
+
+          <p>Moving to the new setup took just a few steps:</p>
+
+          <ol>
+            <li><strong>Removed the TP-Link TL-SG705 switch completely</strong> from the network chain.</li>
+            <li><strong>Connected the Nokia G-211M-C ONT directly to the WAN port</strong> of the <strong>GL.iNet Brume 3 (GL-MT5000)</strong>.</li>
+            <li><strong>Factory-reset the ASUS ZenWiFi XT8 v2</strong> and configured it in <strong>Access Point (AP) mode</strong>, plugged directly into a LAN port on the Brume 3.</li>
+          </ol>
+
+          <h2 id="the-result-no-extra-switch-needed-and-full-wireless-speeds">The Result: No Extra Switch Needed and Full Wireless Speeds<a class="heading-anchor" href="#the-result-no-extra-switch-needed-and-full-wireless-speeds" aria-label="Link to section">#</a></h2>
+
+          <p>With the <strong>GL.iNet Brume 3 (GL-MT5000)</strong> handling all WAN negotiation, DHCP, NAT, and DNS duties—and the <strong>ASUS ZenWiFi XT8 v2</strong> strictly focused on broadcasting Wi-Fi in AP mode—the upload bottleneck vanished immediately.</p>
+
+          <p>My final topology is cleaner than when I started:</p>
+
+          <p><code>Nokia G-211M-C ONT</code> ➔ <code>GL.iNet Brume 3 (GL-MT5000)</code> ➔ <code>ASUS ZenWiFi XT8 v2 (AP Mode)</code></p>
+
+          <p>The <strong>TP-Link TL-SG705</strong> unmanaged switch is back in the box and completely unnecessary now. Without an extra hop or hacky workarounds, my wireless devices finally get the fast, consistent download and upload speeds I switched to Verizon Fios for in the first place.</p>
+
+          <hr>
 
           <figure class="article-figure">
-            <button type="button" class="article-media" data-lightbox-src="/articles/img/asus-nat-view.png" data-lightbox-title="Asus-Nat-View inspecting live PREROUTING NAT tables" aria-label="Expand screenshot: Asus-Nat-View inspecting live PREROUTING NAT tables">
-              <img src="/articles/img/asus-nat-view.png" alt="Asus-Nat-View inspecting live PREROUTING NAT tables, showing packet and byte hit counters climbing as hardcoded DNS bypass attempts are intercepted." loading="lazy" width="794" height="259" referrerpolicy="no-referrer">
+            <button type="button" class="article-media" data-lightbox-src="/articles/img/7xybq9vf44pi5c87w6vz.webp" data-lightbox-title="Wireless speed test on Verizon Fios" aria-label="Expand screenshot: Wireless speed test on Verizon Fios">
+              <img src="/articles/img/7xybq9vf44pi5c87w6vz.webp" alt="Wireless speed test on Verizon Fios" loading="lazy" width="800" height="650" referrerpolicy="no-referrer">
               <span class="media-pill">Expand</span>
             </button>
-            <figcaption>Asus-Nat-View inspecting live PREROUTING NAT tables, showing packet and byte hit counters climbing as hardcoded DNS bypass attempts are intercepted.</figcaption>
+            <figcaption>Wireless speed test after moving routing to the GL.iNet Brume 3 (GL-MT5000) with the ASUS ZenWiFi XT8 v2 in Access Point mode.</figcaption>
           </figure>
 
-          <h2 id="grab-both-tools-on-github">Grab Both Tools on GitHub<a class="heading-anchor" href="#grab-both-tools-on-github" aria-label="Link to section">#</a></h2>
+          <hr>
 
-          <ul>
-            <li><strong>Asus-DNS-Watchdog:</strong> <a href="https://github.com/2civics/Asus-DNS-Watchdog" target="_blank" rel="noopener noreferrer">https://github.com/2civics/Asus-DNS-Watchdog</a></li>
-            <li><strong>Asus-Nat-View:</strong> <a href="https://github.com/2civics/Asus-Nat-View" target="_blank" rel="noopener noreferrer">https://github.com/2civics/Asus-Nat-View</a></li>
-          </ul>
-
-          <p>If you run a stock ASUS router or mesh system, how are you stopping IoT devices from bypassing your DNS right now?</p>
+          <p>If you are fighting unexplained Wi-Fi upload caps on Verizon Fios with an <strong>ASUS ZenWiFi XT8</strong>—and you have already verified that wired speeds at the router are fine—stop burning hours tweaking wireless channels or buying inline switches. Offloading routing to a dedicated gateway like the <strong>GL.iNet Brume 3 (GL-MT5000)</strong> and demoting the XT8 to pure AP duty solves the root cause cleanly.</p>
+          <h2 id="update-deco-wb22000">Update: Switched to TP-Link Deco WB22000 in AP Mode<a class="heading-anchor" href="#update-deco-wb22000" aria-label="Link to section">#</a></h2>
+          <p><strong>Update (December 2026):</strong> While staying on the <strong>ASUS ZenWiFi XT8 v2</strong> in AP mode improved speeds—especially uploads—they remained inconsistent due to DFS radar interference. I have since switched to a <strong>TP-Link Deco WB22000</strong> mesh setup in Access Point mode behind my <strong>GL.iNet Brume 3 (GL-MT5000)</strong>, and it has been rock-solid stable and fast with the 6 GHz band not suffering from DFS radar interference.</p>
+          <p>For the background on leaving cable and why I moved to Fios in the first place, see <a href="/articles/left-xfinity-for-verizon-fios-mid-split">Why I Finally Left Xfinity for Verizon Fios After Waiting a Year for Mid-Split</a>.</p>
         </div>
 
         <aside class="article-cta" aria-label="Downloads and discussion">
-          <p>Inspect both tools on GitHub, grab direct SHA-256-verified builds from XPsmoker.com, or check the post on X.com.</p>
+          <p>Grab direct, SHA-256-verified builds from the XPsmoker.com homepage, inspect the source on GitHub, or join the discussion on DEV Community.</p>
           <div class="article-cta-actions">
             <a class="btn btn-primary" href="/">All Downloads</a>
-            <a class="btn" href="https://github.com/2civics/Asus-DNS-Watchdog" target="_blank" rel="noopener noreferrer">Asus-DNS-Watchdog on GitHub</a>
-            <a class="btn" href="https://github.com/2civics/Asus-Nat-View" target="_blank" rel="noopener noreferrer">Asus-Nat-View on GitHub</a>
-            <a class="btn" href="https://x.com/2civicswaresoft/status/2129155214078812366" target="_blank" rel="noopener noreferrer">View on X.com</a>
+            <a class="btn" href="/articles/">All Articles</a>
+            <a class="btn" href="https://dev.to/2civics/fixing-slow-wi-fi-upload-speeds-on-verizon-fios-with-an-asus-zenwifi-xt8-v2-and-glinet-brume-3-1lma" target="_blank" rel="noopener noreferrer">Discuss on DEV</a>
             <a class="btn" href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer">@2civicswaresoft</a>
           </div>
         </aside>
       </article>
-
       <nav class="post-nav" aria-label="More articles">
-        <a class="post-nav-link" href="/articles/browser-notification-scareware">
+        <a class="post-nav-link" href="/articles/security-audit-system-repair-studio">
           <span class="post-nav-label">← Older</span>
-          <span class="post-nav-title">Microsoft Defender Said the PC Was Clean. The Screen Was Covered in &quot;Virus&quot; Alerts.</span>
+          <span class="post-nav-title">Most Windows Repair Tools Wipe Your Logs Before You Even Read Them. I Built One That Doesn&#39;t.</span>
         </a>
-        <a class="post-nav-link is-next" href="/articles/left-xfinity-for-verizon-fios-mid-split">
+        <a class="post-nav-link is-next" href="/articles/windows-fix-studio">
           <span class="post-nav-label">Newer →</span>
-          <span class="post-nav-title">Why I Finally Left Xfinity for Verizon Fios After Waiting a Year for Mid-Split</span>
+          <span class="post-nav-title">I Built a Free Windows Repair &amp; Troubleshooting Tool in One PowerShell Script</span>
         </a>
       </nav>
     </div>
@@ -1024,142 +1045,6 @@
     </div>
   </div>
 
-  <script>
-    (() => {
-      const THEME_KEY = "xpsmoker-theme";
-      const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-      const root = document.documentElement;
-      const themeBtn = document.getElementById("theme-toggle");
-      const lightbox = document.getElementById("lightbox");
-      const lbTitle = document.getElementById("lightbox-title");
-      const lbImg = document.getElementById("lb-img");
-      const lbOpen = document.getElementById("lb-open");
-      const lbClose = document.getElementById("lb-close");
-      let returnFocus = null;
-
-      function getSavedTheme() {
-        try {
-          const val = localStorage.getItem(THEME_KEY);
-          return val === "light" || val === "dark" ? val : "";
-        } catch {
-          return "";
-        }
-      }
-
-      function saveTheme(val) {
-        try {
-          localStorage.setItem(THEME_KEY, val);
-        } catch {}
-      }
-
-      function getEffectiveTheme(saved) {
-        if (saved === "light" || saved === "dark") return saved;
-        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-          ? "light"
-          : "dark";
-      }
-
-      function applyTheme(saved) {
-        if (saved === "light" || saved === "dark") {
-          root.setAttribute("data-theme", saved);
-        } else {
-          root.removeAttribute("data-theme");
-        }
-        const effective = getEffectiveTheme(saved);
-        themeBtn.textContent = effective === "light" ? "Dark mode" : "Light mode";
-        themeBtn.setAttribute("aria-label", `Switch to ${effective === "light" ? "dark" : "light"} mode`);
-      }
-
-      applyTheme(getSavedTheme());
-
-      themeBtn.addEventListener("click", () => {
-        const next = getEffectiveTheme(getSavedTheme()) === "light" ? "dark" : "light";
-        saveTheme(next);
-        applyTheme(next);
-      });
-
-      if (window.matchMedia) {
-        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
-          if (!getSavedTheme()) applyTheme("");
-        });
-      }
-
-      function openLightbox(src, title, triggerEl) {
-        if (!src) return;
-        returnFocus = triggerEl || null;
-        lbTitle.textContent = title || "Preview";
-        lbImg.src = src;
-        lbImg.alt = title || "Preview image";
-        lbOpen.href = src;
-        lightbox.hidden = false;
-        document.body.style.overflow = "hidden";
-        lbClose.focus();
-      }
-
-      function closeLightbox() {
-        if (lightbox.hidden) return;
-        lightbox.hidden = true;
-        lbImg.src = BLANK_IMG;
-        document.body.style.overflow = "";
-        if (returnFocus && typeof returnFocus.focus === "function") {
-          returnFocus.focus();
-        }
-      }
-
-      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openLightbox(
-            btn.getAttribute("data-lightbox-src"),
-            btn.getAttribute("data-lightbox-title"),
-            btn
-          );
-        });
-      });
-
-      async function copyText(text, btn, idleLabel) {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            document.execCommand("copy");
-            ta.remove();
-          }
-          btn.textContent = "Copied";
-          btn.classList.add("is-copied");
-        } catch {
-          btn.textContent = "Copy failed";
-        }
-        window.clearTimeout(btn._copyTimer);
-        btn._copyTimer = window.setTimeout(() => {
-          btn.textContent = idleLabel;
-          btn.classList.remove("is-copied");
-        }, 1600);
-      }
-
-      document.querySelectorAll(".code-copy").forEach((btn) => {
-        const idleLabel = btn.textContent;
-        btn.addEventListener("click", () => {
-          const codeEl = btn.closest(".code-block")?.querySelector("code");
-          if (!codeEl) return;
-          copyText(codeEl.textContent, btn, idleLabel);
-        });
-      });
-
-      lbClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-      });
-    })();
-  </script>
+  <script src="/js/page-6b81f9c3.js"></script>
 </body>
 </html>

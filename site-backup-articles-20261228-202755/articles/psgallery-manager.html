@@ -6,38 +6,38 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d17">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6fb">
-  <meta name="description" content="After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber, wireless uploads hit a wall on an ASUS ZenWiFi XT8 v2 until moving routing to a GL.iNet Brume 3 (GL-MT5000).">
+  <meta name="description" content="A fast, native Windows WinForms GUI in plain-text PowerShell for searching, installing, updating, and publishing scripts and modules on the PowerShell Gallery.">
   <meta name="author" content="Danny Wareham">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://xpsmoker.com/articles/fios-xt8-brume-3-wifi-uploads">
-  <title>Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3 | XPsmoker.com</title>
+  <link rel="canonical" href="https://xpsmoker.com/articles/psgallery-manager">
+  <title>PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery | XPsmoker.com</title>
 
   <!-- Open Graph (Facebook, LinkedIn, Discord, iMessage) -->
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="XPsmoker.com">
-  <meta property="og:title" content="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3">
-  <meta property="og:description" content="After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber, wireless uploads hit a wall on an ASUS ZenWiFi XT8 v2 until moving routing to a GL.iNet Brume 3 (GL-MT5000).">
-  <meta property="og:url" content="https://xpsmoker.com/articles/fios-xt8-brume-3-wifi-uploads">
-  <meta property="og:image" content="https://xpsmoker.com/articles/img/rqvuwi4orqwn88270zwq.webp">
+  <meta property="og:title" content="PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery">
+  <meta property="og:description" content="A fast, native Windows WinForms GUI in plain-text PowerShell for searching, installing, updating, and publishing scripts and modules on the PowerShell Gallery.">
+  <meta property="og:url" content="https://xpsmoker.com/articles/psgallery-manager">
+  <meta property="og:image" content="https://xpsmoker.com/articles/img/qh2xttffi3klodz0jdht.webp">
   <meta property="og:image:width" content="1000">
   <meta property="og:image:height" content="420">
-  <meta property="og:image:alt" content="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3">
-  <meta property="article:published_time" content="2026-12-06T21:28:31Z">
+  <meta property="og:image:alt" content="PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery">
+  <meta property="article:published_time" content="2026-12-02T14:03:47Z">
   <meta property="article:author" content="Danny Wareham">
-  <meta property="article:tag" content="networking">
-  <meta property="article:tag" content="homelab">
-  <meta property="article:tag" content="openwrt">
-  <meta property="article:tag" content="wifi">
+  <meta property="article:tag" content="powershell">
+  <meta property="article:tag" content="windows">
+  <meta property="article:tag" content="opensource">
+  <meta property="article:tag" content="automation">
 
   <!-- X / Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@2civicswaresoft">
   <meta name="twitter:creator" content="@2civicswaresoft">
-  <meta name="twitter:title" content="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3">
-  <meta name="twitter:description" content="After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber, wireless uploads hit a wall on an ASUS ZenWiFi XT8 v2 until moving routing to a GL.iNet Brume 3 (GL-MT5000).">
-  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/rqvuwi4orqwn88270zwq.webp">
-  <meta name="twitter:image:alt" content="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3">
+  <meta name="twitter:title" content="PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery">
+  <meta name="twitter:description" content="A fast, native Windows WinForms GUI in plain-text PowerShell for searching, installing, updating, and publishing scripts and modules on the PowerShell Gallery.">
+  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/qh2xttffi3klodz0jdht.webp">
+  <meta name="twitter:image:alt" content="PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery">
 
   <!-- Favicons (root-relative so they resolve cleanly from /articles/) -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -50,14 +50,14 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3",
-  "description": "After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber, wireless uploads hit a wall on an ASUS ZenWiFi XT8 v2 until moving routing to a GL.iNet Brume 3 (GL-MT5000).",
-  "datePublished": "2026-12-06T21:28:31Z",
-  "dateModified": "2026-12-26T00:00:00Z",
+  "headline": "PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery",
+  "description": "A fast, native Windows WinForms GUI in plain-text PowerShell for searching, installing, updating, and publishing scripts and modules on the PowerShell Gallery.",
+  "datePublished": "2026-12-02T14:03:47Z",
+  "dateModified": "2026-12-02T14:03:47Z",
   "image": [
-    "https://xpsmoker.com/articles/img/rqvuwi4orqwn88270zwq.webp"
+    "https://xpsmoker.com/articles/img/qh2xttffi3klodz0jdht.webp"
   ],
-  "keywords": "networking, homelab, openwrt, wifi",
+  "keywords": "powershell, windows, opensource, automation",
   "author": {
     "@type": "Person",
     "name": "Danny Wareham",
@@ -70,20 +70,12 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://xpsmoker.com/articles/fios-xt8-brume-3-wifi-uploads"
+    "@id": "https://xpsmoker.com/articles/psgallery-manager"
   }
 }
   </script>
 
   <!-- Prevent theme flash when navigating between pages -->
-  <script>
-    try {
-      const saved = localStorage.getItem("xpsmoker-theme");
-      if (saved === "light" || saved === "dark") {
-        document.documentElement.setAttribute("data-theme", saved);
-      }
-    } catch {}
-  </script>
 
   <style>
     :root {
@@ -888,12 +880,12 @@
     <div class="article-shell">
       <nav class="crumb" aria-label="Breadcrumb">
         <a href="/articles/">← Back to Articles</a>
-        <span>Also published on <a href="https://dev.to/2civics/fixing-slow-wi-fi-upload-speeds-on-verizon-fios-with-an-asus-zenwifi-xt8-v2-and-glinet-brume-3-1lma" target="_blank" rel="noopener noreferrer">DEV Community</a> and <a href="https://x.com/2civicswaresoft/status/2129683914453352781" target="_blank" rel="noopener noreferrer">X.com</a></span>
+        <span>Also published on <a href="https://dev.to/2civics/psgallery-manager-a-free-native-windows-gui-for-browsing-and-publishing-to-the-powershell-gallery-54p7" target="_blank" rel="noopener noreferrer">DEV Community</a> and <a href="https://x.com/2civicswaresoft/status/2129162178447937953" target="_blank" rel="noopener noreferrer">X.com</a></span>
       </nav>
 
       <article class="article-card">
-        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/rqvuwi4orqwn88270zwq.webp" data-lightbox-title="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3" aria-label="Expand cover image">
-          <img src="/articles/img/rqvuwi4orqwn88270zwq.webp" alt="Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3" width="1000" height="420" loading="eager" referrerpolicy="no-referrer">
+        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/qh2xttffi3klodz0jdht.webp" data-lightbox-title="PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery" aria-label="Expand cover image">
+          <img src="/articles/img/qh2xttffi3klodz0jdht.webp" alt="PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery" width="1000" height="420" loading="eager" referrerpolicy="no-referrer">
           <span class="media-pill">Expand</span>
         </button>
 
@@ -904,120 +896,102 @@
               <span>Danny Wareham</span>
             </a>
             <span aria-hidden="true">·</span>
-            <time datetime="2026-12-06T21:28:31Z">December 6, 2026</time>
+            <time datetime="2026-12-02T14:03:47Z">December 2, 2026</time>
             <span aria-hidden="true">·</span>
-            <span>4 min read</span>
+            <span>2 min read</span>
           </div>
 
-          <h1 class="article-title">Fixing Slow Wi-Fi Upload Speeds on Verizon Fios with an ASUS ZenWiFi XT8 v2 and GL.iNet Brume 3</h1>
-          <p class="article-lead">After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber, wireless uploads hit a wall on an ASUS ZenWiFi XT8 v2 until moving routing to a GL.iNet Brume 3 (GL-MT5000).</p>
+          <h1 class="article-title">PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery</h1>
+          <p class="article-lead">A fast, native Windows WinForms GUI in plain-text PowerShell for searching, installing, updating, and publishing scripts and modules on the PowerShell Gallery.</p>
 
           <div class="tag-row" aria-label="Article tags">
-          <span class="badge badge-tag">#networking</span>
-          <span class="badge badge-tag">#homelab</span>
-          <span class="badge badge-tag">#openwrt</span>
-          <span class="badge badge-tag">#wifi</span>
+          <span class="badge badge-tag">#powershell</span>
+          <span class="badge badge-tag">#windows</span>
+          <span class="badge badge-tag">#opensource</span>
+          <span class="badge badge-tag">#automation</span>
           </div>
         </div>
 
         <div class="article-body">
-          <p>After switching from Comcast Xfinity cable to Verizon Fios 1 Gbps fiber on November 28, I ran straight into one of the most frustrating home networking bottlenecks I have dealt with in years.</p>
+          <p>If you spend time installing, updating, or publishing scripts on the PowerShell Gallery, you probably know the drill: memorizing <code>Find-Script</code> filter flags, juggling PowerShell Gallery API keys, cleaning up stale side-by-side module versions, and manually bumping version numbers in script metadata before every release.</p>
 
-          <p>On Xfinity, using my <strong>ARRIS SURFboard S34</strong> cable modem paired with an <strong>ASUS ZenWiFi XT8 (v2)</strong> mesh system, wireless performance was never a problem. Downloads regularly hit around 880 Mbps over Wi-Fi, and uploads sat right at Xfinity's 40 Mbps cap. When Verizon Fios became an option for symmetrical 1 Gbps fiber through a <strong>Nokia G-211M-C ONT</strong>, I expected my wireless speeds to jump—especially on the upload side.</p>
-
-          <p>Instead, my wireless upload speeds hit a wall.</p>
-
-          <h2 id="the-symptom-great-wired-speeds-crippled-wifi-uploads">The Symptom: Great Wired Speeds, Crippled Wi-Fi Uploads<a class="heading-anchor" href="#the-symptom-great-wired-speeds-crippled-wifi-uploads" aria-label="Link to section">#</a></h2>
-
-          <p>Right after the Fios install, I ran baseline tests to isolate where the slowdown was happening:</p>
-
-          <ul>
-            <li><strong>Wired directly to the ASUS ZenWiFi XT8 v2:</strong> ~947 Mbps down / ~922 Mbps up</li>
-            <li><strong>Wireless on the ASUS ZenWiFi XT8 v2:</strong> ~700–720 Mbps down / ~200–250 Mbps up (with occasional dips down to 100–150 Mbps)</li>
-          </ul>
-
-          <p>That gap made no sense on paper. Even more telling, running local <code>iperf3</code> tests over Wi-Fi between my devices and a wired PC hit roughly 806 Mbps down and 697 Mbps up. The Wi-Fi radios on the <strong>ASUS ZenWiFi XT8 v2</strong> were more than capable of pushing fast upload traffic across my local network. The bottleneck only appeared when wireless traffic crossed the XT8's WAN interface out to the <strong>Nokia G-211M-C ONT</strong>.</p>
-
-          <h2 id="going-down-the-troubleshooting-rabbit-hole">Going Down the Troubleshooting Rabbit Hole<a class="heading-anchor" href="#going-down-the-troubleshooting-rabbit-hole" aria-label="Link to section">#</a></h2>
-
-          <p>Before spending a dime on new hardware, I tried every wireless and router-level adjustment available on the <strong>ASUS ZenWiFi XT8 v2</strong>:</p>
-
-          <ol>
-            <li><strong>Channel and bandwidth tuning:</strong> I tested multiple 5 GHz channels (36, 40, 48, and 153), switched between 80 MHz and 160 MHz channel widths, and tested both dedicated <code>5 GHz-2</code> backhaul and shared backhaul configurations.</li>
-            <li><strong>Router feature toggles:</strong> I disabled IPv6, checked QoS and Bandwidth Limiter settings to ensure nothing was throttling traffic, and tested Dual WAN failover routing through a 1 Gbps LAN port instead of the 2.5G WAN port.</li>
-            <li><strong>Deep SSH diagnostics:</strong> Logging into the XT8 over SSH, I inspected Broadcom packet acceleration and traffic-shaping internals—testing <code>fcctl</code> Flow Cache states, checking interface counters with <code>ethctl</code> and <code>ethtool</code>, and inspecting <code>wl</code> and <code>tmctl</code> shaper queues.</li>
-          </ol>
-
-          <p>None of it produced a lasting fix. This turns out to be a well-known friction point between certain Broadcom-based ASUS routers (especially their 2.5G WAN ports) and Verizon Fios ONTs, where Ethernet flow-control and packet-buffering mismatches throttle WAN-bound wireless traffic even while wired Ethernet passes right through at full line rate.</p>
-
-          <h2 id="the-unmanaged-switch-experiment">The Unmanaged Switch Experiment<a class="heading-anchor" href="#the-unmanaged-switch-experiment" aria-label="Link to section">#</a></h2>
-
-          <p>While digging through Fios and ASUS networking threads, one recurring workaround kept coming up: placing an unmanaged Gigabit switch between the ONT and the router's WAN port to buffer and normalize link negotiation and flow control.</p>
-
-          <p>I picked up a <strong>TP-Link TL-SG705</strong> 5-port unmanaged Gigabit switch and placed it directly between the <strong>Nokia G-211M-C ONT</strong> and the <strong>ASUS ZenWiFi XT8 v2</strong> WAN port.</p>
-
-          <p>It helped—slightly. Wireless downloads crept up into the 790–850 Mbps range, and uploads occasionally bumped closer to 250–280 Mbps. Still, it was inconsistent and nowhere near the ~922 Mbps upload speeds my wired connection was getting. A Band-Aid on the physical link layer wasn't going to fix how the XT8 was handling WAN routing and NAT.</p>
-
-          <h2 id="taking-routing-away-from-the-xt8-with-the-glinet-brume-3">Taking Routing Away from the XT8 with the GL.iNet Brume 3<a class="heading-anchor" href="#taking-routing-away-from-the-xt8-with-the-glinet-brume-3" aria-label="Link to section">#</a></h2>
-
-          <p>At that point, I stopped trying to force the <strong>ASUS ZenWiFi XT8 v2</strong> to act as both my primary gateway and my wireless system. The XT8's Wi-Fi hardware was solid; its WAN routing behavior against the Fios ONT was the weak link.</p>
-
-          <p>I decided to put a dedicated wired gateway in front of it and ordered the <strong>GL.iNet Brume 3 (GL-MT5000)</strong>. Built around a quad-core MediaTek processor with three 2.5GbE ports and OpenWrt-based firmware, the Brume 3 has no built-in Wi-Fi—its entire job is fast, clean routing, firewalling, and VPN throughput.</p>
-
-          <p>Moving to the new setup took just a few steps:</p>
-
-          <ol>
-            <li><strong>Removed the TP-Link TL-SG705 switch completely</strong> from the network chain.</li>
-            <li><strong>Connected the Nokia G-211M-C ONT directly to the WAN port</strong> of the <strong>GL.iNet Brume 3 (GL-MT5000)</strong>.</li>
-            <li><strong>Factory-reset the ASUS ZenWiFi XT8 v2</strong> and configured it in <strong>Access Point (AP) mode</strong>, plugged directly into a LAN port on the Brume 3.</li>
-          </ol>
-
-          <h2 id="the-result-no-extra-switch-needed-and-full-wireless-speeds">The Result: No Extra Switch Needed and Full Wireless Speeds<a class="heading-anchor" href="#the-result-no-extra-switch-needed-and-full-wireless-speeds" aria-label="Link to section">#</a></h2>
-
-          <p>With the <strong>GL.iNet Brume 3 (GL-MT5000)</strong> handling all WAN negotiation, DHCP, NAT, and DNS duties—and the <strong>ASUS ZenWiFi XT8 v2</strong> strictly focused on broadcasting Wi-Fi in AP mode—the upload bottleneck vanished immediately.</p>
-
-          <p>My final topology is cleaner than when I started:</p>
-
-          <p><code>Nokia G-211M-C ONT</code> ➔ <code>GL.iNet Brume 3 (GL-MT5000)</code> ➔ <code>ASUS ZenWiFi XT8 v2 (AP Mode)</code></p>
-
-          <p>The <strong>TP-Link TL-SG705</strong> unmanaged switch is back in the box and completely unnecessary now. Without an extra hop or hacky workarounds, my wireless devices finally get the fast, consistent download and upload speeds I switched to Verizon Fios for in the first place.</p>
-
-          <hr>
+          <p>I built <strong>PSGallery Manager</strong> to wrap that entire workflow into a fast, native Windows GUI—written in 100% plain-text, auditable PowerShell with zero external binary dependencies.</p>
 
           <figure class="article-figure">
-            <button type="button" class="article-media" data-lightbox-src="/articles/img/7xybq9vf44pi5c87w6vz.webp" data-lightbox-title="Wireless speed test on Verizon Fios" aria-label="Expand screenshot: Wireless speed test on Verizon Fios">
-              <img src="/articles/img/7xybq9vf44pi5c87w6vz.webp" alt="Wireless speed test on Verizon Fios" loading="lazy" width="800" height="650" referrerpolicy="no-referrer">
+            <button type="button" class="article-media" data-lightbox-src="/articles/img/ez0s3yncqdoax2ncvpmx.webp" data-lightbox-title="PSGallery Manager Screenshot" aria-label="Expand screenshot: PSGallery Manager Screenshot">
+              <img src="/articles/img/ez0s3yncqdoax2ncvpmx.webp" alt="PSGallery Manager Screenshot" loading="lazy" width="800" height="523" referrerpolicy="no-referrer">
               <span class="media-pill">Expand</span>
             </button>
-            <figcaption>Wireless speed test after moving routing to the GL.iNet Brume 3 (GL-MT5000) with the ASUS ZenWiFi XT8 v2 in Access Point mode.</figcaption>
           </figure>
 
-          <hr>
+          <h2 id="key-features">Key Features<a class="heading-anchor" href="#key-features" aria-label="Link to section">#</a></h2>
 
-          <p>If you are fighting unexplained Wi-Fi upload caps on Verizon Fios with an <strong>ASUS ZenWiFi XT8</strong>—and you have already verified that wired speeds at the router are fine—stop burning hours tweaking wireless channels or buying inline switches. Offloading routing to a dedicated gateway like the <strong>GL.iNet Brume 3 (GL-MT5000)</strong> and demoting the XT8 to pure AP duty solves the root cause cleanly.</p>
-          <h2 id="update-deco-wb22000">Update: Switched to TP-Link Deco WB22000 in AP Mode<a class="heading-anchor" href="#update-deco-wb22000" aria-label="Link to section">#</a></h2>
-          <p><strong>Update (December 2026):</strong> While staying on the <strong>ASUS ZenWiFi XT8 v2</strong> in AP mode improved speeds—especially uploads—they remained inconsistent due to DFS radar interference. I have since switched to a <strong>TP-Link Deco WB22000</strong> mesh setup in Access Point mode behind my <strong>GL.iNet Brume 3 (GL-MT5000)</strong>, and it has been rock-solid stable and fast with the 6 GHz band not suffering from DFS radar interference.</p>
-          <p>For the background on leaving cable and why I moved to Fios in the first place, see <a href="/articles/left-xfinity-for-verizon-fios-mid-split">Why I Finally Left Xfinity for Verizon Fios After Waiting a Year for Mid-Split</a>.</p>
+          <ul>
+            <li><strong>Visual Discovery:</strong> Search the PowerShell Gallery in real time and filter results by tags or package type without typing long query strings.</li>
+            <li><strong>One-Click Lifecycle Management:</strong> Install, update, uninstall, and clean up multiple local versions of scripts and modules from a single view.</li>
+            <li><strong>Built-In Publishing Workflow:</strong> Publish directly to the PowerShell Gallery with one-click major, minor, or patch semantic version bumping.</li>
+            <li><strong>Encrypted API Key Storage:</strong> Stores your PowerShell Gallery API key locally using Windows DPAPI encryption so you do not have to paste it into the console every time you ship an update.</li>
+            <li><strong>Desktop Shortcut Integration:</strong> Generate ready-to-launch desktop shortcuts targeting either Windows PowerShell 5.1 or PowerShell 7+.</li>
+            <li><strong>Zero Bloat:</strong> Runs as a single-file WinForms utility on both Windows PowerShell 5.1 and PowerShell 7+.</li>
+          </ul>
+
+          <h2 id="installation">Installation<a class="heading-anchor" href="#installation" aria-label="Link to section">#</a></h2>
+
+          <p>Install directly from the PowerShell Gallery:</p>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span>PowerShell</span>
+              <button type="button" class="btn btn-sm code-copy">Copy</button>
+            </div>
+            <pre><code class="language-powershell">Install-Script -Name PSGallery-Manager</code></pre>
+          </div>
+
+          <p>Once installed, launch it from any PowerShell terminal:</p>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span>PowerShell</span>
+              <button type="button" class="btn btn-sm code-copy">Copy</button>
+            </div>
+            <pre><code class="language-powershell">PSGallery-Manager</code></pre>
+          </div>
+
+          <p>Or clone the repository directly from GitHub:</p>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span>PowerShell</span>
+              <button type="button" class="btn btn-sm code-copy">Copy</button>
+            </div>
+            <pre><code class="language-powershell">git clone https://github.com/2civics/PSGallery-Manager.git</code></pre>
+          </div>
+
+          <h2 id="links-source-code">Links &amp; Source Code<a class="heading-anchor" href="#links-source-code" aria-label="Link to section">#</a></h2>
+
+          <ul>
+            <li><strong>GitHub Repository:</strong> <a href="https://github.com/2civics/PSGallery-Manager" target="_blank" rel="noopener noreferrer">https://github.com/2civics/PSGallery-Manager</a></li>
+            <li><strong>PowerShell Gallery:</strong> <a href="https://www.powershellgallery.com/packages/PSGallery-Manager" target="_blank" rel="noopener noreferrer">https://www.powershellgallery.com/packages/PSGallery-Manager</a></li>
+          </ul>
+
+          <p>Feedback, bug reports, and feature ideas are always welcome on GitHub.</p>
         </div>
 
         <aside class="article-cta" aria-label="Downloads and discussion">
           <p>Grab direct, SHA-256-verified builds from the XPsmoker.com homepage, inspect the source on GitHub, or join the discussion on DEV Community.</p>
           <div class="article-cta-actions">
             <a class="btn btn-primary" href="/">All Downloads</a>
-            <a class="btn" href="/articles/">All Articles</a>
-            <a class="btn" href="https://dev.to/2civics/fixing-slow-wi-fi-upload-speeds-on-verizon-fios-with-an-asus-zenwifi-xt8-v2-and-glinet-brume-3-1lma" target="_blank" rel="noopener noreferrer">Discuss on DEV</a>
+            <a class="btn" href="https://github.com/2civics/PSGallery-Manager" target="_blank" rel="noopener noreferrer">PSGallery Manager on GitHub</a>
+            <a class="btn" href="https://www.powershellgallery.com/packages/PSGallery-Manager" target="_blank" rel="noopener noreferrer">PowerShell Gallery</a>
+            <a class="btn" href="https://dev.to/2civics/psgallery-manager-a-free-native-windows-gui-for-browsing-and-publishing-to-the-powershell-gallery-54p7" target="_blank" rel="noopener noreferrer">Discuss on DEV</a>
             <a class="btn" href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer">@2civicswaresoft</a>
           </div>
         </aside>
       </article>
       <nav class="post-nav" aria-label="More articles">
-        <a class="post-nav-link" href="/articles/security-audit-system-repair-studio">
-          <span class="post-nav-label">← Older</span>
-          <span class="post-nav-title">Most Windows Repair Tools Wipe Your Logs Before You Even Read Them. I Built One That Doesn&#39;t.</span>
-        </a>
-        <a class="post-nav-link is-next" href="/articles/windows-fix-studio">
+        <a class="post-nav-link is-next" href="/articles/releasepulse">
           <span class="post-nav-label">Newer →</span>
-          <span class="post-nav-title">I Built a Free Windows Repair &amp; Troubleshooting Tool in One PowerShell Script</span>
+          <span class="post-nav-title">ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard</span>
         </a>
       </nav>
     </div>
@@ -1053,142 +1027,6 @@
     </div>
   </div>
 
-  <script>
-    (() => {
-      const THEME_KEY = "xpsmoker-theme";
-      const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-      const root = document.documentElement;
-      const themeBtn = document.getElementById("theme-toggle");
-      const lightbox = document.getElementById("lightbox");
-      const lbTitle = document.getElementById("lightbox-title");
-      const lbImg = document.getElementById("lb-img");
-      const lbOpen = document.getElementById("lb-open");
-      const lbClose = document.getElementById("lb-close");
-      let returnFocus = null;
-
-      function getSavedTheme() {
-        try {
-          const val = localStorage.getItem(THEME_KEY);
-          return val === "light" || val === "dark" ? val : "";
-        } catch {
-          return "";
-        }
-      }
-
-      function saveTheme(val) {
-        try {
-          localStorage.setItem(THEME_KEY, val);
-        } catch {}
-      }
-
-      function getEffectiveTheme(saved) {
-        if (saved === "light" || saved === "dark") return saved;
-        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-          ? "light"
-          : "dark";
-      }
-
-      function applyTheme(saved) {
-        if (saved === "light" || saved === "dark") {
-          root.setAttribute("data-theme", saved);
-        } else {
-          root.removeAttribute("data-theme");
-        }
-        const effective = getEffectiveTheme(saved);
-        themeBtn.textContent = effective === "light" ? "Dark mode" : "Light mode";
-        themeBtn.setAttribute("aria-label", `Switch to ${effective === "light" ? "dark" : "light"} mode`);
-      }
-
-      applyTheme(getSavedTheme());
-
-      themeBtn.addEventListener("click", () => {
-        const next = getEffectiveTheme(getSavedTheme()) === "light" ? "dark" : "light";
-        saveTheme(next);
-        applyTheme(next);
-      });
-
-      if (window.matchMedia) {
-        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
-          if (!getSavedTheme()) applyTheme("");
-        });
-      }
-
-      function openLightbox(src, title, triggerEl) {
-        if (!src) return;
-        returnFocus = triggerEl || null;
-        lbTitle.textContent = title || "Preview";
-        lbImg.src = src;
-        lbImg.alt = title || "Preview image";
-        lbOpen.href = src;
-        lightbox.hidden = false;
-        document.body.style.overflow = "hidden";
-        lbClose.focus();
-      }
-
-      function closeLightbox() {
-        if (lightbox.hidden) return;
-        lightbox.hidden = true;
-        lbImg.src = BLANK_IMG;
-        document.body.style.overflow = "";
-        if (returnFocus && typeof returnFocus.focus === "function") {
-          returnFocus.focus();
-        }
-      }
-
-      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openLightbox(
-            btn.getAttribute("data-lightbox-src"),
-            btn.getAttribute("data-lightbox-title"),
-            btn
-          );
-        });
-      });
-
-      async function copyText(text, btn, idleLabel) {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            document.execCommand("copy");
-            ta.remove();
-          }
-          btn.textContent = "Copied";
-          btn.classList.add("is-copied");
-        } catch {
-          btn.textContent = "Copy failed";
-        }
-        window.clearTimeout(btn._copyTimer);
-        btn._copyTimer = window.setTimeout(() => {
-          btn.textContent = idleLabel;
-          btn.classList.remove("is-copied");
-        }, 1600);
-      }
-
-      document.querySelectorAll(".code-copy").forEach((btn) => {
-        const idleLabel = btn.textContent;
-        btn.addEventListener("click", () => {
-          const codeEl = btn.closest(".code-block")?.querySelector("code");
-          if (!codeEl) return;
-          copyText(codeEl.textContent, btn, idleLabel);
-        });
-      });
-
-      lbClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-      });
-    })();
-  </script>
+  <script src="/js/page-6b81f9c3.js"></script>
 </body>
 </html>

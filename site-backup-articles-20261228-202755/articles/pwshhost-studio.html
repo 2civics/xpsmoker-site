@@ -6,39 +6,38 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d17">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6fb">
-  <meta name="description" content="Moving xpsmoker.com to Cloudflare Pages, locking down email DNS, automating legacy PAD 3.11 XML files, and skipping the Microsoft Store for a one-click signed release pipeline.">
+  <meta name="description" content="I got tired of losing everyday Windows users at &quot;open a terminal,&quot; so I built a local desktop tool that turns PowerShell scripts into .exe launchers and per-user installers.">
   <meta name="author" content="Danny Wareham">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://xpsmoker.com/articles/bringing-back-2003-site">
-  <title>Bringing Back a 2003 Windows Site Meant Fighting 2026&mdash;and 2003 | XPsmoker.com</title>
+  <link rel="canonical" href="https://xpsmoker.com/articles/pwshhost-studio">
+  <title>Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps | XPsmoker.com</title>
 
   <!-- Open Graph (Facebook, LinkedIn, Discord, iMessage) -->
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="XPsmoker.com">
-  <meta property="og:title" content="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003">
-  <meta property="og:description" content="Moving xpsmoker.com to Cloudflare Pages, locking down email DNS, automating legacy PAD 3.11 XML files, and skipping the Microsoft Store for a one-click signed release pipeline.">
-  <meta property="og:url" content="https://xpsmoker.com/articles/bringing-back-2003-site">
-  <meta property="og:image" content="https://xpsmoker.com/articles/img/bringing-back-2003-site-cover.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="480">
-  <meta property="og:image:alt" content="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003">
-  <meta property="article:published_time" content="2026-12-28T17:19:00Z">
+  <meta property="og:title" content="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps">
+  <meta property="og:description" content="I got tired of losing everyday Windows users at &quot;open a terminal,&quot; so I built a local desktop tool that turns PowerShell scripts into .exe launchers and per-user installers.">
+  <meta property="og:url" content="https://xpsmoker.com/articles/pwshhost-studio">
+  <meta property="og:image" content="https://xpsmoker.com/articles/img/tzft0pkgd6bg45ycrcpm.webp">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps">
+  <meta property="article:published_time" content="2026-12-20T10:58:14Z">
   <meta property="article:author" content="Danny Wareham">
+  <meta property="article:tag" content="powershell">
   <meta property="article:tag" content="windows">
-  <meta property="article:tag" content="webdev">
-  <meta property="article:tag" content="security">
   <meta property="article:tag" content="opensource">
+  <meta property="article:tag" content="productivity">
 
   <!-- X / Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@2civicswaresoft">
   <meta name="twitter:creator" content="@2civicswaresoft">
-  <meta name="twitter:title" content="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003">
-  <meta name="twitter:description" content="Moving xpsmoker.com to Cloudflare Pages, locking down email DNS, automating legacy PAD 3.11 XML files, and skipping the Microsoft Store for a one-click signed release pipeline.">
-  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/bringing-back-2003-site-cover.jpg">
-  <meta name="twitter:image:alt" content="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003">
+  <meta name="twitter:title" content="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps">
+  <meta name="twitter:description" content="I got tired of losing everyday Windows users at &quot;open a terminal,&quot; so I built a local desktop tool that turns PowerShell scripts into .exe launchers and per-user installers.">
+  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/tzft0pkgd6bg45ycrcpm.webp">
+  <meta name="twitter:image:alt" content="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps">
 
   <!-- Favicons (root-relative so they resolve cleanly from /articles/) -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -51,14 +50,14 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Bringing Back a 2003 Windows Site Meant Fighting 2026\u2014and 2003",
-  "description": "Moving xpsmoker.com to Cloudflare Pages, locking down email DNS, automating legacy PAD 3.11 XML files, and skipping the Microsoft Store for a one-click signed release pipeline.",
-  "datePublished": "2026-12-28T17:19:00Z",
-  "dateModified": "2026-12-28T17:19:00Z",
+  "headline": "Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps",
+  "description": "I got tired of losing everyday Windows users at \"open a terminal,\" so I built a local desktop tool that turns PowerShell scripts into .exe launchers and per-user installers.",
+  "datePublished": "2026-12-20T10:58:14Z",
+  "dateModified": "2026-12-20T10:58:14Z",
   "image": [
-    "https://xpsmoker.com/articles/img/bringing-back-2003-site-cover.jpg"
+    "https://xpsmoker.com/articles/img/tzft0pkgd6bg45ycrcpm.webp"
   ],
-  "keywords": "windows, webdev, security, opensource",
+  "keywords": "powershell, windows, opensource, productivity",
   "author": {
     "@type": "Person",
     "name": "Danny Wareham",
@@ -71,20 +70,12 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://xpsmoker.com/articles/bringing-back-2003-site"
+    "@id": "https://xpsmoker.com/articles/pwshhost-studio"
   }
 }
   </script>
 
   <!-- Prevent theme flash when navigating between pages -->
-  <script>
-    try {
-      const saved = localStorage.getItem("xpsmoker-theme");
-      if (saved === "light" || saved === "dark") {
-        document.documentElement.setAttribute("data-theme", saved);
-      }
-    } catch {}
-  </script>
 
   <style>
     :root {
@@ -392,7 +383,7 @@
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 1200 / 480;
+      aspect-ratio: 1000 / 420;
       max-height: 390px;
       object-fit: cover;
       transition: transform 0.2s ease;
@@ -889,13 +880,12 @@
     <div class="article-shell">
       <nav class="crumb" aria-label="Breadcrumb">
         <a href="/articles/">← Back to Articles</a>
-        <!-- TODO: Replace placeholder DEV and X.com URLs after publishing -->
-        <span>Also published on <a href="https://dev.to/2civics/bringing-back-a-2003-windows-site-meant-fighting-2026-and-2003-53ch" target="_blank" rel="noopener noreferrer">DEV Community</a> and <a href="https://x.com/2civicswaresoft/status/2137607997228777616" target="_blank" rel="noopener noreferrer">X.com</a></span>
+        <span>Also published on <a href="https://dev.to/2civics/why-i-built-pwshhost-studio-to-turn-powershell-scripts-into-regular-windows-apps-4p79" target="_blank" rel="noopener noreferrer">DEV Community</a> and <a href="https://x.com/2civicswaresoft/status/2134608346405650852" target="_blank" rel="noopener noreferrer">X.com</a></span>
       </nav>
 
       <article class="article-card">
-        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/bringing-back-2003-site-cover.jpg" data-lightbox-title="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003" aria-label="Expand cover image">
-          <img src="/articles/img/bringing-back-2003-site-cover.jpg" alt="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003" width="1200" height="480" loading="eager" referrerpolicy="no-referrer">
+        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/tzft0pkgd6bg45ycrcpm.webp" data-lightbox-title="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps" aria-label="Expand cover image">
+          <img src="/articles/img/tzft0pkgd6bg45ycrcpm.webp" alt="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps" width="1000" height="420" loading="eager" referrerpolicy="no-referrer">
           <span class="media-pill">Expand</span>
         </button>
 
@@ -906,141 +896,129 @@
               <span>Danny Wareham</span>
             </a>
             <span aria-hidden="true">·</span>
-            <time datetime="2026-12-28T17:19:00Z">December 28, 2026</time>
+            <time datetime="2026-12-20T10:58:14Z">December 20, 2026</time>
             <span aria-hidden="true">·</span>
             <span>5 min read</span>
           </div>
 
-          <h1 class="article-title">Bringing Back a 2003 Windows Site Meant Fighting 2026&mdash;and 2003</h1>
-          <p class="article-lead">Moving xpsmoker.com to Cloudflare Pages, locking down email DNS, automating legacy PAD 3.11 XML files, and skipping the Microsoft Store for a one-click signed release pipeline.</p>
+          <h1 class="article-title">Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps</h1>
+          <p class="article-lead">I got tired of losing everyday Windows users at &quot;open a terminal,&quot; so I built a local desktop tool that turns PowerShell scripts into .exe launchers and per-user installers.</p>
 
           <div class="tag-row" aria-label="Article tags">
+          <span class="badge badge-tag">#powershell</span>
           <span class="badge badge-tag">#windows</span>
-          <span class="badge badge-tag">#webdev</span>
-          <span class="badge badge-tag">#security</span>
           <span class="badge badge-tag">#opensource</span>
+          <span class="badge badge-tag">#productivity</span>
           </div>
         </div>
 
         <div class="article-body">
-          <p>Earlier this month, I dug through an old backup drive, found my original WareSoft Software installers from 2003&ndash;2015, and <a href="/articles/waresoft-software-archive">archived them on GitHub</a> for retro-computing enthusiasts. That post was the nostalgia trip&mdash;what the tools did, how they tuned vintage OS environments, and which ones still run on Windows 11.</p>
+          <p>Lately I have been writing free, open-source Windows utilities again as a hobby, mostly using PowerShell with proper desktop windows instead of plain terminal output. Tools like Windows Fix Studio and PSGallery Manager work well once they are running. Getting an everyday computer user to actually run them is the part that kept bugging me.</p>
 
-          <p>This is the engineering reality I left out: what actually broke once I decided to revive <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> as a permanent home for both those legacy builds and the open-source PowerShell tools I write today.</p>
+          <p>If you hand someone a <code>.ps1</code> file, the instructions usually start turning into a chore before they even see what the program does. Download the script. Open a terminal. Check whether you have Windows PowerShell 5.1 or PowerShell 7 installed. Maybe deal with execution policy settings just to launch a tool you downloaded to save yourself five minutes.</p>
 
-          <p>I thought throwing a static archive online would take an afternoon. It didn&rsquo;t. Between modern antivirus heuristics, security-minded DNS, decades-old XML metadata standards, and store testing pitfalls, resurrecting a 23-year-old software brand in 2026 came with plenty of friction.</p>
+          <p>Most people close the tab right there. They are not dumb, they just do not want to spend an afternoon reading command-line instructions or worrying that one wrong typo is going to mess up their PC.</p>
 
-          <hr>
+          <h2 id="why-that-bothers-me">Why That Bothers Me<a class="heading-anchor" href="#why-that-bothers-me" aria-label="Link to section">#</a></h2>
 
-          <h2 id="11-titles-became-10">11 Titles Became 10: Cutting Superfast Shutdown<a class="heading-anchor" href="#11-titles-became-10" aria-label="Link to section">#</a></h2>
+          <p>I owned a small Windows software company called WareSoft Software from 2003 to 2015, and I have been around PCs and programming for over thirty years.</p>
 
-          <p>When my December 8 archive post went live, all 11 original installers were in the repository&mdash;including <strong>Superfast Shutdown</strong>, with a quick warning that its low-level <code>NtShutdownSystem</code> kernel call routinely triggers heuristic antivirus alerts and should only be run inside retro virtual machines.</p>
+          <p>Back then, when you released a Windows utility, you expected a normal person to be able to download it, run a simple installer, get an icon, and double-click it like any other app. Nobody needed to know what runtime was under the hood or open a shell window first.</p>
 
-          <p>Shortly after launch, I pulled it.</p>
+          <p>PowerShell makes it easy to build clean, lightweight Windows tools quickly today. The scripting side is solid. Asking regular users to deal directly with scripts is what keeps good utilities stuck in developer circles.</p>
 
-          <p>Leaving a 15-year-old binary that modern scanners flag as suspicious sitting on a freshly revived domain wasn&rsquo;t worth the risk of SmartScreen warnings or browser reputation blocks affecting the rest of the catalog. This matters even more when the former <code>xp-smoker.com</code> domain is long gone, completely out of my hands, and no longer affiliated with me.</p>
+          <p>That is the main reason I built <strong>PwshHost Studio</strong>.</p>
 
-          <p>Better to document why it&rsquo;s missing and keep the live archive at 10 clean, Authenticode-signed titles than ship something that makes visitors hesitate before clicking download.</p>
+          <h2 id="what-pwshhost-studio-does">What PwshHost Studio Does<a class="heading-anchor" href="#what-pwshhost-studio-does" aria-label="Link to section">#</a></h2>
 
-          <hr>
+          <p>PwshHost Studio is a local Windows desktop app, also built with PowerShell and WPF, that wraps a PowerShell script into a standard PowerShell 7 <code>.exe</code> launcher. It can also build a per-user Windows installer using Inno Setup.</p>
 
-          <h2 id="ditching-bloat-cloudflare-pages">Ditching Bloat: Static HTML on Cloudflare Pages<a class="heading-anchor" href="#ditching-bloat-cloudflare-pages" aria-label="Link to section">#</a></h2>
+          <p>Everything happens right on your own PC. You are not uploading your script to a website or trusting a third-party cloud builder to spit out a binary. You open the app, browse to your script, fill in the details for your program, and build it.</p>
 
-          <p>I didn&rsquo;t want a CMS, a database, or a server to babysit. I moved <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> off GoDaddy to Cloudflare Registrar, enabled DNSSEC, and hosted the site on Cloudflare Pages powered by a public repository (<a href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer"><code>github.com/2civics/xpsmoker-site</code></a>).</p>
+          <figure class="article-figure">
+            <button type="button" class="article-media" data-lightbox-src="/articles/img/01hys0tsxph7bfoja1t8.webp" data-lightbox-title="PwshHost Studio main window" aria-label="Expand screenshot: PwshHost Studio main window">
+              <img src="/articles/img/01hys0tsxph7bfoja1t8.webp" alt="PwshHost Studio main window" loading="lazy" width="800" height="756" referrerpolicy="no-referrer">
+              <span class="media-pill">Expand</span>
+            </button>
+            <figcaption>PwshHost Studio puts script selection, app details, custom icons, and installer building into one straightforward Windows window, with no command-line flags to memorize.</figcaption>
+          </figure>
 
-          <p>The architecture is entirely plain HTML and CSS with zero build-step overhead:</p>
-
-          <ul>
-            <li><strong>Basic Visibility:</strong> Clean Open Graph and Twitter metadata for link previews, plus a <code>robots.txt</code> and <code>sitemap.xml</code> registered in Google Search Console to keep search crawlers and redirects properly aligned.</li>
-            <li><strong>Zero-Cookie Analytics:</strong> Cloudflare&rsquo;s <code>beacon.min.js</code> provides basic page views and referrers without ad trackers, cookies, or intrusive banners.</li>
-            <li><strong>Transparent Distribution:</strong> Direct download links sync straight from GitHub releases alongside an <code>apps.json</code> feed, with PowerShell <code>Get-FileHash</code> instructions right on the page so anyone can verify SHA-256 hashes locally.</li>
-          </ul>
-
-          <p>No database, no plugins to update, and nothing that can fall over if an article spikes in traffic.</p>
-
-          <hr>
-
-          <h2 id="locking-down-email-dns">Locking Down Email DNS (And Breaking My Own Lookups)<a class="heading-anchor" href="#locking-down-email-dns" aria-label="Link to section">#</a></h2>
-
-          <p>Active old domains are prime targets for spoofing tests. Since <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> doesn&rsquo;t send email at all, I locked it down with strict anti-spoofing records:</p>
+          <p>A few things I made sure worked the way I actually wanted them to:</p>
 
           <ul>
-            <li>A <strong>Null MX</strong> record advertising that the domain does not accept incoming mail (<code>0 .</code>)</li>
-            <li>A strict <strong>SPF</strong> policy rejecting all sending hosts (<code>v=spf1 -all</code>)</li>
-            <li>A <strong>DMARC</strong> policy set to outright rejection (<code>v=DMARC1; p=reject;</code>)</li>
-            <li>Revoked wildcard <strong>DKIM</strong> records</li>
+            <li><strong>Runs from either PowerShell version.</strong> Whether I launch PwshHost Studio from classic Windows PowerShell 5.1 or modern PowerShell 7, it works on both and builds executables that target PowerShell 7.</li>
+            <li><strong>Browse dialogs instead of typing paths.</strong> Moving scripts and artwork around between folders made typing paths by hand annoying fast.</li>
+            <li><strong>No loose script files left lying around.</strong> The launcher it builds runs the script in memory under PowerShell 7. To the person using the tool, it opens like a normal Windows program instead of exposing a <code>.ps1</code> file they might accidentally open in Notepad.</li>
           </ul>
 
-          <p>Setting up the records took five minutes. Verifying them locally took an hour of scratching my head over sudden <code>SERVFAIL</code> responses on apex TXT lookups.</p>
+          <h2 id="the-little-things-that-took-the-most-time">The Little Things That Took the Most Time<a class="heading-anchor" href="#the-little-things-that-took-the-most-time" aria-label="Link to section">#</a></h2>
 
-          <p>It turned out the problem was coming from inside the house. My own local <strong>AdGuard Private DNS</strong> setup had <strong><code>Block known scanners</code></strong> enabled, which was intercepting and blocking the local apex TXT queries I was running against my newly configured domain.</p>
+          <p>Turning a script into an executable is only half the job. What actually took most of the work was fixing the rough edges that immediately make a wrapped script look unfinished or confusing to regular users.</p>
 
-          <p>It was a classic reminder of the unexpected routing quirks I wrote about in <a href="/articles/router-dns-dashboard">Why My DNS Queries Dropped After Switching Routers &mdash; And the Dashboard I Built to See Why</a>: when DNS breaks immediately after a change, verify what&rsquo;s sitting between your terminal and the resolver before blaming your registrar or Cloudflare propagation.</p>
+          <h3 id="installers-that-automatically-handle-powershell-7">Installers That Automatically Handle PowerShell 7<a class="heading-anchor" href="#installers-that-automatically-handle-powershell-7" aria-label="Link to section">#</a></h3>
 
-          <hr>
+          <p>Because the <code>.exe</code> files PwshHost Studio builds require PowerShell 7, asking a regular Windows user to go track down and install it first would defeat the whole point of making the app approachable.</p>
 
-          <h2 id="pad-311-xml-automation">Time Traveling with PAD 3.11 XML Automation<a class="heading-anchor" href="#pad-311-xml-automation" aria-label="Link to section">#</a></h2>
+          <p>So I baked PowerShell 7 handling straight into the Inno Setup installer PwshHost Studio generates. If the machine running the installer does not already have PowerShell 7, the installer asks the user's permission first and then downloads and installs PowerShell 7 for them automatically as part of setup.</p>
 
-          <p>This was the biggest time-capsule surprise of the project. A surprising number of independent Windows software directories still list my utilities from 15+ years ago&mdash;pointing to dead email addresses&mdash;and still ingest <strong>PAD 3.11 XML</strong> files to track version bumps, descriptions, and download URLs.</p>
+          <p>For normal installs, it creates <strong>per-user</strong> installers so a small utility can install and uninstall cleanly inside the user's own Windows profile without unnecessary Administrator prompts when nothing machine-wide is needed.</p>
 
-          <p>Editing legacy XML by hand every time a build updates was out of the question, so I automated it.</p>
+          <h3 id="custom-icons-that-actually-stick">Custom Icons That Actually Stick<a class="heading-anchor" href="#custom-icons-that-actually-stick" aria-label="Link to section">#</a></h3>
 
-          <p>I wired up a GitHub Actions workflow (<code>sync-and-deploy.yml</code>) that triggers a small Python script (<code>update-pad-files.py</code>) whenever a release updates on GitHub. It pulls release metadata, regenerates the PAD 3.11 XML specifications and 96&times;96 icon references, and mirrors the links directly on the site.</p>
+          <p>One of the first things that annoyed me was building an <code>.exe</code> with a custom icon, launching it, and still seeing the generic blue PowerShell icon sitting in the window's title bar. Getting PNG artwork converted cleanly into Windows <code>.ico</code> files across PowerShell versions took more troubleshooting than I expected, and getting the custom icon to show up while the app is actually running mattered a lot too. People judge whether a tool looks trustworthy in about two seconds, and a generic blue console icon does not help.</p>
 
-          <p>Now, instead of manually babysitting directory submissions, updating an old listing is simply a matter of pointing webmasters to live metadata that updates itself.</p>
+          <p>The icons for PwshHost Studio itself—and for all the <code>.exe</code> files I have built for my projects with PwshHost Studio—started as images made with Gemini Helium, which I converted into proper <code>.ico</code> files using another script I wrote called <a href="https://github.com/2civics/Image-to-ICO-Converter" target="_blank" rel="noopener noreferrer">Image To ICO Converter</a>.</p>
 
-          <hr>
+          <h3 id="keeping-version-numbers-and-updates-straight">Keeping Version Numbers and Updates Straight<a class="heading-anchor" href="#keeping-version-numbers-and-updates-straight" aria-label="Link to section">#</a></h3>
 
-          <h2 id="skipping-microsoft-store">Why I Skipped the Microsoft Store for a One-Click Signed Pipeline<a class="heading-anchor" href="#skipping-microsoft-store" aria-label="Link to section">#</a></h2>
+          <p>This part sounds boring until you ship an update. I set PwshHost Studio up to read the program's unique App ID and exact version number right back into the form when you open an existing project, handle missing info gracefully instead of choking on it, and patch updates in place.</p>
 
-          <p>Alongside the legacy archive, I actively write and publish newer Windows and PowerShell tools&mdash;like the single-script repair utility covered in <a href="/articles/windows-fix-studio">I Built a Free Windows Repair &amp; Troubleshooting Tool in One PowerShell Script</a>.</p>
+          <p>The payoff is simple for the person installing your tool: when you release a newer version later, Windows recognizes it as the same app and replaces the old one cleanly instead of leaving duplicate copies piled up in Installed Apps.</p>
 
-          <p>I originally tried submitting my utilities to the Microsoft Store. The submissions passed Malware and Code Sign checks, but failed automated testing on Silent Install, Add/Remove Programs, and Bundleware.</p>
+          <h3 id="proper-details-when-you-right-click-the-exe">Proper Details When You Right-Click the <code>.exe</code><a class="heading-anchor" href="#proper-details-when-you-right-click-the-exe" aria-label="Link to section">#</a></h3>
 
-          <p>The culprit? A design choice I refused to drop: my utilities run on <strong>PowerShell 7.x</strong>, and if an end user doesn&rsquo;t have it installed, my setup offers to install it for them&mdash;<strong>only with their explicit permission</strong>.</p>
+          <p>If someone right-clicks a program and checks its properties, seeing nothing but blank fields looks sketchy. I made sure PwshHost Studio populates that information so when you right-click the finished <code>.exe</code>, you see proper details about what the program is instead of a bunch of empty lines.</p>
 
-          <p>While that prompt makes total sense to a human sitting at the keyboard, automated store validators flag any setup that attempts to invoke a secondary runtime installer during a silent check. I considered stripping out the PowerShell 7.x option or reworking everything around restrictive MSIX rules, then decided I wasn&rsquo;t going to compromise user utility or jump through Store hoops for free, open-source tools.</p>
+          <h2 id="one-honest-catch-about-windows-security">One Honest Catch About Windows Security<a class="heading-anchor" href="#one-honest-catch-about-windows-security" aria-label="Link to section">#</a></h2>
 
-          <p>Instead, I bypassed the Store entirely and built a streamlined release pipeline using <strong><a href="/articles/pwshhost-studio">PwshHost Studio</a></strong> (available as a <a href="https://xpsmoker.com/">direct download on xpsmoker.com</a>):</p>
+          <p>Wrapping a script into an <code>.exe</code> and giving it an installer makes it much easier for normal people to use. It does not magically make Windows trust an unsigned program overnight.</p>
 
-          <p>With a single button click inside PwshHost Studio:</p>
+          <p>Code signing is still expensive and frustrating for independent and open-source developers. Without a signing certificate and download reputation, Windows SmartScreen is probably going to show a warning the first time someone runs the file. I would rather say that plainly than pretend packaging makes every warning disappear.</p>
+
+          <p>That is also why I keep my tools open source. Wrapping an app is not about hiding what it does. Anyone who wants to inspect the original script or run it straight from source can read every line on GitHub. The installer and <code>.exe</code> are just there so regular users do not get scared off before they ever try it.</p>
+
+          <h2 id="where-to-find-it">Where to Find It<a class="heading-anchor" href="#where-to-find-it" aria-label="Link to section">#</a></h2>
+
+          <p>If you write PowerShell utilities and want friends, coworkers, or everyday Windows users to actually feel comfortable running them without a terminal lesson first, you can check out both tools on GitHub:</p>
 
           <ul>
-            <li>The PowerShell script is compiled into a standalone Windows <code>.exe</code> launcher.</li>
-            <li>It gets packaged into a native <strong>Inno Setup</strong> installer that handles PowerShell 7.x cleanly&mdash;with explicit user consent.</li>
-            <li>The entire chain&mdash;scripts, executable launcher, and final setup file&mdash;is Authenticode-signed via <strong>Microsoft Azure Artifact Signing</strong>.</li>
+            <li><strong>PwshHost Studio:</strong> <a href="https://github.com/2civics/PwshHost-Studio" target="_blank" rel="noopener noreferrer">https://github.com/2civics/PwshHost-Studio</a></li>
+            <li><strong>Image To ICO Converter:</strong> <a href="https://github.com/2civics/Image-to-ICO-Converter" target="_blank" rel="noopener noreferrer">https://github.com/2civics/Image-to-ICO-Converter</a></li>
           </ul>
 
-          <p>Users get an unobtrusive desktop installer with fully verified publisher credentials, zero store overhead, and honest control over runtime prerequisites.</p>
+          <p>They are hobby projects I built to solve my own annoyance with distributing PowerShell apps, and I am still polishing them as I use them for my own tools. If you have found good ways to package command-line tools for non-technical Windows users, I would be interested to hear what worked for you.</p>
 
-          <hr>
-
-          <h2 id="canonical-home">Keeping <code>xpsmoker.com</code> as the Canonical Home<a class="heading-anchor" href="#canonical-home" aria-label="Link to section">#</a></h2>
-
-          <p>The final rule I established for this revival was simple: own the original copy.</p>
-
-          <p>Everything&mdash;legacy archives, network troubleshooting, PowerShell tooling, and infrastructure retrospectives&mdash;lands on <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> first. I cross-post to DEV Community with the <code>canonical_url</code> pointed directly back to my site, and share condensed takeaways on X.com.</p>
-
-          <p>Third-party platforms are fantastic for reach, but the domain is where the permanent archive, direct SHA-256 hash verifications, and signed downloads live.</p>
-
-          <p>Whether you used WareSoft tools back in the Windows XP days or just enjoy seeing how modern static deployments can breathe new life into vintage software without databases or tracking scripts, you can browse the <a href="https://github.com/2civics/WareSoft-Software-Archive" target="_blank" rel="noopener noreferrer">10-title archive on GitHub</a>, inspect the site repository at <a href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer"><code>2civics/xpsmoker-site</code></a>, or grab the current utilities right from <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a>.</p>
+          <p>If you want to keep up with my projects and updates, you can also find or follow me on X at <a href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer">@2civicswaresoft</a>.</p>
         </div>
 
         <aside class="article-cta" aria-label="Downloads and discussion">
-          <p>Grab direct, SHA-256-verified builds from the XPsmoker.com homepage, inspect the site source on GitHub, or join the discussion on DEV Community and X.</p>
-          <!-- TODO: Replace placeholder DEV URL after publishing -->
+          <p>Grab direct, SHA-256-verified builds from the XPsmoker.com homepage, inspect the source on GitHub, or join the discussion on DEV Community.</p>
           <div class="article-cta-actions">
             <a class="btn btn-primary" href="/">All Downloads</a>
-            <a class="btn" href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer">Site Source on GitHub</a>
-            <a class="btn" href="https://github.com/2civics/WareSoft-Software-Archive" target="_blank" rel="noopener noreferrer">WareSoft Archive</a>
-            <a class="btn" href="https://dev.to/2civics/bringing-back-a-2003-windows-site-meant-fighting-2026-and-2003-53ch" target="_blank" rel="noopener noreferrer">Discuss on DEV</a>
+            <a class="btn" href="https://github.com/2civics/PwshHost-Studio" target="_blank" rel="noopener noreferrer">PwshHost Studio on GitHub</a>
+            <a class="btn" href="https://dev.to/2civics/why-i-built-pwshhost-studio-to-turn-powershell-scripts-into-regular-windows-apps-4p79" target="_blank" rel="noopener noreferrer">Discuss on DEV</a>
             <a class="btn" href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer">@2civicswaresoft</a>
           </div>
         </aside>
       </article>
       <nav class="post-nav" aria-label="More articles">
-        <a class="post-nav-link" href="/articles/pwshhost-studio">
+        <a class="post-nav-link" href="/articles/router-dns-dashboard">
           <span class="post-nav-label">← Older</span>
-          <span class="post-nav-title">Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps</span>
+          <span class="post-nav-title">Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why</span>
+        </a>
+	<a class="post-nav-link is-next" href="/articles/bringing-back-2003-site">
+          <span class="post-nav-label">Newer →</span>
+          <span class="post-nav-title">Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003</span>
         </a>
       </nav>
     </div>
@@ -1076,142 +1054,6 @@
     </div>
   </div>
 
-  <script>
-    (() => {
-      const THEME_KEY = "xpsmoker-theme";
-      const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-      const root = document.documentElement;
-      const themeBtn = document.getElementById("theme-toggle");
-      const lightbox = document.getElementById("lightbox");
-      const lbTitle = document.getElementById("lightbox-title");
-      const lbImg = document.getElementById("lb-img");
-      const lbOpen = document.getElementById("lb-open");
-      const lbClose = document.getElementById("lb-close");
-      let returnFocus = null;
-
-      function getSavedTheme() {
-        try {
-          const val = localStorage.getItem(THEME_KEY);
-          return val === "light" || val === "dark" ? val : "";
-        } catch {
-          return "";
-        }
-      }
-
-      function saveTheme(val) {
-        try {
-          localStorage.setItem(THEME_KEY, val);
-        } catch {}
-      }
-
-      function getEffectiveTheme(saved) {
-        if (saved === "light" || saved === "dark") return saved;
-        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-          ? "light"
-          : "dark";
-      }
-
-      function applyTheme(saved) {
-        if (saved === "light" || saved === "dark") {
-          root.setAttribute("data-theme", saved);
-        } else {
-          root.removeAttribute("data-theme");
-        }
-        const effective = getEffectiveTheme(saved);
-        themeBtn.textContent = effective === "light" ? "Dark mode" : "Light mode";
-        themeBtn.setAttribute("aria-label", `Switch to ${effective === "light" ? "dark" : "light"} mode`);
-      }
-
-      applyTheme(getSavedTheme());
-
-      themeBtn.addEventListener("click", () => {
-        const next = getEffectiveTheme(getSavedTheme()) === "light" ? "dark" : "light";
-        saveTheme(next);
-        applyTheme(next);
-      });
-
-      if (window.matchMedia) {
-        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
-          if (!getSavedTheme()) applyTheme("");
-        });
-      }
-
-      function openLightbox(src, title, triggerEl) {
-        if (!src) return;
-        returnFocus = triggerEl || null;
-        lbTitle.textContent = title || "Preview";
-        lbImg.src = src;
-        lbImg.alt = title || "Preview image";
-        lbOpen.href = src;
-        lightbox.hidden = false;
-        document.body.style.overflow = "hidden";
-        lbClose.focus();
-      }
-
-      function closeLightbox() {
-        if (lightbox.hidden) return;
-        lightbox.hidden = true;
-        lbImg.src = BLANK_IMG;
-        document.body.style.overflow = "";
-        if (returnFocus && typeof returnFocus.focus === "function") {
-          returnFocus.focus();
-        }
-      }
-
-      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openLightbox(
-            btn.getAttribute("data-lightbox-src"),
-            btn.getAttribute("data-lightbox-title"),
-            btn
-          );
-        });
-      });
-
-      async function copyText(text, btn, idleLabel) {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            document.execCommand("copy");
-            ta.remove();
-          }
-          btn.textContent = "Copied";
-          btn.classList.add("is-copied");
-        } catch {
-          btn.textContent = "Copy failed";
-        }
-        window.clearTimeout(btn._copyTimer);
-        btn._copyTimer = window.setTimeout(() => {
-          btn.textContent = idleLabel;
-          btn.classList.remove("is-copied");
-        }, 1600);
-      }
-
-      document.querySelectorAll(".code-copy").forEach((btn) => {
-        const idleLabel = btn.textContent;
-        btn.addEventListener("click", () => {
-          const codeEl = btn.closest(".code-block")?.querySelector("code");
-          if (!codeEl) return;
-          copyText(codeEl.textContent, btn, idleLabel);
-        });
-      });
-
-      lbClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-      });
-    })();
-  </script>
+  <script src="/js/page-6b81f9c3.js"></script>
 </body>
 </html>

@@ -6,38 +6,38 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d17">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6fb">
-  <meta name="description" content="Switching to a GL.iNet Brume 3 caused my AdGuard Private DNS hits to drop. Turned out local caching was doing the heavy lifting, so I built a free Windows dashboard to see the real numbers.">
+  <meta name="description" content="Two free, open-source Windows PowerShell tools—Asus-DNS-Watchdog and Asus-Nat-View—to enforce port 53 DNS redirection on stock ASUSWRT routers over SSH and verify live NAT hit counters.">
   <meta name="author" content="Danny Wareham">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://xpsmoker.com/articles/router-dns-dashboard">
-  <title>Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why | XPsmoker.com</title>
+  <link rel="canonical" href="https://xpsmoker.com/articles/force-adguard-dns-stock-asus-router">
+  <title>How to Force AdGuard DNS on a Stock ASUS Router—and Prove It's Working | XPsmoker.com</title>
 
   <!-- Open Graph (Facebook, LinkedIn, Discord, iMessage) -->
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="XPsmoker.com">
-  <meta property="og:title" content="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why">
-  <meta property="og:description" content="Switching to a GL.iNet Brume 3 caused my AdGuard Private DNS hits to drop. Turned out local caching was doing the heavy lifting, so I built a free Windows dashboard to see the real numbers.">
-  <meta property="og:url" content="https://xpsmoker.com/articles/router-dns-dashboard">
-  <meta property="og:image" content="https://xpsmoker.com/articles/img/yvy2evuu3ivtdzwtnq7u.webp">
-  <meta property="og:image:width" content="1000">
-  <meta property="og:image:height" content="420">
-  <meta property="og:image:alt" content="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why">
-  <meta property="article:published_time" content="2026-12-12T21:48:06Z">
+  <meta property="og:title" content="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working">
+  <meta property="og:description" content="Two free, open-source Windows PowerShell tools—Asus-DNS-Watchdog and Asus-Nat-View—to enforce port 53 DNS redirection on stock ASUSWRT routers over SSH and verify live NAT hit counters.">
+  <meta property="og:url" content="https://xpsmoker.com/articles/force-adguard-dns-stock-asus-router">
+  <meta property="og:image" content="https://xpsmoker.com/articles/img/asus-adguard-dns-cover.webp">
+  <meta property="og:image:width" content="766">
+  <meta property="og:image:height" content="306">
+  <meta property="og:image:alt" content="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working">
+  <meta property="article:published_time" content="2026-12-05T10:05:35Z">
   <meta property="article:author" content="Danny Wareham">
   <meta property="article:tag" content="networking">
+  <meta property="article:tag" content="dns">
   <meta property="article:tag" content="powershell">
   <meta property="article:tag" content="opensource">
-  <meta property="article:tag" content="windows">
 
   <!-- X / Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@2civicswaresoft">
   <meta name="twitter:creator" content="@2civicswaresoft">
-  <meta name="twitter:title" content="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why">
-  <meta name="twitter:description" content="Switching to a GL.iNet Brume 3 caused my AdGuard Private DNS hits to drop. Turned out local caching was doing the heavy lifting, so I built a free Windows dashboard to see the real numbers.">
-  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/yvy2evuu3ivtdzwtnq7u.webp">
-  <meta name="twitter:image:alt" content="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why">
+  <meta name="twitter:title" content="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working">
+  <meta name="twitter:description" content="Two free, open-source Windows PowerShell tools—Asus-DNS-Watchdog and Asus-Nat-View—to enforce port 53 DNS redirection on stock ASUSWRT routers over SSH and verify live NAT hit counters.">
+  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/asus-adguard-dns-cover.webp">
+  <meta name="twitter:image:alt" content="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working">
 
   <!-- Favicons (root-relative so they resolve cleanly from /articles/) -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -50,14 +50,14 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Why My DNS Queries Dropped After Switching Routers \u2014 And the Dashboard I Built to See Why",
-  "description": "Switching to a GL.iNet Brume 3 caused my AdGuard Private DNS hits to drop. Turned out local caching was doing the heavy lifting, so I built a free Windows dashboard to see the real numbers.",
-  "datePublished": "2026-12-12T21:48:06Z",
-  "dateModified": "2026-12-12T21:48:06Z",
+  "headline": "How to Force AdGuard DNS on a Stock ASUS Router\u2014and Prove It's Working",
+  "description": "Two free, open-source Windows PowerShell tools\u2014Asus-DNS-Watchdog and Asus-Nat-View\u2014to enforce port 53 DNS redirection on stock ASUSWRT routers over SSH and verify live NAT hit counters.",
+  "datePublished": "2026-12-05T10:05:35Z",
+  "dateModified": "2026-12-05T10:05:35Z",
   "image": [
-    "https://xpsmoker.com/articles/img/yvy2evuu3ivtdzwtnq7u.webp"
+    "https://xpsmoker.com/articles/img/asus-adguard-dns-cover.webp"
   ],
-  "keywords": "networking, powershell, opensource, windows",
+  "keywords": "networking, dns, powershell, opensource",
   "author": {
     "@type": "Person",
     "name": "Danny Wareham",
@@ -70,20 +70,12 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://xpsmoker.com/articles/router-dns-dashboard"
+    "@id": "https://xpsmoker.com/articles/force-adguard-dns-stock-asus-router"
   }
 }
   </script>
 
   <!-- Prevent theme flash when navigating between pages -->
-  <script>
-    try {
-      const saved = localStorage.getItem("xpsmoker-theme");
-      if (saved === "light" || saved === "dark") {
-        document.documentElement.setAttribute("data-theme", saved);
-      }
-    } catch {}
-  </script>
 
   <style>
     :root {
@@ -888,12 +880,12 @@
     <div class="article-shell">
       <nav class="crumb" aria-label="Breadcrumb">
         <a href="/articles/">← Back to Articles</a>
-        <span>Also published on <a href="https://dev.to/2civics/why-my-dns-queries-dropped-after-switching-routers-and-the-dashboard-i-built-to-see-why-4igg" target="_blank" rel="noopener noreferrer">DEV Community</a> and <a href="https://x.com/2civicswaresoft/status/2131867672438517961" target="_blank" rel="noopener noreferrer">X.com</a></span>
+        <span>Also published on <a href="https://x.com/2civicswaresoft/status/2129155214078812366" target="_blank" rel="noopener noreferrer">X.com</a></span>
       </nav>
 
       <article class="article-card">
-        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/yvy2evuu3ivtdzwtnq7u.webp" data-lightbox-title="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why" aria-label="Expand cover image">
-          <img src="/articles/img/yvy2evuu3ivtdzwtnq7u.webp" alt="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why" width="1000" height="420" loading="eager" referrerpolicy="no-referrer">
+        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/asus-adguard-dns-cover.webp" data-lightbox-title="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working" aria-label="Expand cover image">
+          <img src="/articles/img/asus-adguard-dns-cover.webp" alt="How to Force AdGuard DNS on a Stock ASUS Router—and Prove It&#x27;s Working" width="766" height="306" loading="eager" referrerpolicy="no-referrer">
           <span class="media-pill">Expand</span>
         </button>
 
@@ -904,88 +896,91 @@
               <span>Danny Wareham</span>
             </a>
             <span aria-hidden="true">·</span>
-            <time datetime="2026-12-12T21:48:06Z">December 12, 2026</time>
+            <time datetime="2026-12-05T10:05:35Z">December 5, 2026</time>
             <span aria-hidden="true">·</span>
-            <span>3 min read</span>
+            <span>1 min read</span>
           </div>
 
-          <h1 class="article-title">Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why</h1>
-          <p class="article-lead">Switching to a GL.iNet Brume 3 caused my AdGuard Private DNS hits to drop. Turned out local caching was doing the heavy lifting, so I built a free Windows dashboard to see the real numbers.</p>
+          <h1 class="article-title">How to Force AdGuard DNS on a Stock ASUS Router—and Prove It's Working</h1>
+          <p class="article-lead">Two free, open-source Windows PowerShell tools—Asus-DNS-Watchdog and Asus-Nat-View—to enforce port 53 DNS redirection on stock ASUSWRT routers over SSH and verify live NAT hit counters.</p>
 
           <div class="tag-row" aria-label="Article tags">
-          <span class="badge badge-tag">#networking</span>
-          <span class="badge badge-tag">#powershell</span>
-          <span class="badge badge-tag">#opensource</span>
-          <span class="badge badge-tag">#windows</span>
+            <span class="badge badge-tag">#networking</span>
+            <span class="badge badge-tag">#dns</span>
+            <span class="badge badge-tag">#powershell</span>
+            <span class="badge badge-tag">#opensource</span>
           </div>
         </div>
 
         <div class="article-body">
-          <p>When I switched my home network over to a GL.iNet Brume 3, the first thing that caught my attention wasn't speed or latency. It was a number going in the wrong direction.</p>
+          <p>Most smart TVs, streaming sticks, and IoT devices flat-out ignore the DNS server you hand out over DHCP. They hardcode 8.8.8.8 or 1.1.1.1 straight into their firmware, silently bypassing your AdGuard Private DNS filters and tracking protections.</p>
 
-          <p>Looking at my AdGuard Private DNS stats, my total query count had noticeably dropped. At first glance, that didn't make any sense. I had the entire house running through the new router, along with remote WireGuard traffic coming back home. If anything, my DNS lookups should have been climbing, not falling off a cliff.</p>
+          <p>On ASUS routers running Merlin firmware, DNS Director handles this out of the box. On stock ASUSWRT firmware—like the ZenWiFi XT8—you don't have that option.</p>
 
-          <p>Whenever a number looks backwards on a network you care about, your mind immediately goes to the worst-case scenario. I figured something was leaking, or devices were somehow slipping around my DNS setup. So I started checking under the hood.</p>
+          <p>So I built two free, open-source Windows PowerShell tools to close that gap without flashing third-party firmware.</p>
 
-          <p>Turns out, nothing was leaking at all. The Brume 3 was just doing its job really well. Instead of sending every single lookup out to the internet, the router was caching DNS answers locally and honoring the TTL settings coming back from my AdGuard Private DNS server. Anytime a phone, PC, or smart home device asked for an address that was still fresh in memory, the router answered it on the spot instead of burning another trip upstream.</p>
+          <h2 id="1-enforcing-dns-rules-with-asus-dns-watchdog">1. Enforcing DNS Rules With Asus-DNS-Watchdog<a class="heading-anchor" href="#1-enforcing-dns-rules-with-asus-dns-watchdog" aria-label="Link to section">#</a></h2>
 
-          <p>Seeing my external DNS hits drop wasn't a problem. It was actually a sign that local caching was taking a huge load off my connection.</p>
-
-          <h2 id="knowing-isnt-the-same-as-seeing">Knowing Isn't the Same as Seeing<a class="heading-anchor" href="#knowing-isnt-the-same-as-seeing" aria-label="Link to section">#</a></h2>
-
-          <p>Once I understood why the numbers dropped, curiosity took over. Knowing a router is caching DNS in theory is fine, but I wanted actual proof.</p>
-
-          <p>I wanted to see how hard that local cache was really working. What percentage of my network's lookups were being answered locally versus sent upstream? Where were those forwarded requests actually going? Were my WireGuard devices reliably hitting the router's DNS when I was away from home, and were my firewall rules actually catching anything trying to bypass it?</p>
-
-          <p>You can pull all of that information by logging into a router over SSH and digging through raw logs and counters by hand. That works once or twice when you're troubleshooting, but it gets old fast when you just want a quick health check.</p>
-
-          <p>So I built <strong>Router DNS Dashboard</strong> to put all of it in one place.</p>
+          <p><strong>Asus-DNS-Watchdog</strong> connects to your stock ASUS router over key-based SSH and deploys a persistent watchdog script (<code>/jffs/dns_watchdog.sh</code>). It injects <code>iptables</code> NAT rules into the <code>PREROUTING</code> chain to intercept outbound port 53 DNS traffic, redirect those queries to your chosen DNS resolver, and block DNS-over-HTTPS bypass attempts—automatically re-applying the rules after WAN resets or router reboots.</p>
 
           <figure class="article-figure">
-            <button type="button" class="article-media" data-lightbox-src="/articles/img/yiu13a1y5di5d8lv6d73.webp" data-lightbox-title="Router DNS Dashboard" aria-label="Expand screenshot: Router DNS Dashboard">
-              <img src="/articles/img/yiu13a1y5di5d8lv6d73.webp" alt="Router DNS Dashboard" loading="lazy" width="800" height="515" referrerpolicy="no-referrer">
+            <button type="button" class="article-media" data-lightbox-src="/articles/img/asus-dns-watchdog.png" data-lightbox-title="Asus-DNS-Watchdog deploying persistent iptables PREROUTING rules" aria-label="Expand screenshot: Asus-DNS-Watchdog deploying persistent iptables PREROUTING rules">
+              <img src="/articles/img/asus-dns-watchdog.png" alt="Asus-DNS-Watchdog deploying persistent iptables PREROUTING rules over SSH to force port 53 DNS traffic to AdGuard Private DNS on stock ASUSWRT." loading="lazy" width="766" height="509" referrerpolicy="no-referrer">
               <span class="media-pill">Expand</span>
             </button>
-            <figcaption>Router DNS Dashboard pulling a live look at local cache hits, upstream queries, WireGuard DNS routing, and firewall rules over SSH.</figcaption>
+            <figcaption>Asus-DNS-Watchdog deploying persistent iptables PREROUTING rules over SSH to force port 53 DNS traffic to AdGuard Private DNS on stock ASUSWRT.</figcaption>
           </figure>
 
-          <h2 id="built-to-stay-out-of-the-way">Built to Stay Out of the Way<a class="heading-anchor" href="#built-to-stay-out-of-the-way" aria-label="Link to section">#</a></h2>
+          <h2 id="2-verifying-live-interceptions-with-asus-nat-view">2. Verifying Live Interceptions With Asus-Nat-View<a class="heading-anchor" href="#2-verifying-live-interceptions-with-asus-nat-view" aria-label="Link to section">#</a></h2>
 
-          <p>I didn't want a heavy monitoring stack, a browser tab left open all day, or extra software installed on my router. The dashboard is a standalone Windows desktop app that connects directly to the router over SSH, grabs a live snapshot, and lays everything out in a clean window. There are no agents to install on the router, nothing stays running in the background, and when you close the app it cleanly shuts down the SSH session.</p>
+          <p>Writing firewall rules is one thing; knowing they are actively catching rogue traffic is another. <strong>Asus-Nat-View</strong> pulls your router's live <code>PREROUTING</code>, <code>POSTROUTING</code>, and <code>VSERVER</code> NAT tables into a clean Windows GUI so you don't have to stare at raw SSH terminal output.</p>
 
-          <p>At a glance, it shows the cache hit ratio on a radial gauge alongside the real split between locally cached answers and upstream lookups. You can see which upstream resolvers are getting queried, verify how WireGuard clients are reaching router DNS, and search through your DNS-related firewall rules to see what's actively blocking bypass attempts. It even matches your Windows dark or light theme automatically, with a toggle right in the header if you want to switch it.</p>
+          <p>To see Asus-DNS-Watchdog working in real time:</p>
 
-          <h2 id="beyond-just-one-router">Beyond Just One Router<a class="heading-anchor" href="#beyond-just-one-router" aria-label="Link to section">#</a></h2>
+          <ul>
+            <li>Open Asus-Nat-View and look at the <code>PREROUTING</code> chain for the port 53 redirection rules.</li>
+            <li>Run a hardcoded lookup from PowerShell on any PC on your LAN: <code>Resolve-DnsName example.com -Server 8.8.8.8</code> or <code>nslookup example.com 8.8.8.8</code></li>
+            <li>Hit <strong>Refresh</strong> in Asus-Nat-View and watch the <strong>Packets</strong> and <strong>Bytes</strong> hit counters jump immediately—proving your router caught the bypass attempt on the wire.</li>
+          </ul>
 
-          <p>What started as a personal tool to satisfy my curiosity on a Brume 3 grew once I decided to release it. Rather than keeping it locked down to my own hardware or leaving personal settings buried in the code, I added a simple first-time setup dialog and built it to automatically detect what a router is running.</p>
+          <figure class="article-figure">
+            <button type="button" class="article-media" data-lightbox-src="/articles/img/asus-nat-view.png" data-lightbox-title="Asus-Nat-View inspecting live PREROUTING NAT tables" aria-label="Expand screenshot: Asus-Nat-View inspecting live PREROUTING NAT tables">
+              <img src="/articles/img/asus-nat-view.png" alt="Asus-Nat-View inspecting live PREROUTING NAT tables, showing packet and byte hit counters climbing as hardcoded DNS bypass attempts are intercepted." loading="lazy" width="794" height="259" referrerpolicy="no-referrer">
+              <span class="media-pill">Expand</span>
+            </button>
+            <figcaption>Asus-Nat-View inspecting live PREROUTING NAT tables, showing packet and byte hit counters climbing as hardcoded DNS bypass attempts are intercepted.</figcaption>
+          </figure>
 
-          <p>Out of the box, it works across GL.iNet, OpenWrt, Asuswrt-Merlin, DD-WRT, FreshTomato, Ubiquiti UniFi and EdgeOS, OPNsense, and pfSense, and it even recognizes setups where AdGuard Home is answering DNS directly.</p>
+          <h2 id="grab-both-tools-on-github">Grab Both Tools on GitHub<a class="heading-anchor" href="#grab-both-tools-on-github" aria-label="Link to section">#</a></h2>
 
-          <p>Sometimes the most useful tools start because a single number on a screen doesn't look right. Seeing my upstream DNS hits drop turned out to be good news, and now I don't have to guess how efficiently my router is handling the workload.</p>
+          <ul>
+            <li><strong>Asus-DNS-Watchdog:</strong> <a href="https://github.com/2civics/Asus-DNS-Watchdog" target="_blank" rel="noopener noreferrer">https://github.com/2civics/Asus-DNS-Watchdog</a></li>
+            <li><strong>Asus-Nat-View:</strong> <a href="https://github.com/2civics/Asus-Nat-View" target="_blank" rel="noopener noreferrer">https://github.com/2civics/Asus-Nat-View</a></li>
+          </ul>
 
-          <p>It is completely free and open-source. If you run your own router and want to see how well your DNS caching is actually holding up, you can check it out on GitHub:</p>
-
-          <p><a href="https://github.com/2civics/Router-DNS-Dashboard" target="_blank" rel="noopener noreferrer">https://github.com/2civics/Router-DNS-Dashboard</a></p>
+          <p>If you run a stock ASUS router or mesh system, how are you stopping IoT devices from bypassing your DNS right now?</p>
         </div>
 
         <aside class="article-cta" aria-label="Downloads and discussion">
-          <p>Grab direct, SHA-256-verified builds from the XPsmoker.com homepage, inspect the source on GitHub, or join the discussion on DEV Community.</p>
+          <p>Inspect both tools on GitHub, grab direct SHA-256-verified builds from XPsmoker.com, or check the post on X.com.</p>
           <div class="article-cta-actions">
             <a class="btn btn-primary" href="/">All Downloads</a>
-            <a class="btn" href="https://github.com/2civics/Router-DNS-Dashboard" target="_blank" rel="noopener noreferrer">Router DNS Dashboard on GitHub</a>
-            <a class="btn" href="https://dev.to/2civics/why-my-dns-queries-dropped-after-switching-routers-and-the-dashboard-i-built-to-see-why-4igg" target="_blank" rel="noopener noreferrer">Discuss on DEV</a>
+            <a class="btn" href="https://github.com/2civics/Asus-DNS-Watchdog" target="_blank" rel="noopener noreferrer">Asus-DNS-Watchdog on GitHub</a>
+            <a class="btn" href="https://github.com/2civics/Asus-Nat-View" target="_blank" rel="noopener noreferrer">Asus-Nat-View on GitHub</a>
+            <a class="btn" href="https://x.com/2civicswaresoft/status/2129155214078812366" target="_blank" rel="noopener noreferrer">View on X.com</a>
             <a class="btn" href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer">@2civicswaresoft</a>
           </div>
         </aside>
       </article>
+
       <nav class="post-nav" aria-label="More articles">
-        <a class="post-nav-link" href="/articles/waresoft-software-archive">
+        <a class="post-nav-link" href="/articles/browser-notification-scareware">
           <span class="post-nav-label">← Older</span>
-          <span class="post-nav-title">For Nostalgia and Retro Computing: Archiving 11 Classic WareSoft Software Titles on GitHub</span>
+          <span class="post-nav-title">Microsoft Defender Said the PC Was Clean. The Screen Was Covered in &quot;Virus&quot; Alerts.</span>
         </a>
-        <a class="post-nav-link is-next" href="/articles/pwshhost-studio">
+        <a class="post-nav-link is-next" href="/articles/left-xfinity-for-verizon-fios-mid-split">
           <span class="post-nav-label">Newer →</span>
-          <span class="post-nav-title">Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps</span>
+          <span class="post-nav-title">Why I Finally Left Xfinity for Verizon Fios After Waiting a Year for Mid-Split</span>
         </a>
       </nav>
     </div>
@@ -1021,142 +1016,6 @@
     </div>
   </div>
 
-  <script>
-    (() => {
-      const THEME_KEY = "xpsmoker-theme";
-      const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-      const root = document.documentElement;
-      const themeBtn = document.getElementById("theme-toggle");
-      const lightbox = document.getElementById("lightbox");
-      const lbTitle = document.getElementById("lightbox-title");
-      const lbImg = document.getElementById("lb-img");
-      const lbOpen = document.getElementById("lb-open");
-      const lbClose = document.getElementById("lb-close");
-      let returnFocus = null;
-
-      function getSavedTheme() {
-        try {
-          const val = localStorage.getItem(THEME_KEY);
-          return val === "light" || val === "dark" ? val : "";
-        } catch {
-          return "";
-        }
-      }
-
-      function saveTheme(val) {
-        try {
-          localStorage.setItem(THEME_KEY, val);
-        } catch {}
-      }
-
-      function getEffectiveTheme(saved) {
-        if (saved === "light" || saved === "dark") return saved;
-        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-          ? "light"
-          : "dark";
-      }
-
-      function applyTheme(saved) {
-        if (saved === "light" || saved === "dark") {
-          root.setAttribute("data-theme", saved);
-        } else {
-          root.removeAttribute("data-theme");
-        }
-        const effective = getEffectiveTheme(saved);
-        themeBtn.textContent = effective === "light" ? "Dark mode" : "Light mode";
-        themeBtn.setAttribute("aria-label", `Switch to ${effective === "light" ? "dark" : "light"} mode`);
-      }
-
-      applyTheme(getSavedTheme());
-
-      themeBtn.addEventListener("click", () => {
-        const next = getEffectiveTheme(getSavedTheme()) === "light" ? "dark" : "light";
-        saveTheme(next);
-        applyTheme(next);
-      });
-
-      if (window.matchMedia) {
-        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
-          if (!getSavedTheme()) applyTheme("");
-        });
-      }
-
-      function openLightbox(src, title, triggerEl) {
-        if (!src) return;
-        returnFocus = triggerEl || null;
-        lbTitle.textContent = title || "Preview";
-        lbImg.src = src;
-        lbImg.alt = title || "Preview image";
-        lbOpen.href = src;
-        lightbox.hidden = false;
-        document.body.style.overflow = "hidden";
-        lbClose.focus();
-      }
-
-      function closeLightbox() {
-        if (lightbox.hidden) return;
-        lightbox.hidden = true;
-        lbImg.src = BLANK_IMG;
-        document.body.style.overflow = "";
-        if (returnFocus && typeof returnFocus.focus === "function") {
-          returnFocus.focus();
-        }
-      }
-
-      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openLightbox(
-            btn.getAttribute("data-lightbox-src"),
-            btn.getAttribute("data-lightbox-title"),
-            btn
-          );
-        });
-      });
-
-      async function copyText(text, btn, idleLabel) {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            document.execCommand("copy");
-            ta.remove();
-          }
-          btn.textContent = "Copied";
-          btn.classList.add("is-copied");
-        } catch {
-          btn.textContent = "Copy failed";
-        }
-        window.clearTimeout(btn._copyTimer);
-        btn._copyTimer = window.setTimeout(() => {
-          btn.textContent = idleLabel;
-          btn.classList.remove("is-copied");
-        }, 1600);
-      }
-
-      document.querySelectorAll(".code-copy").forEach((btn) => {
-        const idleLabel = btn.textContent;
-        btn.addEventListener("click", () => {
-          const codeEl = btn.closest(".code-block")?.querySelector("code");
-          if (!codeEl) return;
-          copyText(codeEl.textContent, btn, idleLabel);
-        });
-      });
-
-      lbClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-      });
-    })();
-  </script>
+  <script src="/js/page-6b81f9c3.js"></script>
 </body>
 </html>

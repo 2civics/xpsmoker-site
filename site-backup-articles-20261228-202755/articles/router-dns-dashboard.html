@@ -6,37 +6,38 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d17">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6fb">
-  <meta name="description" content="A lightweight Windows WPF dashboard built in PowerShell to monitor PowerShell Gallery packages, GitHub release assets, and historical download trends.">
+  <meta name="description" content="Switching to a GL.iNet Brume 3 caused my AdGuard Private DNS hits to drop. Turned out local caching was doing the heavy lifting, so I built a free Windows dashboard to see the real numbers.">
   <meta name="author" content="Danny Wareham">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://xpsmoker.com/articles/releasepulse">
-  <title>ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard | XPsmoker.com</title>
+  <link rel="canonical" href="https://xpsmoker.com/articles/router-dns-dashboard">
+  <title>Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why | XPsmoker.com</title>
 
   <!-- Open Graph (Facebook, LinkedIn, Discord, iMessage) -->
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="XPsmoker.com">
-  <meta property="og:title" content="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard">
-  <meta property="og:description" content="A lightweight Windows WPF dashboard built in PowerShell to monitor PowerShell Gallery packages, GitHub release assets, and historical download trends.">
-  <meta property="og:url" content="https://xpsmoker.com/articles/releasepulse">
-  <meta property="og:image" content="https://xpsmoker.com/articles/img/an7c8c2j9sc8216l56z9.webp">
+  <meta property="og:title" content="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why">
+  <meta property="og:description" content="Switching to a GL.iNet Brume 3 caused my AdGuard Private DNS hits to drop. Turned out local caching was doing the heavy lifting, so I built a free Windows dashboard to see the real numbers.">
+  <meta property="og:url" content="https://xpsmoker.com/articles/router-dns-dashboard">
+  <meta property="og:image" content="https://xpsmoker.com/articles/img/yvy2evuu3ivtdzwtnq7u.webp">
   <meta property="og:image:width" content="1000">
   <meta property="og:image:height" content="420">
-  <meta property="og:image:alt" content="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard">
-  <meta property="article:published_time" content="2026-12-03T16:48:23Z">
+  <meta property="og:image:alt" content="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why">
+  <meta property="article:published_time" content="2026-12-12T21:48:06Z">
   <meta property="article:author" content="Danny Wareham">
+  <meta property="article:tag" content="networking">
+  <meta property="article:tag" content="powershell">
   <meta property="article:tag" content="opensource">
-  <meta property="article:tag" content="github">
   <meta property="article:tag" content="windows">
 
   <!-- X / Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@2civicswaresoft">
   <meta name="twitter:creator" content="@2civicswaresoft">
-  <meta name="twitter:title" content="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard">
-  <meta name="twitter:description" content="A lightweight Windows WPF dashboard built in PowerShell to monitor PowerShell Gallery packages, GitHub release assets, and historical download trends.">
-  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/an7c8c2j9sc8216l56z9.webp">
-  <meta name="twitter:image:alt" content="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard">
+  <meta name="twitter:title" content="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why">
+  <meta name="twitter:description" content="Switching to a GL.iNet Brume 3 caused my AdGuard Private DNS hits to drop. Turned out local caching was doing the heavy lifting, so I built a free Windows dashboard to see the real numbers.">
+  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/yvy2evuu3ivtdzwtnq7u.webp">
+  <meta name="twitter:image:alt" content="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why">
 
   <!-- Favicons (root-relative so they resolve cleanly from /articles/) -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -49,14 +50,14 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "ReleasePulse v1.0.0: Track PowerShell Gallery & GitHub Release Downloads in One Dashboard",
-  "description": "A lightweight Windows WPF dashboard built in PowerShell to monitor PowerShell Gallery packages, GitHub release assets, and historical download trends.",
-  "datePublished": "2026-12-03T16:48:23Z",
-  "dateModified": "2026-12-03T16:48:23Z",
+  "headline": "Why My DNS Queries Dropped After Switching Routers \u2014 And the Dashboard I Built to See Why",
+  "description": "Switching to a GL.iNet Brume 3 caused my AdGuard Private DNS hits to drop. Turned out local caching was doing the heavy lifting, so I built a free Windows dashboard to see the real numbers.",
+  "datePublished": "2026-12-12T21:48:06Z",
+  "dateModified": "2026-12-12T21:48:06Z",
   "image": [
-    "https://xpsmoker.com/articles/img/an7c8c2j9sc8216l56z9.webp"
+    "https://xpsmoker.com/articles/img/yvy2evuu3ivtdzwtnq7u.webp"
   ],
-  "keywords": "opensource, github, windows",
+  "keywords": "networking, powershell, opensource, windows",
   "author": {
     "@type": "Person",
     "name": "Danny Wareham",
@@ -69,20 +70,12 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://xpsmoker.com/articles/releasepulse"
+    "@id": "https://xpsmoker.com/articles/router-dns-dashboard"
   }
 }
   </script>
 
   <!-- Prevent theme flash when navigating between pages -->
-  <script>
-    try {
-      const saved = localStorage.getItem("xpsmoker-theme");
-      if (saved === "light" || saved === "dark") {
-        document.documentElement.setAttribute("data-theme", saved);
-      }
-    } catch {}
-  </script>
 
   <style>
     :root {
@@ -887,12 +880,12 @@
     <div class="article-shell">
       <nav class="crumb" aria-label="Breadcrumb">
         <a href="/articles/">← Back to Articles</a>
-        <span>Also published on <a href="https://dev.to/2civics/releasepulse-v100-track-powershell-gallery-github-release-downloads-in-one-dashboard-1mjn" target="_blank" rel="noopener noreferrer">DEV Community</a></span>
+        <span>Also published on <a href="https://dev.to/2civics/why-my-dns-queries-dropped-after-switching-routers-and-the-dashboard-i-built-to-see-why-4igg" target="_blank" rel="noopener noreferrer">DEV Community</a> and <a href="https://x.com/2civicswaresoft/status/2131867672438517961" target="_blank" rel="noopener noreferrer">X.com</a></span>
       </nav>
 
       <article class="article-card">
-        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/an7c8c2j9sc8216l56z9.webp" data-lightbox-title="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard" aria-label="Expand cover image">
-          <img src="/articles/img/an7c8c2j9sc8216l56z9.webp" alt="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard" width="1000" height="420" loading="eager" referrerpolicy="no-referrer">
+        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/yvy2evuu3ivtdzwtnq7u.webp" data-lightbox-title="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why" aria-label="Expand cover image">
+          <img src="/articles/img/yvy2evuu3ivtdzwtnq7u.webp" alt="Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why" width="1000" height="420" loading="eager" referrerpolicy="no-referrer">
           <span class="media-pill">Expand</span>
         </button>
 
@@ -903,120 +896,88 @@
               <span>Danny Wareham</span>
             </a>
             <span aria-hidden="true">·</span>
-            <time datetime="2026-12-03T16:48:23Z">December 3, 2026</time>
+            <time datetime="2026-12-12T21:48:06Z">December 12, 2026</time>
             <span aria-hidden="true">·</span>
-            <span>2 min read</span>
+            <span>3 min read</span>
           </div>
 
-          <h1 class="article-title">ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard</h1>
-          <p class="article-lead">A lightweight Windows WPF dashboard built in PowerShell to monitor PowerShell Gallery packages, GitHub release assets, and historical download trends.</p>
+          <h1 class="article-title">Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why</h1>
+          <p class="article-lead">Switching to a GL.iNet Brume 3 caused my AdGuard Private DNS hits to drop. Turned out local caching was doing the heavy lifting, so I built a free Windows dashboard to see the real numbers.</p>
 
           <div class="tag-row" aria-label="Article tags">
+          <span class="badge badge-tag">#networking</span>
+          <span class="badge badge-tag">#powershell</span>
           <span class="badge badge-tag">#opensource</span>
-          <span class="badge badge-tag">#github</span>
           <span class="badge badge-tag">#windows</span>
           </div>
         </div>
 
         <div class="article-body">
+          <p>When I switched my home network over to a GL.iNet Brume 3, the first thing that caught my attention wasn't speed or latency. It was a number going in the wrong direction.</p>
+
+          <p>Looking at my AdGuard Private DNS stats, my total query count had noticeably dropped. At first glance, that didn't make any sense. I had the entire house running through the new router, along with remote WireGuard traffic coming back home. If anything, my DNS lookups should have been climbing, not falling off a cliff.</p>
+
+          <p>Whenever a number looks backwards on a network you care about, your mind immediately goes to the worst-case scenario. I figured something was leaking, or devices were somehow slipping around my DNS setup. So I started checking under the hood.</p>
+
+          <p>Turns out, nothing was leaking at all. The Brume 3 was just doing its job really well. Instead of sending every single lookup out to the internet, the router was caching DNS answers locally and honoring the TTL settings coming back from my AdGuard Private DNS server. Anytime a phone, PC, or smart home device asked for an address that was still fresh in memory, the router answered it on the spot instead of burning another trip upstream.</p>
+
+          <p>Seeing my external DNS hits drop wasn't a problem. It was actually a sign that local caching was taking a huge load off my connection.</p>
+
+          <h2 id="knowing-isnt-the-same-as-seeing">Knowing Isn't the Same as Seeing<a class="heading-anchor" href="#knowing-isnt-the-same-as-seeing" aria-label="Link to section">#</a></h2>
+
+          <p>Once I understood why the numbers dropped, curiosity took over. Knowing a router is caching DNS in theory is fine, but I wanted actual proof.</p>
+
+          <p>I wanted to see how hard that local cache was really working. What percentage of my network's lookups were being answered locally versus sent upstream? Where were those forwarded requests actually going? Were my WireGuard devices reliably hitting the router's DNS when I was away from home, and were my firewall rules actually catching anything trying to bypass it?</p>
+
+          <p>You can pull all of that information by logging into a router over SSH and digging through raw logs and counters by hand. That works once or twice when you're troubleshooting, but it gets old fast when you just want a quick health check.</p>
+
+          <p>So I built <strong>Router DNS Dashboard</strong> to put all of it in one place.</p>
+
           <figure class="article-figure">
-            <button type="button" class="article-media" data-lightbox-src="/articles/img/j1rpb0fw14o3w2ewx3md.webp" data-lightbox-title="ReleasePulse Screenshot" aria-label="Expand screenshot: ReleasePulse Screenshot">
-              <img src="/articles/img/j1rpb0fw14o3w2ewx3md.webp" alt="ReleasePulse Screenshot" loading="lazy" width="800" height="544" referrerpolicy="no-referrer">
+            <button type="button" class="article-media" data-lightbox-src="/articles/img/yiu13a1y5di5d8lv6d73.webp" data-lightbox-title="Router DNS Dashboard" aria-label="Expand screenshot: Router DNS Dashboard">
+              <img src="/articles/img/yiu13a1y5di5d8lv6d73.webp" alt="Router DNS Dashboard" loading="lazy" width="800" height="515" referrerpolicy="no-referrer">
               <span class="media-pill">Expand</span>
             </button>
+            <figcaption>Router DNS Dashboard pulling a live look at local cache hits, upstream queries, WireGuard DNS routing, and firewall rules over SSH.</figcaption>
           </figure>
 
-          <hr>
+          <h2 id="built-to-stay-out-of-the-way">Built to Stay Out of the Way<a class="heading-anchor" href="#built-to-stay-out-of-the-way" aria-label="Link to section">#</a></h2>
 
-          <p>If you publish modules or scripts to the PowerShell Gallery alongside GitHub Releases, keeping tabs on adoption usually means bouncing between browser tabs—and neither platform gives you a simple local view of download deltas over time.</p>
+          <p>I didn't want a heavy monitoring stack, a browser tab left open all day, or extra software installed on my router. The dashboard is a standalone Windows desktop app that connects directly to the router over SSH, grabs a live snapshot, and lays everything out in a clean window. There are no agents to install on the router, nothing stays running in the background, and when you close the app it cleanly shuts down the SSH session.</p>
 
-          <p>I built <strong>ReleasePulse</strong> to solve that in a single native Windows desktop window.</p>
+          <p>At a glance, it shows the cache hit ratio on a radial gauge alongside the real split between locally cached answers and upstream lookups. You can see which upstream resolvers are getting queried, verify how WireGuard clients are reaching router DNS, and search through your DNS-related firewall rules to see what's actively blocking bypass attempts. It even matches your Windows dark or light theme automatically, with a toggle right in the header if you want to switch it.</p>
 
-          <h2 id="key-features">Key Features<a class="heading-anchor" href="#key-features" aria-label="Link to section">#</a></h2>
+          <h2 id="beyond-just-one-router">Beyond Just One Router<a class="heading-anchor" href="#beyond-just-one-router" aria-label="Link to section">#</a></h2>
 
-          <ul>
-            <li><strong>Unified Live Stats:</strong> Pulls live download counts for your PowerShell Gallery packages and GitHub release assets in one place.</li>
-            <li><strong>Local CSV History &amp; Delta Tracking:</strong> Automatically logs snapshots to <code>%LOCALAPPDATA%\ReleasePulse\ReleasePulse.history.csv</code> so you can track download gains between checks without setting up a database.</li>
-            <li><strong>Historical Trend Charts:</strong> Includes a built-in trend chart view to visualize package and release growth over time, along with history navigation and cleanup tools.</li>
-            <li><strong>GitHub Token &amp; Rate-Limit Tracking:</strong> Supports optional GitHub Personal Access Tokens (fine-grained or classic) to raise API limits and displays live hourly rate-limit status in the UI.</li>
-            <li><strong>Theme-Aware Fluent WPF Interface:</strong> Supports <strong>Auto</strong> (follows Windows system theme), <strong>Dark</strong>, and <strong>Light</strong> modes, and runs on both <strong>Windows PowerShell 5.1</strong> and <strong>PowerShell 7+</strong>.</li>
-          </ul>
+          <p>What started as a personal tool to satisfy my curiosity on a Brume 3 grew once I decided to release it. Rather than keeping it locked down to my own hardware or leaving personal settings buried in the code, I added a simple first-time setup dialog and built it to automatically detect what a router is running.</p>
 
-          <h2 id="installation">Installation<a class="heading-anchor" href="#installation" aria-label="Link to section">#</a></h2>
+          <p>Out of the box, it works across GL.iNet, OpenWrt, Asuswrt-Merlin, DD-WRT, FreshTomato, Ubiquiti UniFi and EdgeOS, OPNsense, and pfSense, and it even recognizes setups where AdGuard Home is answering DNS directly.</p>
 
-          <h3 id="option-1-powershell-gallery-recommended">Option 1: PowerShell Gallery (Recommended)<a class="heading-anchor" href="#option-1-powershell-gallery-recommended" aria-label="Link to section">#</a></h3>
+          <p>Sometimes the most useful tools start because a single number on a screen doesn't look right. Seeing my upstream DNS hits drop turned out to be good news, and now I don't have to guess how efficiently my router is handling the workload.</p>
 
-          <p>Install the script directly from the PowerShell Gallery:</p>
+          <p>It is completely free and open-source. If you run your own router and want to see how well your DNS caching is actually holding up, you can check it out on GitHub:</p>
 
-          <div class="code-block">
-            <div class="code-head">
-              <span>PowerShell</span>
-              <button type="button" class="btn btn-sm code-copy">Copy</button>
-            </div>
-            <pre><code class="language-powershell">Install-Script -Name ReleasePulse</code></pre>
-          </div>
-
-          <p>Once installed, launch it from any terminal:</p>
-
-          <div class="code-block">
-            <div class="code-head">
-              <span>PowerShell</span>
-              <button type="button" class="btn btn-sm code-copy">Copy</button>
-            </div>
-            <pre><code class="language-powershell">ReleasePulse.ps1</code></pre>
-          </div>
-
-          <h3 id="option-2-github">Option 2: GitHub<a class="heading-anchor" href="#option-2-github" aria-label="Link to section">#</a></h3>
-
-          <p>Clone or download the repository directly:</p>
-
-          <div class="code-block">
-            <div class="code-head">
-              <span>PowerShell</span>
-              <button type="button" class="btn btn-sm code-copy">Copy</button>
-            </div>
-            <pre><code class="language-powershell">git clone https://github.com/2civics/ReleasePulse.git
-cd ReleasePulse
-.\ReleasePulse.ps1</code></pre>
-          </div>
-
-          <h2 id="quick-setup-tips">Quick Setup Tips<a class="heading-anchor" href="#quick-setup-tips" aria-label="Link to section">#</a></h2>
-
-          <ol>
-            <li><strong>Add your handles:</strong> Enter your GitHub username and PowerShell Gallery author name in Settings to load your published releases and packages.</li>
-            <li><strong>Optional GitHub Token:</strong> Unauthenticated GitHub API requests are capped at 60 per hour. Adding a read-only Personal Access Token bumps that limit to 5,000 requests per hour.</li>
-            <li><strong>Desktop Shortcut:</strong> If you prefer launching GUI scripts without a background console window, you can create a windowless desktop shortcut (or use <a href="https://github.com/2civics/PowerShell-Desktop-Shortcut-Creator" target="_blank" rel="noopener noreferrer">PowerShell-Desktop-Shortcut-Creator</a>).</li>
-          </ol>
-
-          <h2 id="links-feedback">Links &amp; Feedback<a class="heading-anchor" href="#links-feedback" aria-label="Link to section">#</a></h2>
-
-          <ul>
-            <li><strong>GitHub Repository:</strong> <a href="https://github.com/2civics/ReleasePulse" target="_blank" rel="noopener noreferrer">github.com/2civics/ReleasePulse</a></li>
-            <li><strong>PowerShell Gallery:</strong> <a href="https://www.powershellgallery.com/packages/ReleasePulse" target="_blank" rel="noopener noreferrer">powershellgallery.com/packages/ReleasePulse</a></li>
-          </ul>
-
-          <p>If you maintain PowerShell tools or open-source releases on GitHub, give it a spin and let me know what metrics or views you would like to see in future updates!</p>
+          <p><a href="https://github.com/2civics/Router-DNS-Dashboard" target="_blank" rel="noopener noreferrer">https://github.com/2civics/Router-DNS-Dashboard</a></p>
         </div>
 
         <aside class="article-cta" aria-label="Downloads and discussion">
           <p>Grab direct, SHA-256-verified builds from the XPsmoker.com homepage, inspect the source on GitHub, or join the discussion on DEV Community.</p>
           <div class="article-cta-actions">
             <a class="btn btn-primary" href="/">All Downloads</a>
-            <a class="btn" href="https://github.com/2civics/ReleasePulse" target="_blank" rel="noopener noreferrer">ReleasePulse on GitHub</a>
-            <a class="btn" href="https://www.powershellgallery.com/packages/ReleasePulse" target="_blank" rel="noopener noreferrer">PowerShell Gallery</a>
-            <a class="btn" href="https://dev.to/2civics/releasepulse-v100-track-powershell-gallery-github-release-downloads-in-one-dashboard-1mjn" target="_blank" rel="noopener noreferrer">Discuss on DEV</a>
+            <a class="btn" href="https://github.com/2civics/Router-DNS-Dashboard" target="_blank" rel="noopener noreferrer">Router DNS Dashboard on GitHub</a>
+            <a class="btn" href="https://dev.to/2civics/why-my-dns-queries-dropped-after-switching-routers-and-the-dashboard-i-built-to-see-why-4igg" target="_blank" rel="noopener noreferrer">Discuss on DEV</a>
             <a class="btn" href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer">@2civicswaresoft</a>
           </div>
         </aside>
       </article>
       <nav class="post-nav" aria-label="More articles">
-        <a class="post-nav-link" href="/articles/psgallery-manager">
+        <a class="post-nav-link" href="/articles/waresoft-software-archive">
           <span class="post-nav-label">← Older</span>
-          <span class="post-nav-title">PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery</span>
+          <span class="post-nav-title">For Nostalgia and Retro Computing: Archiving 11 Classic WareSoft Software Titles on GitHub</span>
         </a>
-        <a class="post-nav-link is-next" href="/articles/browser-notification-scareware">
+        <a class="post-nav-link is-next" href="/articles/pwshhost-studio">
           <span class="post-nav-label">Newer →</span>
-          <span class="post-nav-title">Microsoft Defender Said the PC Was Clean. The Screen Was Covered in &quot;Virus&quot; Alerts.</span>
+          <span class="post-nav-title">Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps</span>
         </a>
       </nav>
     </div>
@@ -1052,142 +1013,6 @@ cd ReleasePulse
     </div>
   </div>
 
-  <script>
-    (() => {
-      const THEME_KEY = "xpsmoker-theme";
-      const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-      const root = document.documentElement;
-      const themeBtn = document.getElementById("theme-toggle");
-      const lightbox = document.getElementById("lightbox");
-      const lbTitle = document.getElementById("lightbox-title");
-      const lbImg = document.getElementById("lb-img");
-      const lbOpen = document.getElementById("lb-open");
-      const lbClose = document.getElementById("lb-close");
-      let returnFocus = null;
-
-      function getSavedTheme() {
-        try {
-          const val = localStorage.getItem(THEME_KEY);
-          return val === "light" || val === "dark" ? val : "";
-        } catch {
-          return "";
-        }
-      }
-
-      function saveTheme(val) {
-        try {
-          localStorage.setItem(THEME_KEY, val);
-        } catch {}
-      }
-
-      function getEffectiveTheme(saved) {
-        if (saved === "light" || saved === "dark") return saved;
-        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-          ? "light"
-          : "dark";
-      }
-
-      function applyTheme(saved) {
-        if (saved === "light" || saved === "dark") {
-          root.setAttribute("data-theme", saved);
-        } else {
-          root.removeAttribute("data-theme");
-        }
-        const effective = getEffectiveTheme(saved);
-        themeBtn.textContent = effective === "light" ? "Dark mode" : "Light mode";
-        themeBtn.setAttribute("aria-label", `Switch to ${effective === "light" ? "dark" : "light"} mode`);
-      }
-
-      applyTheme(getSavedTheme());
-
-      themeBtn.addEventListener("click", () => {
-        const next = getEffectiveTheme(getSavedTheme()) === "light" ? "dark" : "light";
-        saveTheme(next);
-        applyTheme(next);
-      });
-
-      if (window.matchMedia) {
-        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
-          if (!getSavedTheme()) applyTheme("");
-        });
-      }
-
-      function openLightbox(src, title, triggerEl) {
-        if (!src) return;
-        returnFocus = triggerEl || null;
-        lbTitle.textContent = title || "Preview";
-        lbImg.src = src;
-        lbImg.alt = title || "Preview image";
-        lbOpen.href = src;
-        lightbox.hidden = false;
-        document.body.style.overflow = "hidden";
-        lbClose.focus();
-      }
-
-      function closeLightbox() {
-        if (lightbox.hidden) return;
-        lightbox.hidden = true;
-        lbImg.src = BLANK_IMG;
-        document.body.style.overflow = "";
-        if (returnFocus && typeof returnFocus.focus === "function") {
-          returnFocus.focus();
-        }
-      }
-
-      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openLightbox(
-            btn.getAttribute("data-lightbox-src"),
-            btn.getAttribute("data-lightbox-title"),
-            btn
-          );
-        });
-      });
-
-      async function copyText(text, btn, idleLabel) {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            document.execCommand("copy");
-            ta.remove();
-          }
-          btn.textContent = "Copied";
-          btn.classList.add("is-copied");
-        } catch {
-          btn.textContent = "Copy failed";
-        }
-        window.clearTimeout(btn._copyTimer);
-        btn._copyTimer = window.setTimeout(() => {
-          btn.textContent = idleLabel;
-          btn.classList.remove("is-copied");
-        }, 1600);
-      }
-
-      document.querySelectorAll(".code-copy").forEach((btn) => {
-        const idleLabel = btn.textContent;
-        btn.addEventListener("click", () => {
-          const codeEl = btn.closest(".code-block")?.querySelector("code");
-          if (!codeEl) return;
-          copyText(codeEl.textContent, btn, idleLabel);
-        });
-      });
-
-      lbClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-      });
-    })();
-  </script>
+  <script src="/js/page-6b81f9c3.js"></script>
 </body>
 </html>

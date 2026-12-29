@@ -6,38 +6,37 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d17">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6fb">
-  <meta name="description" content="I got tired of losing everyday Windows users at &quot;open a terminal,&quot; so I built a local desktop tool that turns PowerShell scripts into .exe launchers and per-user installers.">
+  <meta name="description" content="A lightweight Windows WPF dashboard built in PowerShell to monitor PowerShell Gallery packages, GitHub release assets, and historical download trends.">
   <meta name="author" content="Danny Wareham">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://xpsmoker.com/articles/pwshhost-studio">
-  <title>Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps | XPsmoker.com</title>
+  <link rel="canonical" href="https://xpsmoker.com/articles/releasepulse">
+  <title>ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard | XPsmoker.com</title>
 
   <!-- Open Graph (Facebook, LinkedIn, Discord, iMessage) -->
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="XPsmoker.com">
-  <meta property="og:title" content="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps">
-  <meta property="og:description" content="I got tired of losing everyday Windows users at &quot;open a terminal,&quot; so I built a local desktop tool that turns PowerShell scripts into .exe launchers and per-user installers.">
-  <meta property="og:url" content="https://xpsmoker.com/articles/pwshhost-studio">
-  <meta property="og:image" content="https://xpsmoker.com/articles/img/tzft0pkgd6bg45ycrcpm.webp">
+  <meta property="og:title" content="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard">
+  <meta property="og:description" content="A lightweight Windows WPF dashboard built in PowerShell to monitor PowerShell Gallery packages, GitHub release assets, and historical download trends.">
+  <meta property="og:url" content="https://xpsmoker.com/articles/releasepulse">
+  <meta property="og:image" content="https://xpsmoker.com/articles/img/an7c8c2j9sc8216l56z9.webp">
   <meta property="og:image:width" content="1000">
   <meta property="og:image:height" content="420">
-  <meta property="og:image:alt" content="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps">
-  <meta property="article:published_time" content="2026-12-20T10:58:14Z">
+  <meta property="og:image:alt" content="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard">
+  <meta property="article:published_time" content="2026-12-03T16:48:23Z">
   <meta property="article:author" content="Danny Wareham">
-  <meta property="article:tag" content="powershell">
-  <meta property="article:tag" content="windows">
   <meta property="article:tag" content="opensource">
-  <meta property="article:tag" content="productivity">
+  <meta property="article:tag" content="github">
+  <meta property="article:tag" content="windows">
 
   <!-- X / Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@2civicswaresoft">
   <meta name="twitter:creator" content="@2civicswaresoft">
-  <meta name="twitter:title" content="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps">
-  <meta name="twitter:description" content="I got tired of losing everyday Windows users at &quot;open a terminal,&quot; so I built a local desktop tool that turns PowerShell scripts into .exe launchers and per-user installers.">
-  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/tzft0pkgd6bg45ycrcpm.webp">
-  <meta name="twitter:image:alt" content="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps">
+  <meta name="twitter:title" content="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard">
+  <meta name="twitter:description" content="A lightweight Windows WPF dashboard built in PowerShell to monitor PowerShell Gallery packages, GitHub release assets, and historical download trends.">
+  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/an7c8c2j9sc8216l56z9.webp">
+  <meta name="twitter:image:alt" content="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard">
 
   <!-- Favicons (root-relative so they resolve cleanly from /articles/) -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -50,14 +49,14 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps",
-  "description": "I got tired of losing everyday Windows users at \"open a terminal,\" so I built a local desktop tool that turns PowerShell scripts into .exe launchers and per-user installers.",
-  "datePublished": "2026-12-20T10:58:14Z",
-  "dateModified": "2026-12-20T10:58:14Z",
+  "headline": "ReleasePulse v1.0.0: Track PowerShell Gallery & GitHub Release Downloads in One Dashboard",
+  "description": "A lightweight Windows WPF dashboard built in PowerShell to monitor PowerShell Gallery packages, GitHub release assets, and historical download trends.",
+  "datePublished": "2026-12-03T16:48:23Z",
+  "dateModified": "2026-12-03T16:48:23Z",
   "image": [
-    "https://xpsmoker.com/articles/img/tzft0pkgd6bg45ycrcpm.webp"
+    "https://xpsmoker.com/articles/img/an7c8c2j9sc8216l56z9.webp"
   ],
-  "keywords": "powershell, windows, opensource, productivity",
+  "keywords": "opensource, github, windows",
   "author": {
     "@type": "Person",
     "name": "Danny Wareham",
@@ -70,20 +69,12 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://xpsmoker.com/articles/pwshhost-studio"
+    "@id": "https://xpsmoker.com/articles/releasepulse"
   }
 }
   </script>
 
   <!-- Prevent theme flash when navigating between pages -->
-  <script>
-    try {
-      const saved = localStorage.getItem("xpsmoker-theme");
-      if (saved === "light" || saved === "dark") {
-        document.documentElement.setAttribute("data-theme", saved);
-      }
-    } catch {}
-  </script>
 
   <style>
     :root {
@@ -888,12 +879,12 @@
     <div class="article-shell">
       <nav class="crumb" aria-label="Breadcrumb">
         <a href="/articles/">← Back to Articles</a>
-        <span>Also published on <a href="https://dev.to/2civics/why-i-built-pwshhost-studio-to-turn-powershell-scripts-into-regular-windows-apps-4p79" target="_blank" rel="noopener noreferrer">DEV Community</a> and <a href="https://x.com/2civicswaresoft/status/2134608346405650852" target="_blank" rel="noopener noreferrer">X.com</a></span>
+        <span>Also published on <a href="https://dev.to/2civics/releasepulse-v100-track-powershell-gallery-github-release-downloads-in-one-dashboard-1mjn" target="_blank" rel="noopener noreferrer">DEV Community</a></span>
       </nav>
 
       <article class="article-card">
-        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/tzft0pkgd6bg45ycrcpm.webp" data-lightbox-title="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps" aria-label="Expand cover image">
-          <img src="/articles/img/tzft0pkgd6bg45ycrcpm.webp" alt="Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps" width="1000" height="420" loading="eager" referrerpolicy="no-referrer">
+        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/an7c8c2j9sc8216l56z9.webp" data-lightbox-title="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard" aria-label="Expand cover image">
+          <img src="/articles/img/an7c8c2j9sc8216l56z9.webp" alt="ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard" width="1000" height="420" loading="eager" referrerpolicy="no-referrer">
           <span class="media-pill">Expand</span>
         </button>
 
@@ -904,129 +895,120 @@
               <span>Danny Wareham</span>
             </a>
             <span aria-hidden="true">·</span>
-            <time datetime="2026-12-20T10:58:14Z">December 20, 2026</time>
+            <time datetime="2026-12-03T16:48:23Z">December 3, 2026</time>
             <span aria-hidden="true">·</span>
-            <span>5 min read</span>
+            <span>2 min read</span>
           </div>
 
-          <h1 class="article-title">Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps</h1>
-          <p class="article-lead">I got tired of losing everyday Windows users at &quot;open a terminal,&quot; so I built a local desktop tool that turns PowerShell scripts into .exe launchers and per-user installers.</p>
+          <h1 class="article-title">ReleasePulse v1.0.0: Track PowerShell Gallery &amp; GitHub Release Downloads in One Dashboard</h1>
+          <p class="article-lead">A lightweight Windows WPF dashboard built in PowerShell to monitor PowerShell Gallery packages, GitHub release assets, and historical download trends.</p>
 
           <div class="tag-row" aria-label="Article tags">
-          <span class="badge badge-tag">#powershell</span>
-          <span class="badge badge-tag">#windows</span>
           <span class="badge badge-tag">#opensource</span>
-          <span class="badge badge-tag">#productivity</span>
+          <span class="badge badge-tag">#github</span>
+          <span class="badge badge-tag">#windows</span>
           </div>
         </div>
 
         <div class="article-body">
-          <p>Lately I have been writing free, open-source Windows utilities again as a hobby, mostly using PowerShell with proper desktop windows instead of plain terminal output. Tools like Windows Fix Studio and PSGallery Manager work well once they are running. Getting an everyday computer user to actually run them is the part that kept bugging me.</p>
-
-          <p>If you hand someone a <code>.ps1</code> file, the instructions usually start turning into a chore before they even see what the program does. Download the script. Open a terminal. Check whether you have Windows PowerShell 5.1 or PowerShell 7 installed. Maybe deal with execution policy settings just to launch a tool you downloaded to save yourself five minutes.</p>
-
-          <p>Most people close the tab right there. They are not dumb, they just do not want to spend an afternoon reading command-line instructions or worrying that one wrong typo is going to mess up their PC.</p>
-
-          <h2 id="why-that-bothers-me">Why That Bothers Me<a class="heading-anchor" href="#why-that-bothers-me" aria-label="Link to section">#</a></h2>
-
-          <p>I owned a small Windows software company called WareSoft Software from 2003 to 2015, and I have been around PCs and programming for over thirty years.</p>
-
-          <p>Back then, when you released a Windows utility, you expected a normal person to be able to download it, run a simple installer, get an icon, and double-click it like any other app. Nobody needed to know what runtime was under the hood or open a shell window first.</p>
-
-          <p>PowerShell makes it easy to build clean, lightweight Windows tools quickly today. The scripting side is solid. Asking regular users to deal directly with scripts is what keeps good utilities stuck in developer circles.</p>
-
-          <p>That is the main reason I built <strong>PwshHost Studio</strong>.</p>
-
-          <h2 id="what-pwshhost-studio-does">What PwshHost Studio Does<a class="heading-anchor" href="#what-pwshhost-studio-does" aria-label="Link to section">#</a></h2>
-
-          <p>PwshHost Studio is a local Windows desktop app, also built with PowerShell and WPF, that wraps a PowerShell script into a standard PowerShell 7 <code>.exe</code> launcher. It can also build a per-user Windows installer using Inno Setup.</p>
-
-          <p>Everything happens right on your own PC. You are not uploading your script to a website or trusting a third-party cloud builder to spit out a binary. You open the app, browse to your script, fill in the details for your program, and build it.</p>
-
           <figure class="article-figure">
-            <button type="button" class="article-media" data-lightbox-src="/articles/img/01hys0tsxph7bfoja1t8.webp" data-lightbox-title="PwshHost Studio main window" aria-label="Expand screenshot: PwshHost Studio main window">
-              <img src="/articles/img/01hys0tsxph7bfoja1t8.webp" alt="PwshHost Studio main window" loading="lazy" width="800" height="756" referrerpolicy="no-referrer">
+            <button type="button" class="article-media" data-lightbox-src="/articles/img/j1rpb0fw14o3w2ewx3md.webp" data-lightbox-title="ReleasePulse Screenshot" aria-label="Expand screenshot: ReleasePulse Screenshot">
+              <img src="/articles/img/j1rpb0fw14o3w2ewx3md.webp" alt="ReleasePulse Screenshot" loading="lazy" width="800" height="544" referrerpolicy="no-referrer">
               <span class="media-pill">Expand</span>
             </button>
-            <figcaption>PwshHost Studio puts script selection, app details, custom icons, and installer building into one straightforward Windows window, with no command-line flags to memorize.</figcaption>
           </figure>
 
-          <p>A few things I made sure worked the way I actually wanted them to:</p>
+          <hr>
+
+          <p>If you publish modules or scripts to the PowerShell Gallery alongside GitHub Releases, keeping tabs on adoption usually means bouncing between browser tabs—and neither platform gives you a simple local view of download deltas over time.</p>
+
+          <p>I built <strong>ReleasePulse</strong> to solve that in a single native Windows desktop window.</p>
+
+          <h2 id="key-features">Key Features<a class="heading-anchor" href="#key-features" aria-label="Link to section">#</a></h2>
 
           <ul>
-            <li><strong>Runs from either PowerShell version.</strong> Whether I launch PwshHost Studio from classic Windows PowerShell 5.1 or modern PowerShell 7, it works on both and builds executables that target PowerShell 7.</li>
-            <li><strong>Browse dialogs instead of typing paths.</strong> Moving scripts and artwork around between folders made typing paths by hand annoying fast.</li>
-            <li><strong>No loose script files left lying around.</strong> The launcher it builds runs the script in memory under PowerShell 7. To the person using the tool, it opens like a normal Windows program instead of exposing a <code>.ps1</code> file they might accidentally open in Notepad.</li>
+            <li><strong>Unified Live Stats:</strong> Pulls live download counts for your PowerShell Gallery packages and GitHub release assets in one place.</li>
+            <li><strong>Local CSV History &amp; Delta Tracking:</strong> Automatically logs snapshots to <code>%LOCALAPPDATA%\ReleasePulse\ReleasePulse.history.csv</code> so you can track download gains between checks without setting up a database.</li>
+            <li><strong>Historical Trend Charts:</strong> Includes a built-in trend chart view to visualize package and release growth over time, along with history navigation and cleanup tools.</li>
+            <li><strong>GitHub Token &amp; Rate-Limit Tracking:</strong> Supports optional GitHub Personal Access Tokens (fine-grained or classic) to raise API limits and displays live hourly rate-limit status in the UI.</li>
+            <li><strong>Theme-Aware Fluent WPF Interface:</strong> Supports <strong>Auto</strong> (follows Windows system theme), <strong>Dark</strong>, and <strong>Light</strong> modes, and runs on both <strong>Windows PowerShell 5.1</strong> and <strong>PowerShell 7+</strong>.</li>
           </ul>
 
-          <h2 id="the-little-things-that-took-the-most-time">The Little Things That Took the Most Time<a class="heading-anchor" href="#the-little-things-that-took-the-most-time" aria-label="Link to section">#</a></h2>
+          <h2 id="installation">Installation<a class="heading-anchor" href="#installation" aria-label="Link to section">#</a></h2>
 
-          <p>Turning a script into an executable is only half the job. What actually took most of the work was fixing the rough edges that immediately make a wrapped script look unfinished or confusing to regular users.</p>
+          <h3 id="option-1-powershell-gallery-recommended">Option 1: PowerShell Gallery (Recommended)<a class="heading-anchor" href="#option-1-powershell-gallery-recommended" aria-label="Link to section">#</a></h3>
 
-          <h3 id="installers-that-automatically-handle-powershell-7">Installers That Automatically Handle PowerShell 7<a class="heading-anchor" href="#installers-that-automatically-handle-powershell-7" aria-label="Link to section">#</a></h3>
+          <p>Install the script directly from the PowerShell Gallery:</p>
 
-          <p>Because the <code>.exe</code> files PwshHost Studio builds require PowerShell 7, asking a regular Windows user to go track down and install it first would defeat the whole point of making the app approachable.</p>
+          <div class="code-block">
+            <div class="code-head">
+              <span>PowerShell</span>
+              <button type="button" class="btn btn-sm code-copy">Copy</button>
+            </div>
+            <pre><code class="language-powershell">Install-Script -Name ReleasePulse</code></pre>
+          </div>
 
-          <p>So I baked PowerShell 7 handling straight into the Inno Setup installer PwshHost Studio generates. If the machine running the installer does not already have PowerShell 7, the installer asks the user's permission first and then downloads and installs PowerShell 7 for them automatically as part of setup.</p>
+          <p>Once installed, launch it from any terminal:</p>
 
-          <p>For normal installs, it creates <strong>per-user</strong> installers so a small utility can install and uninstall cleanly inside the user's own Windows profile without unnecessary Administrator prompts when nothing machine-wide is needed.</p>
+          <div class="code-block">
+            <div class="code-head">
+              <span>PowerShell</span>
+              <button type="button" class="btn btn-sm code-copy">Copy</button>
+            </div>
+            <pre><code class="language-powershell">ReleasePulse.ps1</code></pre>
+          </div>
 
-          <h3 id="custom-icons-that-actually-stick">Custom Icons That Actually Stick<a class="heading-anchor" href="#custom-icons-that-actually-stick" aria-label="Link to section">#</a></h3>
+          <h3 id="option-2-github">Option 2: GitHub<a class="heading-anchor" href="#option-2-github" aria-label="Link to section">#</a></h3>
 
-          <p>One of the first things that annoyed me was building an <code>.exe</code> with a custom icon, launching it, and still seeing the generic blue PowerShell icon sitting in the window's title bar. Getting PNG artwork converted cleanly into Windows <code>.ico</code> files across PowerShell versions took more troubleshooting than I expected, and getting the custom icon to show up while the app is actually running mattered a lot too. People judge whether a tool looks trustworthy in about two seconds, and a generic blue console icon does not help.</p>
+          <p>Clone or download the repository directly:</p>
 
-          <p>The icons for PwshHost Studio itself—and for all the <code>.exe</code> files I have built for my projects with PwshHost Studio—started as images made with Gemini Helium, which I converted into proper <code>.ico</code> files using another script I wrote called <a href="https://github.com/2civics/Image-to-ICO-Converter" target="_blank" rel="noopener noreferrer">Image To ICO Converter</a>.</p>
+          <div class="code-block">
+            <div class="code-head">
+              <span>PowerShell</span>
+              <button type="button" class="btn btn-sm code-copy">Copy</button>
+            </div>
+            <pre><code class="language-powershell">git clone https://github.com/2civics/ReleasePulse.git
+cd ReleasePulse
+.\ReleasePulse.ps1</code></pre>
+          </div>
 
-          <h3 id="keeping-version-numbers-and-updates-straight">Keeping Version Numbers and Updates Straight<a class="heading-anchor" href="#keeping-version-numbers-and-updates-straight" aria-label="Link to section">#</a></h3>
+          <h2 id="quick-setup-tips">Quick Setup Tips<a class="heading-anchor" href="#quick-setup-tips" aria-label="Link to section">#</a></h2>
 
-          <p>This part sounds boring until you ship an update. I set PwshHost Studio up to read the program's unique App ID and exact version number right back into the form when you open an existing project, handle missing info gracefully instead of choking on it, and patch updates in place.</p>
+          <ol>
+            <li><strong>Add your handles:</strong> Enter your GitHub username and PowerShell Gallery author name in Settings to load your published releases and packages.</li>
+            <li><strong>Optional GitHub Token:</strong> Unauthenticated GitHub API requests are capped at 60 per hour. Adding a read-only Personal Access Token bumps that limit to 5,000 requests per hour.</li>
+            <li><strong>Desktop Shortcut:</strong> If you prefer launching GUI scripts without a background console window, you can create a windowless desktop shortcut (or use <a href="https://github.com/2civics/PowerShell-Desktop-Shortcut-Creator" target="_blank" rel="noopener noreferrer">PowerShell-Desktop-Shortcut-Creator</a>).</li>
+          </ol>
 
-          <p>The payoff is simple for the person installing your tool: when you release a newer version later, Windows recognizes it as the same app and replaces the old one cleanly instead of leaving duplicate copies piled up in Installed Apps.</p>
-
-          <h3 id="proper-details-when-you-right-click-the-exe">Proper Details When You Right-Click the <code>.exe</code><a class="heading-anchor" href="#proper-details-when-you-right-click-the-exe" aria-label="Link to section">#</a></h3>
-
-          <p>If someone right-clicks a program and checks its properties, seeing nothing but blank fields looks sketchy. I made sure PwshHost Studio populates that information so when you right-click the finished <code>.exe</code>, you see proper details about what the program is instead of a bunch of empty lines.</p>
-
-          <h2 id="one-honest-catch-about-windows-security">One Honest Catch About Windows Security<a class="heading-anchor" href="#one-honest-catch-about-windows-security" aria-label="Link to section">#</a></h2>
-
-          <p>Wrapping a script into an <code>.exe</code> and giving it an installer makes it much easier for normal people to use. It does not magically make Windows trust an unsigned program overnight.</p>
-
-          <p>Code signing is still expensive and frustrating for independent and open-source developers. Without a signing certificate and download reputation, Windows SmartScreen is probably going to show a warning the first time someone runs the file. I would rather say that plainly than pretend packaging makes every warning disappear.</p>
-
-          <p>That is also why I keep my tools open source. Wrapping an app is not about hiding what it does. Anyone who wants to inspect the original script or run it straight from source can read every line on GitHub. The installer and <code>.exe</code> are just there so regular users do not get scared off before they ever try it.</p>
-
-          <h2 id="where-to-find-it">Where to Find It<a class="heading-anchor" href="#where-to-find-it" aria-label="Link to section">#</a></h2>
-
-          <p>If you write PowerShell utilities and want friends, coworkers, or everyday Windows users to actually feel comfortable running them without a terminal lesson first, you can check out both tools on GitHub:</p>
+          <h2 id="links-feedback">Links &amp; Feedback<a class="heading-anchor" href="#links-feedback" aria-label="Link to section">#</a></h2>
 
           <ul>
-            <li><strong>PwshHost Studio:</strong> <a href="https://github.com/2civics/PwshHost-Studio" target="_blank" rel="noopener noreferrer">https://github.com/2civics/PwshHost-Studio</a></li>
-            <li><strong>Image To ICO Converter:</strong> <a href="https://github.com/2civics/Image-to-ICO-Converter" target="_blank" rel="noopener noreferrer">https://github.com/2civics/Image-to-ICO-Converter</a></li>
+            <li><strong>GitHub Repository:</strong> <a href="https://github.com/2civics/ReleasePulse" target="_blank" rel="noopener noreferrer">github.com/2civics/ReleasePulse</a></li>
+            <li><strong>PowerShell Gallery:</strong> <a href="https://www.powershellgallery.com/packages/ReleasePulse" target="_blank" rel="noopener noreferrer">powershellgallery.com/packages/ReleasePulse</a></li>
           </ul>
 
-          <p>They are hobby projects I built to solve my own annoyance with distributing PowerShell apps, and I am still polishing them as I use them for my own tools. If you have found good ways to package command-line tools for non-technical Windows users, I would be interested to hear what worked for you.</p>
-
-          <p>If you want to keep up with my projects and updates, you can also find or follow me on X at <a href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer">@2civicswaresoft</a>.</p>
+          <p>If you maintain PowerShell tools or open-source releases on GitHub, give it a spin and let me know what metrics or views you would like to see in future updates!</p>
         </div>
 
         <aside class="article-cta" aria-label="Downloads and discussion">
           <p>Grab direct, SHA-256-verified builds from the XPsmoker.com homepage, inspect the source on GitHub, or join the discussion on DEV Community.</p>
           <div class="article-cta-actions">
             <a class="btn btn-primary" href="/">All Downloads</a>
-            <a class="btn" href="https://github.com/2civics/PwshHost-Studio" target="_blank" rel="noopener noreferrer">PwshHost Studio on GitHub</a>
-            <a class="btn" href="https://dev.to/2civics/why-i-built-pwshhost-studio-to-turn-powershell-scripts-into-regular-windows-apps-4p79" target="_blank" rel="noopener noreferrer">Discuss on DEV</a>
+            <a class="btn" href="https://github.com/2civics/ReleasePulse" target="_blank" rel="noopener noreferrer">ReleasePulse on GitHub</a>
+            <a class="btn" href="https://www.powershellgallery.com/packages/ReleasePulse" target="_blank" rel="noopener noreferrer">PowerShell Gallery</a>
+            <a class="btn" href="https://dev.to/2civics/releasepulse-v100-track-powershell-gallery-github-release-downloads-in-one-dashboard-1mjn" target="_blank" rel="noopener noreferrer">Discuss on DEV</a>
             <a class="btn" href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer">@2civicswaresoft</a>
           </div>
         </aside>
       </article>
       <nav class="post-nav" aria-label="More articles">
-        <a class="post-nav-link" href="/articles/router-dns-dashboard">
+        <a class="post-nav-link" href="/articles/psgallery-manager">
           <span class="post-nav-label">← Older</span>
-          <span class="post-nav-title">Why My DNS Queries Dropped After Switching Routers — And the Dashboard I Built to See Why</span>
+          <span class="post-nav-title">PSGallery Manager: A Free Native Windows GUI for Browsing and Publishing to the PowerShell Gallery</span>
         </a>
-	<a class="post-nav-link is-next" href="/articles/bringing-back-2003-site">
+        <a class="post-nav-link is-next" href="/articles/browser-notification-scareware">
           <span class="post-nav-label">Newer →</span>
-          <span class="post-nav-title">Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003</span>
+          <span class="post-nav-title">Microsoft Defender Said the PC Was Clean. The Screen Was Covered in &quot;Virus&quot; Alerts.</span>
         </a>
       </nav>
     </div>
@@ -1062,142 +1044,6 @@
     </div>
   </div>
 
-  <script>
-    (() => {
-      const THEME_KEY = "xpsmoker-theme";
-      const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-      const root = document.documentElement;
-      const themeBtn = document.getElementById("theme-toggle");
-      const lightbox = document.getElementById("lightbox");
-      const lbTitle = document.getElementById("lightbox-title");
-      const lbImg = document.getElementById("lb-img");
-      const lbOpen = document.getElementById("lb-open");
-      const lbClose = document.getElementById("lb-close");
-      let returnFocus = null;
-
-      function getSavedTheme() {
-        try {
-          const val = localStorage.getItem(THEME_KEY);
-          return val === "light" || val === "dark" ? val : "";
-        } catch {
-          return "";
-        }
-      }
-
-      function saveTheme(val) {
-        try {
-          localStorage.setItem(THEME_KEY, val);
-        } catch {}
-      }
-
-      function getEffectiveTheme(saved) {
-        if (saved === "light" || saved === "dark") return saved;
-        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-          ? "light"
-          : "dark";
-      }
-
-      function applyTheme(saved) {
-        if (saved === "light" || saved === "dark") {
-          root.setAttribute("data-theme", saved);
-        } else {
-          root.removeAttribute("data-theme");
-        }
-        const effective = getEffectiveTheme(saved);
-        themeBtn.textContent = effective === "light" ? "Dark mode" : "Light mode";
-        themeBtn.setAttribute("aria-label", `Switch to ${effective === "light" ? "dark" : "light"} mode`);
-      }
-
-      applyTheme(getSavedTheme());
-
-      themeBtn.addEventListener("click", () => {
-        const next = getEffectiveTheme(getSavedTheme()) === "light" ? "dark" : "light";
-        saveTheme(next);
-        applyTheme(next);
-      });
-
-      if (window.matchMedia) {
-        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
-          if (!getSavedTheme()) applyTheme("");
-        });
-      }
-
-      function openLightbox(src, title, triggerEl) {
-        if (!src) return;
-        returnFocus = triggerEl || null;
-        lbTitle.textContent = title || "Preview";
-        lbImg.src = src;
-        lbImg.alt = title || "Preview image";
-        lbOpen.href = src;
-        lightbox.hidden = false;
-        document.body.style.overflow = "hidden";
-        lbClose.focus();
-      }
-
-      function closeLightbox() {
-        if (lightbox.hidden) return;
-        lightbox.hidden = true;
-        lbImg.src = BLANK_IMG;
-        document.body.style.overflow = "";
-        if (returnFocus && typeof returnFocus.focus === "function") {
-          returnFocus.focus();
-        }
-      }
-
-      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openLightbox(
-            btn.getAttribute("data-lightbox-src"),
-            btn.getAttribute("data-lightbox-title"),
-            btn
-          );
-        });
-      });
-
-      async function copyText(text, btn, idleLabel) {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            document.execCommand("copy");
-            ta.remove();
-          }
-          btn.textContent = "Copied";
-          btn.classList.add("is-copied");
-        } catch {
-          btn.textContent = "Copy failed";
-        }
-        window.clearTimeout(btn._copyTimer);
-        btn._copyTimer = window.setTimeout(() => {
-          btn.textContent = idleLabel;
-          btn.classList.remove("is-copied");
-        }, 1600);
-      }
-
-      document.querySelectorAll(".code-copy").forEach((btn) => {
-        const idleLabel = btn.textContent;
-        btn.addEventListener("click", () => {
-          const codeEl = btn.closest(".code-block")?.querySelector("code");
-          if (!codeEl) return;
-          copyText(codeEl.textContent, btn, idleLabel);
-        });
-      });
-
-      lbClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-      });
-    })();
-  </script>
+  <script src="/js/page-6b81f9c3.js"></script>
 </body>
 </html>
