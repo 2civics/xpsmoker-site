@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d17">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6fb">
+  <meta name="description" content="Moving xpsmoker.com to Cloudflare Pages, locking down email DNS, automating legacy PAD 3.11 XML files, and skipping the Microsoft Store for a one-click signed release pipeline.">
+  <meta name="author" content="Danny Wareham">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://xpsmoker.com/articles/bringing-back-2003-site">
+  <title>Bringing Back a 2003 Windows Site Meant Fighting 2026&mdash;and 2003 | XPsmoker.com</title>
+
+  <!-- Open Graph (Facebook, LinkedIn, Discord, iMessage) -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="XPsmoker.com">
+  <meta property="og:title" content="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003">
+  <meta property="og:description" content="Moving xpsmoker.com to Cloudflare Pages, locking down email DNS, automating legacy PAD 3.11 XML files, and skipping the Microsoft Store for a one-click signed release pipeline.">
+  <meta property="og:url" content="https://xpsmoker.com/articles/bringing-back-2003-site">
+  <meta property="og:image" content="https://xpsmoker.com/articles/img/bringing-back-2003-site-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta property="og:image:alt" content="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003">
+  <meta property="article:published_time" content="2026-12-28T17:19:00Z">
+  <meta property="article:author" content="Danny Wareham">
+  <meta property="article:tag" content="windows">
+  <meta property="article:tag" content="webdev">
+  <meta property="article:tag" content="security">
+  <meta property="article:tag" content="opensource">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@2civicswaresoft">
+  <meta name="twitter:creator" content="@2civicswaresoft">
+  <meta name="twitter:title" content="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003">
+  <meta name="twitter:description" content="Moving xpsmoker.com to Cloudflare Pages, locking down email DNS, automating legacy PAD 3.11 XML files, and skipping the Microsoft Store for a one-click signed release pipeline.">
+  <meta name="twitter:image" content="https://xpsmoker.com/articles/img/bringing-back-2003-site-cover.jpg">
+  <meta name="twitter:image:alt" content="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003">
+
+  <!-- Favicons (root-relative so they resolve cleanly from /articles/) -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Bringing Back a 2003 Windows Site Meant Fighting 2026\u2014and 2003",
+  "description": "Moving xpsmoker.com to Cloudflare Pages, locking down email DNS, automating legacy PAD 3.11 XML files, and skipping the Microsoft Store for a one-click signed release pipeline.",
+  "datePublished": "2026-12-28T17:19:00Z",
+  "dateModified": "2026-12-28T17:19:00Z",
+  "image": [
+    "https://xpsmoker.com/articles/img/bringing-back-2003-site-cover.jpg"
+  ],
+  "keywords": "windows, webdev, security, opensource",
+  "author": {
+    "@type": "Person",
+    "name": "Danny Wareham",
+    "url": "https://www.gravatar.com/reallyxylophone1e91ac5c2a"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "XPsmoker.com",
+    "url": "https://xpsmoker.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://xpsmoker.com/articles/bringing-back-2003-site"
+  }
+}
+  </script>
+
+  <!-- Prevent theme flash when navigating between pages -->
+  <script>
+    try {
+      const saved = localStorage.getItem("xpsmoker-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch {}
+  </script>
+
+  <style>
+    :root {
+      --bg: #080d17;
+      --surface: #111827;
+      --surface-2: #0b1220;
+      --surface-hover: #151e30;
+      --border: #202e44;
+      --border-strong: #324968;
+      --text: #edf2f9;
+      --body-ink: #dbe4f2;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-ink: #05131f;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --glow: rgba(56, 189, 248, 0.13);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.38);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f3f6fb;
+        --surface: #ffffff;
+        --surface-2: #f7f9fc;
+        --surface-hover: #fbfdff;
+        --border: #d7e0ec;
+        --border-strong: #b0c1d6;
+        --text: #0f172a;
+        --body-ink: #1e293b;
+        --muted: #4b5d76;
+        --accent: #0284c7;
+        --accent-hover: #0369a1;
+        --accent-ink: #ffffff;
+        --accent-soft: rgba(2, 132, 199, 0.1);
+        --glow: rgba(2, 132, 199, 0.08);
+        --ok: #15803d;
+        --ok-soft: rgba(21, 128, 61, 0.1);
+        --warn: #b45309;
+        --warn-soft: rgba(180, 83, 9, 0.1);
+        --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+        --shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.1);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f7f9fc;
+      --surface-hover: #fbfdff;
+      --border: #d7e0ec;
+      --border-strong: #b0c1d6;
+      --text: #0f172a;
+      --body-ink: #1e293b;
+      --muted: #4b5d76;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --glow: rgba(2, 132, 199, 0.08);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.1);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.1);
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 360px at 18% -60px, var(--glow), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      width: min(100%, 1120px);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-block;
+      line-height: 0;
+      border-radius: 10px;
+    }
+
+    .brand-link:hover { text-decoration: none; }
+
+    .brand-logo {
+      display: block;
+      width: min(100%, 248px);
+      height: auto;
+    }
+
+    .brand-logo .bl-tile {
+      fill: url(#brand-tile-grad);
+      stroke: color-mix(in srgb, var(--accent) 44%, var(--border-strong));
+      stroke-width: 1.25;
+    }
+
+    .brand-logo .bl-stop-1 {
+      stop-color: var(--accent);
+      stop-opacity: 0.22;
+    }
+
+    .brand-logo .bl-stop-2 {
+      stop-color: var(--accent);
+      stop-opacity: 0.06;
+    }
+
+    :root[data-theme="light"] .brand-logo .bl-stop-1 { stop-opacity: 0.16; }
+    :root[data-theme="light"] .brand-logo .bl-stop-2 { stop-opacity: 0.04; }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) .brand-logo .bl-stop-1 { stop-opacity: 0.16; }
+      :root:not([data-theme="dark"]) .brand-logo .bl-stop-2 { stop-opacity: 0.04; }
+    }
+
+    .brand-logo .bl-x-back {
+      stroke: var(--text);
+      stroke-opacity: 0.88;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+    }
+
+    .brand-logo .bl-x-boost {
+      stroke: var(--accent);
+      stroke-width: 3.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-logo .bl-word {
+      font-family: var(--sans);
+      fill: var(--text);
+    }
+
+    .brand-logo .bl-xp { fill: var(--accent); }
+    .brand-logo .bl-tld { fill: var(--muted); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+
+    .btn.is-copied {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 54px;
+    }
+
+    .article-shell {
+      width: min(100%, 840px);
+      margin: 0 auto;
+    }
+
+    .crumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .crumb a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .crumb a:hover { color: var(--accent); }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .cover-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .cover-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1200 / 480;
+      max-height: 390px;
+      object-fit: cover;
+      transition: transform 0.2s ease;
+    }
+
+    .cover-btn:hover img { transform: scale(1.012); }
+
+    .article-header {
+      padding: clamp(22px, 4vw, 36px) clamp(20px, 4.5vw, 44px) 0;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .article-author-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .article-author-inline img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      display: block;
+    }
+
+    .article-title {
+      margin: 0;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .article-lead {
+      margin: 12px 0 0;
+      font-size: 1.03rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-body {
+      padding: 24px clamp(20px, 4.5vw, 44px) 10px;
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--body-ink);
+    }
+
+    .article-body > :first-child { margin-top: 0; }
+
+    .article-body p {
+      margin: 0 0 1.15em;
+      overflow-wrap: anywhere;
+    }
+
+    .article-body h2 {
+      margin: 2.1rem 0 0.85rem;
+      padding-bottom: 0.42rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.38rem;
+      line-height: 1.28;
+      letter-spacing: -0.018em;
+      color: var(--text);
+      scroll-margin-top: 24px;
+    }
+
+    .article-body h3 {
+      margin: 1.6rem 0 0.6rem;
+      font-size: 1.1rem;
+      line-height: 1.32;
+      letter-spacing: -0.012em;
+      color: var(--text);
+      scroll-margin-top: 24px;
+    }
+
+    .article-body strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 1.25em;
+      padding-left: 1.35rem;
+    }
+
+    .article-body li {
+      margin-bottom: 0.55em;
+      overflow-wrap: anywhere;
+    }
+
+    .article-body hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 1.9rem 0;
+    }
+
+    .article-body a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--accent) 42%, transparent);
+      text-underline-offset: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .article-body a:hover {
+      color: var(--accent-hover);
+      text-decoration-color: currentColor;
+    }
+
+    .article-body code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.12em 0.4em;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+
+    .code-block {
+      margin: 1.35rem 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 75%, var(--surface-2));
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .article-body .code-block pre {
+      margin: 0;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    .article-body pre {
+      margin: 1.3rem 0;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    .article-body pre code {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--text);
+      font-size: 0.87rem;
+      white-space: pre;
+      overflow-wrap: normal;
+    }
+
+    .article-body blockquote {
+      margin: 1.3rem 0;
+      padding: 10px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--surface-2);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--muted);
+    }
+
+    .article-figure {
+      margin: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .article-media {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .article-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+      transition: transform 0.2s ease;
+    }
+
+    .article-media:hover img { transform: scale(1.012); }
+
+    .media-pill {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(8, 13, 23, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .article-figure figcaption {
+      font-size: 0.86rem;
+      line-height: 1.48;
+      color: var(--muted);
+      font-style: italic;
+      padding: 0 2px;
+    }
+
+    .heading-anchor {
+      margin-left: 0.38rem;
+      font-weight: 500;
+      font-size: 0.82em;
+      color: var(--muted);
+      opacity: 0;
+      text-decoration: none !important;
+      transition: opacity 0.14s ease, color 0.14s ease;
+    }
+
+    h2:hover .heading-anchor,
+    h3:hover .heading-anchor,
+    .heading-anchor:focus-visible {
+      opacity: 0.85;
+    }
+
+    .heading-anchor:hover { color: var(--accent); }
+
+    .article-cta {
+      margin: 18px clamp(20px, 4.5vw, 44px) clamp(24px, 4vw, 36px);
+      padding: 18px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .article-cta p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .article-cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .post-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .post-nav-link {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .post-nav-link:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .post-nav-link.is-next {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .post-nav-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .post-nav-title {
+      font-size: 0.93rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(4, 8, 16, 0.9);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .lightbox-inner {
+      width: min(100%, 1180px);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: #edf2f9;
+      font-size: 0.92rem;
+    }
+
+    .lightbox-stage {
+      background: #0b1220;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 8px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lightbox .btn {
+      background: rgba(17, 24, 39, 0.92);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+    }
+
+    .lightbox .btn:hover { border-color: #38bdf8; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 26px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 500;
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .footer-author:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .footer-author img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: block;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 0 14px; }
+      .brand-logo { width: min(100%, 214px); }
+      .article-body { font-size: 0.96rem; }
+      .article-cta { margin-left: 16px; margin-right: 16px; padding: 15px 16px; }
+      .post-nav-link.is-next { text-align: left; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="header-inner">
+        <a class="brand-link" href="/" aria-label="XPsmoker.com home">
+          <svg class="brand-logo" viewBox="0 0 268 46" width="268" height="46" preserveAspectRatio="xMinYMid meet" role="img" aria-labelledby="brand-logo-title">
+            <title id="brand-logo-title">XPsmoker.com</title>
+            <defs>
+              <linearGradient id="brand-tile-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" class="bl-stop-1" />
+                <stop offset="100%" class="bl-stop-2" />
+              </linearGradient>
+            </defs>
+            <rect class="bl-tile" x="2" y="2" width="42" height="42" rx="11" />
+            <line class="bl-x-back" x1="14" y1="14" x2="32" y2="32" />
+            <path class="bl-x-boost" fill="none" d="M14 32 L31.2 14.8 M24.8 14 H32 V21.2" />
+            <text class="bl-word" x="56" y="32.5" font-size="27" font-weight="700" letter-spacing="-0.8">
+              <tspan class="bl-xp" font-weight="800">XP</tspan><tspan>smoker</tspan><tspan class="bl-tld" font-size="19.5" font-weight="500" dx="0.5">.com</tspan>
+            </text>
+          </svg>
+        </a>
+        <div class="header-actions">
+          <a class="btn btn-sm" href="/">Downloads</a>
+          <a class="btn btn-sm" href="/articles/">Articles</a>
+          <a class="btn btn-sm" href="/#waresoft-archive">Archive</a>
+          <a class="btn btn-sm" href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-sm" href="/apps.json">apps.json</a>
+          <button type="button" class="btn btn-sm" id="theme-toggle">Light mode</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="article-shell">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/articles/">← Back to Articles</a>
+        <!-- TODO: Replace placeholder DEV and X.com URLs after publishing -->
+        <span>Also published on <a href="https://dev.to/2civics/bringing-back-a-2003-windows-site-meant-fighting-2026-and-2003-53ch" target="_blank" rel="noopener noreferrer">DEV Community</a> and <a href="https://x.com/2civicswaresoft/status/2137607997228777616" target="_blank" rel="noopener noreferrer">X.com</a></span>
+      </nav>
+
+      <article class="article-card">
+        <button type="button" class="cover-btn" data-lightbox-src="/articles/img/bringing-back-2003-site-cover.jpg" data-lightbox-title="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003" aria-label="Expand cover image">
+          <img src="/articles/img/bringing-back-2003-site-cover.jpg" alt="Bringing Back a 2003 Windows Site Meant Fighting 2026—and 2003" width="1200" height="480" loading="eager" referrerpolicy="no-referrer">
+          <span class="media-pill">Expand</span>
+        </button>
+
+        <div class="article-header">
+          <div class="article-meta">
+            <a class="article-author-inline" href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer">
+              <img src="https://www.gravatar.com/avatar/d45c53d2cf174279298ec9d2630962d77a8476533c724e600488c4a92b5840cd?s=64" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">
+              <span>Danny Wareham</span>
+            </a>
+            <span aria-hidden="true">·</span>
+            <time datetime="2026-12-28T17:19:00Z">December 28, 2026</time>
+            <span aria-hidden="true">·</span>
+            <span>5 min read</span>
+          </div>
+
+          <h1 class="article-title">Bringing Back a 2003 Windows Site Meant Fighting 2026&mdash;and 2003</h1>
+          <p class="article-lead">Moving xpsmoker.com to Cloudflare Pages, locking down email DNS, automating legacy PAD 3.11 XML files, and skipping the Microsoft Store for a one-click signed release pipeline.</p>
+
+          <div class="tag-row" aria-label="Article tags">
+          <span class="badge badge-tag">#windows</span>
+          <span class="badge badge-tag">#webdev</span>
+          <span class="badge badge-tag">#security</span>
+          <span class="badge badge-tag">#opensource</span>
+          </div>
+        </div>
+
+        <div class="article-body">
+          <p>Earlier this month, I dug through an old backup drive, found my original WareSoft Software installers from 2003&ndash;2015, and <a href="/articles/waresoft-software-archive">archived them on GitHub</a> for retro-computing enthusiasts. That post was the nostalgia trip&mdash;what the tools did, how they tuned vintage OS environments, and which ones still run on Windows 11.</p>
+
+          <p>This is the engineering reality I left out: what actually broke once I decided to revive <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> as a permanent home for both those legacy builds and the open-source PowerShell tools I write today.</p>
+
+          <p>I thought throwing a static archive online would take an afternoon. It didn&rsquo;t. Between modern antivirus heuristics, security-minded DNS, decades-old XML metadata standards, and store testing pitfalls, resurrecting a 23-year-old software brand in 2026 came with plenty of friction.</p>
+
+          <hr>
+
+          <h2 id="11-titles-became-10">11 Titles Became 10: Cutting Superfast Shutdown<a class="heading-anchor" href="#11-titles-became-10" aria-label="Link to section">#</a></h2>
+
+          <p>When my December 8 archive post went live, all 11 original installers were in the repository&mdash;including <strong>Superfast Shutdown</strong>, with a quick warning that its low-level <code>NtShutdownSystem</code> kernel call routinely triggers heuristic antivirus alerts and should only be run inside retro virtual machines.</p>
+
+          <p>Shortly after launch, I pulled it.</p>
+
+          <p>Leaving a 15-year-old binary that modern scanners flag as suspicious sitting on a freshly revived domain wasn&rsquo;t worth the risk of SmartScreen warnings or browser reputation blocks affecting the rest of the catalog. This matters even more when the former <code>xp-smoker.com</code> domain is long gone, completely out of my hands, and no longer affiliated with me.</p>
+
+          <p>Better to document why it&rsquo;s missing and keep the live archive at 10 clean, Authenticode-signed titles than ship something that makes visitors hesitate before clicking download.</p>
+
+          <hr>
+
+          <h2 id="ditching-bloat-cloudflare-pages">Ditching Bloat: Static HTML on Cloudflare Pages<a class="heading-anchor" href="#ditching-bloat-cloudflare-pages" aria-label="Link to section">#</a></h2>
+
+          <p>I didn&rsquo;t want a CMS, a database, or a server to babysit. I moved <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> off GoDaddy to Cloudflare Registrar, enabled DNSSEC, and hosted the site on Cloudflare Pages powered by a public repository (<a href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer"><code>github.com/2civics/xpsmoker-site</code></a>).</p>
+
+          <p>The architecture is entirely plain HTML and CSS with zero build-step overhead:</p>
+
+          <ul>
+            <li><strong>Basic Visibility:</strong> Clean Open Graph and Twitter metadata for link previews, plus a <code>robots.txt</code> and <code>sitemap.xml</code> registered in Google Search Console to keep search crawlers and redirects properly aligned.</li>
+            <li><strong>Zero-Cookie Analytics:</strong> Cloudflare&rsquo;s <code>beacon.min.js</code> provides basic page views and referrers without ad trackers, cookies, or intrusive banners.</li>
+            <li><strong>Transparent Distribution:</strong> Direct download links sync straight from GitHub releases alongside an <code>apps.json</code> feed, with PowerShell <code>Get-FileHash</code> instructions right on the page so anyone can verify SHA-256 hashes locally.</li>
+          </ul>
+
+          <p>No database, no plugins to update, and nothing that can fall over if an article spikes in traffic.</p>
+
+          <hr>
+
+          <h2 id="locking-down-email-dns">Locking Down Email DNS (And Breaking My Own Lookups)<a class="heading-anchor" href="#locking-down-email-dns" aria-label="Link to section">#</a></h2>
+
+          <p>Active old domains are prime targets for spoofing tests. Since <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> doesn&rsquo;t send email at all, I locked it down with strict anti-spoofing records:</p>
+
+          <ul>
+            <li>A <strong>Null MX</strong> record advertising that the domain does not accept incoming mail (<code>0 .</code>)</li>
+            <li>A strict <strong>SPF</strong> policy rejecting all sending hosts (<code>v=spf1 -all</code>)</li>
+            <li>A <strong>DMARC</strong> policy set to outright rejection (<code>v=DMARC1; p=reject;</code>)</li>
+            <li>Revoked wildcard <strong>DKIM</strong> records</li>
+          </ul>
+
+          <p>Setting up the records took five minutes. Verifying them locally took an hour of scratching my head over sudden <code>SERVFAIL</code> responses on apex TXT lookups.</p>
+
+          <p>It turned out the problem was coming from inside the house. My own local <strong>AdGuard Private DNS</strong> setup had <strong><code>Block known scanners</code></strong> enabled, which was intercepting and blocking the local apex TXT queries I was running against my newly configured domain.</p>
+
+          <p>It was a classic reminder of the unexpected routing quirks I wrote about in <a href="/articles/router-dns-dashboard">Why My DNS Queries Dropped After Switching Routers &mdash; And the Dashboard I Built to See Why</a>: when DNS breaks immediately after a change, verify what&rsquo;s sitting between your terminal and the resolver before blaming your registrar or Cloudflare propagation.</p>
+
+          <hr>
+
+          <h2 id="pad-311-xml-automation">Time Traveling with PAD 3.11 XML Automation<a class="heading-anchor" href="#pad-311-xml-automation" aria-label="Link to section">#</a></h2>
+
+          <p>This was the biggest time-capsule surprise of the project. A surprising number of independent Windows software directories still list my utilities from 15+ years ago&mdash;pointing to dead email addresses&mdash;and still ingest <strong>PAD 3.11 XML</strong> files to track version bumps, descriptions, and download URLs.</p>
+
+          <p>Editing legacy XML by hand every time a build updates was out of the question, so I automated it.</p>
+
+          <p>I wired up a GitHub Actions workflow (<code>sync-and-deploy.yml</code>) that triggers a small Python script (<code>update-pad-files.py</code>) whenever a release updates on GitHub. It pulls release metadata, regenerates the PAD 3.11 XML specifications and 96&times;96 icon references, and mirrors the links directly on the site.</p>
+
+          <p>Now, instead of manually babysitting directory submissions, updating an old listing is simply a matter of pointing webmasters to live metadata that updates itself.</p>
+
+          <hr>
+
+          <h2 id="skipping-microsoft-store">Why I Skipped the Microsoft Store for a One-Click Signed Pipeline<a class="heading-anchor" href="#skipping-microsoft-store" aria-label="Link to section">#</a></h2>
+
+          <p>Alongside the legacy archive, I actively write and publish newer Windows and PowerShell tools&mdash;like the single-script repair utility covered in <a href="/articles/windows-fix-studio">I Built a Free Windows Repair &amp; Troubleshooting Tool in One PowerShell Script</a>.</p>
+
+          <p>I originally tried submitting my utilities to the Microsoft Store. The submissions passed Malware and Code Sign checks, but failed automated testing on Silent Install, Add/Remove Programs, and Bundleware.</p>
+
+          <p>The culprit? A design choice I refused to drop: my utilities run on <strong>PowerShell 7.x</strong>, and if an end user doesn&rsquo;t have it installed, my setup offers to install it for them&mdash;<strong>only with their explicit permission</strong>.</p>
+
+          <p>While that prompt makes total sense to a human sitting at the keyboard, automated store validators flag any setup that attempts to invoke a secondary runtime installer during a silent check. I considered stripping out the PowerShell 7.x option or reworking everything around restrictive MSIX rules, then decided I wasn&rsquo;t going to compromise user utility or jump through Store hoops for free, open-source tools.</p>
+
+          <p>Instead, I bypassed the Store entirely and built a streamlined release pipeline using <strong><a href="/articles/pwshhost-studio">PwshHost Studio</a></strong> (available as a <a href="https://xpsmoker.com/">direct download on xpsmoker.com</a>):</p>
+
+          <p>With a single button click inside PwshHost Studio:</p>
+
+          <ul>
+            <li>The PowerShell script is compiled into a standalone Windows <code>.exe</code> launcher.</li>
+            <li>It gets packaged into a native <strong>Inno Setup</strong> installer that handles PowerShell 7.x cleanly&mdash;with explicit user consent.</li>
+            <li>The entire chain&mdash;scripts, executable launcher, and final setup file&mdash;is Authenticode-signed via <strong>Microsoft Azure Artifact Signing</strong>.</li>
+          </ul>
+
+          <p>Users get an unobtrusive desktop installer with fully verified publisher credentials, zero store overhead, and honest control over runtime prerequisites.</p>
+
+          <hr>
+
+          <h2 id="canonical-home">Keeping <code>xpsmoker.com</code> as the Canonical Home<a class="heading-anchor" href="#canonical-home" aria-label="Link to section">#</a></h2>
+
+          <p>The final rule I established for this revival was simple: own the original copy.</p>
+
+          <p>Everything&mdash;legacy archives, network troubleshooting, PowerShell tooling, and infrastructure retrospectives&mdash;lands on <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a> first. I cross-post to DEV Community with the <code>canonical_url</code> pointed directly back to my site, and share condensed takeaways on X.com.</p>
+
+          <p>Third-party platforms are fantastic for reach, but the domain is where the permanent archive, direct SHA-256 hash verifications, and signed downloads live.</p>
+
+          <p>Whether you used WareSoft tools back in the Windows XP days or just enjoy seeing how modern static deployments can breathe new life into vintage software without databases or tracking scripts, you can browse the <a href="https://github.com/2civics/WareSoft-Software-Archive" target="_blank" rel="noopener noreferrer">10-title archive on GitHub</a>, inspect the site repository at <a href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer"><code>2civics/xpsmoker-site</code></a>, or grab the current utilities right from <a href="https://xpsmoker.com/"><code>xpsmoker.com</code></a>.</p>
+        </div>
+
+        <aside class="article-cta" aria-label="Downloads and discussion">
+          <p>Grab direct, SHA-256-verified builds from the XPsmoker.com homepage, inspect the site source on GitHub, or join the discussion on DEV Community and X.</p>
+          <!-- TODO: Replace placeholder DEV URL after publishing -->
+          <div class="article-cta-actions">
+            <a class="btn btn-primary" href="/">All Downloads</a>
+            <a class="btn" href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer">Site Source on GitHub</a>
+            <a class="btn" href="https://github.com/2civics/WareSoft-Software-Archive" target="_blank" rel="noopener noreferrer">WareSoft Archive</a>
+            <a class="btn" href="https://dev.to/2civics/bringing-back-a-2003-windows-site-meant-fighting-2026-and-2003-53ch" target="_blank" rel="noopener noreferrer">Discuss on DEV</a>
+            <a class="btn" href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer">@2civicswaresoft</a>
+          </div>
+        </aside>
+      </article>
+      <nav class="post-nav" aria-label="More articles">
+        <a class="post-nav-link" href="/articles/pwshhost-studio">
+          <span class="post-nav-label">← Older</span>
+          <span class="post-nav-title">Why I Built PwshHost Studio to Turn PowerShell Scripts Into Regular Windows Apps</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <span>Binaries are synced automatically from <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">github.com/2civics</a> releases.</span>
+        <span>Verify downloads locally with PowerShell <code>Get-FileHash</code> · <a href="/articles/">Articles</a></span>
+      </div>
+      <a class="footer-author" href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer" title="Danny Wareham on Gravatar">
+        <img src="https://www.gravatar.com/avatar/d45c53d2cf174279298ec9d2630962d77a8476533c724e600488c4a92b5840cd?s=64" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">
+        <span>Built by Danny Wareham</span>
+      </a>
+    </div>
+  
+    <div class="wrap" style="margin-top:8px; font-size:0.79rem; color:var(--muted);">Official home of Danny Wareham&rsquo;s WareSoft Software archive (2003&ndash;2015); the former <code>xp-smoker.com</code> domain is no longer affiliated.</div>
+</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <strong id="lightbox-title">Screenshot</strong>
+        <div class="lightbox-controls">
+          <a class="btn btn-sm" id="lb-open" href="#" target="_blank" rel="noopener noreferrer">Open image</a>
+          <button type="button" class="btn btn-sm" id="lb-close">Close</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" referrerpolicy="no-referrer">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const THEME_KEY = "xpsmoker-theme";
+      const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      const lightbox = document.getElementById("lightbox");
+      const lbTitle = document.getElementById("lightbox-title");
+      const lbImg = document.getElementById("lb-img");
+      const lbOpen = document.getElementById("lb-open");
+      const lbClose = document.getElementById("lb-close");
+      let returnFocus = null;
+
+      function getSavedTheme() {
+        try {
+          const val = localStorage.getItem(THEME_KEY);
+          return val === "light" || val === "dark" ? val : "";
+        } catch {
+          return "";
+        }
+      }
+
+      function saveTheme(val) {
+        try {
+          localStorage.setItem(THEME_KEY, val);
+        } catch {}
+      }
+
+      function getEffectiveTheme(saved) {
+        if (saved === "light" || saved === "dark") return saved;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
+      }
+
+      function applyTheme(saved) {
+        if (saved === "light" || saved === "dark") {
+          root.setAttribute("data-theme", saved);
+        } else {
+          root.removeAttribute("data-theme");
+        }
+        const effective = getEffectiveTheme(saved);
+        themeBtn.textContent = effective === "light" ? "Dark mode" : "Light mode";
+        themeBtn.setAttribute("aria-label", `Switch to ${effective === "light" ? "dark" : "light"} mode`);
+      }
+
+      applyTheme(getSavedTheme());
+
+      themeBtn.addEventListener("click", () => {
+        const next = getEffectiveTheme(getSavedTheme()) === "light" ? "dark" : "light";
+        saveTheme(next);
+        applyTheme(next);
+      });
+
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+          if (!getSavedTheme()) applyTheme("");
+        });
+      }
+
+      function openLightbox(src, title, triggerEl) {
+        if (!src) return;
+        returnFocus = triggerEl || null;
+        lbTitle.textContent = title || "Preview";
+        lbImg.src = src;
+        lbImg.alt = title || "Preview image";
+        lbOpen.href = src;
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        lbImg.src = BLANK_IMG;
+        document.body.style.overflow = "";
+        if (returnFocus && typeof returnFocus.focus === "function") {
+          returnFocus.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openLightbox(
+            btn.getAttribute("data-lightbox-src"),
+            btn.getAttribute("data-lightbox-title"),
+            btn
+          );
+        });
+      });
+
+      async function copyText(text, btn, idleLabel) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          btn.textContent = "Copied";
+          btn.classList.add("is-copied");
+        } catch {
+          btn.textContent = "Copy failed";
+        }
+        window.clearTimeout(btn._copyTimer);
+        btn._copyTimer = window.setTimeout(() => {
+          btn.textContent = idleLabel;
+          btn.classList.remove("is-copied");
+        }, 1600);
+      }
+
+      document.querySelectorAll(".code-copy").forEach((btn) => {
+        const idleLabel = btn.textContent;
+        btn.addEventListener("click", () => {
+          const codeEl = btn.closest(".code-block")?.querySelector("code");
+          if (!codeEl) return;
+          copyText(codeEl.textContent, btn, idleLabel);
+        });
+      });
+
+      lbClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
