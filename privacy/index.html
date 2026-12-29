@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d17">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6fb">
+  <meta name="description" content="Privacy policy for XPsmoker.com covering Cloudflare hosting, analytics, local theme storage, Gravatar avatars, software downloads, and GitHub contact options.">
+  <meta name="author" content="Danny Wareham">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://xpsmoker.com/privacy/">
+  <title>Privacy Policy | XPsmoker.com</title>
+
+  <!-- Open Graph (Facebook, LinkedIn, Discord, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="XPsmoker.com">
+  <meta property="og:title" content="Privacy Policy | XPsmoker.com">
+  <meta property="og:description" content="Privacy policy for XPsmoker.com covering Cloudflare hosting, analytics, local theme storage, Gravatar avatars, software downloads, and GitHub contact options.">
+  <meta property="og:url" content="https://xpsmoker.com/privacy/">
+  <meta property="og:image" content="https://xpsmoker.com/og-image.png">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@2civicswaresoft">
+  <meta name="twitter:creator" content="@2civicswaresoft">
+  <meta name="twitter:title" content="Privacy Policy | XPsmoker.com">
+  <meta name="twitter:description" content="Privacy policy for XPsmoker.com covering Cloudflare hosting, analytics, local theme storage, Gravatar avatars, software downloads, and GitHub contact options.">
+  <meta name="twitter:image" content="https://xpsmoker.com/og-image.png">
+
+  <!-- Favicons (root-relative so they resolve cleanly from /privacy/) -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Privacy Policy",
+  "description": "Privacy policy for XPsmoker.com covering Cloudflare hosting, analytics, local theme storage, Gravatar avatars, software downloads, and GitHub contact options.",
+  "url": "https://xpsmoker.com/privacy/",
+  "dateModified": "2026-12-28",
+  "publisher": {
+    "@type": "Organization",
+    "name": "XPsmoker.com",
+    "url": "https://xpsmoker.com/"
+  }
+}
+  </script>
+
+  <!-- Prevent theme flash when navigating between pages -->
+  <script src="/theme.js"></script>
+
+  <style>
+    :root {
+      --bg: #080d17;
+      --surface: #111827;
+      --surface-2: #0b1220;
+      --surface-hover: #151e30;
+      --border: #202e44;
+      --border-strong: #324968;
+      --text: #edf2f9;
+      --body-ink: #dbe4f2;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-ink: #05131f;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --glow: rgba(56, 189, 248, 0.13);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f3f6fb;
+        --surface: #ffffff;
+        --surface-2: #f7f9fc;
+        --surface-hover: #fbfdff;
+        --border: #d7e0ec;
+        --border-strong: #b0c1d6;
+        --text: #0f172a;
+        --body-ink: #1e293b;
+        --muted: #4b5d76;
+        --accent: #0284c7;
+        --accent-hover: #0369a1;
+        --accent-ink: #ffffff;
+        --accent-soft: rgba(2, 132, 199, 0.1);
+        --glow: rgba(2, 132, 199, 0.08);
+        --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f7f9fc;
+      --surface-hover: #fbfdff;
+      --border: #d7e0ec;
+      --border-strong: #b0c1d6;
+      --text: #0f172a;
+      --body-ink: #1e293b;
+      --muted: #4b5d76;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --glow: rgba(2, 132, 199, 0.08);
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 360px at 18% -60px, var(--glow), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      width: min(100%, 1120px);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-block;
+      line-height: 0;
+      border-radius: 10px;
+    }
+
+    .brand-link:hover { text-decoration: none; }
+
+    .brand-logo {
+      display: block;
+      width: min(100%, 248px);
+      height: auto;
+    }
+
+    .brand-logo .bl-tile {
+      fill: url(#brand-tile-grad);
+      stroke: color-mix(in srgb, var(--accent) 44%, var(--border-strong));
+      stroke-width: 1.25;
+    }
+
+    .brand-logo .bl-stop-1 {
+      stop-color: var(--accent);
+      stop-opacity: 0.22;
+    }
+
+    .brand-logo .bl-stop-2 {
+      stop-color: var(--accent);
+      stop-opacity: 0.06;
+    }
+
+    :root[data-theme="light"] .brand-logo .bl-stop-1 { stop-opacity: 0.16; }
+    :root[data-theme="light"] .brand-logo .bl-stop-2 { stop-opacity: 0.04; }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) .brand-logo .bl-stop-1 { stop-opacity: 0.16; }
+      :root:not([data-theme="dark"]) .brand-logo .bl-stop-2 { stop-opacity: 0.04; }
+    }
+
+    .brand-logo .bl-x-back {
+      stroke: var(--text);
+      stroke-opacity: 0.88;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+    }
+
+    .brand-logo .bl-x-boost {
+      stroke: var(--accent);
+      stroke-width: 3.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-logo .bl-word {
+      font-family: var(--sans);
+      fill: var(--text);
+    }
+
+    .brand-logo .bl-xp { fill: var(--accent); }
+    .brand-logo .bl-tld { fill: var(--muted); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 54px;
+    }
+
+    .article-shell {
+      width: min(100%, 840px);
+      margin: 0 auto;
+    }
+
+    .crumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .crumb a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .crumb a:hover { color: var(--accent); }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .article-header {
+      padding: clamp(22px, 4vw, 36px) clamp(20px, 4.5vw, 44px) 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .article-author-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .article-author-inline img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      display: block;
+    }
+
+    .article-title {
+      margin: 0;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .article-lead {
+      margin: 12px 0 0;
+      font-size: 1.03rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .article-body {
+      padding: 24px clamp(20px, 4.5vw, 44px) 10px;
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--body-ink);
+    }
+
+    .article-body > :first-child { margin-top: 0; }
+
+    .article-body p {
+      margin: 0 0 1.15em;
+      overflow-wrap: anywhere;
+    }
+
+    .article-body h2 {
+      margin: 2rem 0 0.85rem;
+      padding-bottom: 0.42rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.32rem;
+      line-height: 1.28;
+      letter-spacing: -0.018em;
+      color: var(--text);
+      scroll-margin-top: 24px;
+    }
+
+    .article-body strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .article-body ul {
+      margin: 0 0 1.25em;
+      padding-left: 1.35rem;
+    }
+
+    .article-body li {
+      margin-bottom: 0.55em;
+      overflow-wrap: anywhere;
+    }
+
+    .article-body a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--accent) 42%, transparent);
+      text-underline-offset: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .article-body a:hover {
+      color: var(--accent-hover);
+      text-decoration-color: currentColor;
+    }
+
+    .article-body code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.12em 0.4em;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+
+    .article-body .notice {
+      margin: 1.3rem 0;
+      padding: 12px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--surface-2);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .heading-anchor {
+      margin-left: 0.38rem;
+      font-weight: 500;
+      font-size: 0.82em;
+      color: var(--muted);
+      opacity: 0;
+      text-decoration: none !important;
+      transition: opacity 0.14s ease, color 0.14s ease;
+    }
+
+    h2:hover .heading-anchor,
+    .heading-anchor:focus-visible {
+      opacity: 0.85;
+    }
+
+    .heading-anchor:hover { color: var(--accent); }
+
+    .article-cta {
+      margin: 18px clamp(20px, 4.5vw, 44px) clamp(24px, 4vw, 36px);
+      padding: 18px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .article-cta p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .article-cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 26px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .footer-note {
+      margin-top: 8px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .footer-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 500;
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .footer-author:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .footer-author img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: block;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 0 14px; }
+      .brand-logo { width: min(100%, 214px); }
+      .article-body { font-size: 0.96rem; }
+      .article-cta { margin-left: 16px; margin-right: 16px; padding: 15px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="header-inner">
+        <a class="brand-link" href="/" aria-label="XPsmoker.com home">
+          <svg class="brand-logo" viewBox="0 0 268 46" width="268" height="46" preserveAspectRatio="xMinYMid meet" role="img" aria-labelledby="brand-logo-title">
+            <title id="brand-logo-title">XPsmoker.com</title>
+            <defs>
+              <linearGradient id="brand-tile-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" class="bl-stop-1" />
+                <stop offset="100%" class="bl-stop-2" />
+              </linearGradient>
+            </defs>
+            <rect class="bl-tile" x="2" y="2" width="42" height="42" rx="11" />
+            <line class="bl-x-back" x1="14" y1="14" x2="32" y2="32" />
+            <path class="bl-x-boost" fill="none" d="M14 32 L31.2 14.8 M24.8 14 H32 V21.2" />
+            <text class="bl-word" x="56" y="32.5" font-size="27" font-weight="700" letter-spacing="-0.8">
+              <tspan class="bl-xp" font-weight="800">XP</tspan><tspan>smoker</tspan><tspan class="bl-tld" font-size="19.5" font-weight="500" dx="0.5">.com</tspan>
+            </text>
+          </svg>
+        </a>
+        <div class="header-actions">
+          <a class="btn btn-sm" href="/">Downloads</a>
+          <a class="btn btn-sm" href="/articles/">Articles</a>
+          <a class="btn btn-sm" href="/#waresoft-archive">Archive</a>
+          <a class="btn btn-sm" href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-sm" href="/apps.json">apps.json</a>
+          <button type="button" class="btn btn-sm" id="theme-toggle">Light mode</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="article-shell">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">← Back to XPsmoker.com</a>
+        <span>Official site policy</span>
+      </nav>
+
+      <article class="article-card">
+        <div class="article-header">
+          <div class="article-meta">
+            <a class="article-author-inline" href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer">
+              <img src="https://www.gravatar.com/avatar/d45c53d2cf174279298ec9d2630962d77a8476533c724e600488c4a92b5840cd?s=64" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">
+              <span>Danny Wareham</span>
+            </a>
+            <span aria-hidden="true">·</span>
+            <span>Last updated <time datetime="2026-12-28">December 28, 2026</time></span>
+          </div>
+
+          <h1 class="article-title">Privacy Policy</h1>
+          <p class="article-lead">The short version: XPsmoker.com is a static website run by Danny Wareham (<code>2civics</code>). There are no user accounts, logins, comment sections, contact forms, mailing lists, ads, or payment forms here, and I don&rsquo;t sell or trade visitor data.</p>
+        </div>
+
+        <div class="article-body">
+          <p>This policy covers <code>xpsmoker.com</code> only. The former <code>xp-smoker.com</code> domain is no longer affiliated with me or this site.</p>
+
+          <h2 id="what-this-site-doesnt-collect">What This Site Doesn&rsquo;t Collect<a class="heading-anchor" href="#what-this-site-doesnt-collect" aria-label="Link to section">#</a></h2>
+          <ul>
+            <li>No names, email addresses, phone numbers, or profiles submitted through the site.</li>
+            <li>No ad networks, retargeting pixels, or cross-site tracking cookies.</li>
+            <li>The <code>xpsmoker.com</code> domain isn&rsquo;t configured to receive email either.</li>
+          </ul>
+
+          <h2 id="hosting-and-security">Hosting &amp; Security (Cloudflare)<a class="heading-anchor" href="#hosting-and-security" aria-label="Link to section">#</a></h2>
+          <p>XPsmoker.com is hosted on Cloudflare Pages and routed through Cloudflare for DNS, CDN caching, and security filtering. Like any web host or CDN, Cloudflare automatically processes standard connection metadata&mdash;such as IP address, browser/user-agent, operating system, requested URL, referrer, and timestamp&mdash;to deliver pages and downloads and to block abuse or automated traffic. See the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a> for details.</p>
+
+          <h2 id="website-analytics">Website Analytics<a class="heading-anchor" href="#website-analytics" aria-label="Link to section">#</a></h2>
+          <p>If enabled on the domain, XPsmoker.com uses Cloudflare Web Analytics to view aggregated traffic stats such as page views, referrers, device/browser categories, and approximate region. Cloudflare Web Analytics is designed not to set client-side tracking cookies or track visitors across other websites.</p>
+
+          <h2 id="display-preferences">Display Preferences (Local Browser Storage)<a class="heading-anchor" href="#display-preferences" aria-label="Link to section">#</a></h2>
+          <p>When you switch between light and dark mode on supported pages, your browser may save that preference locally (for example, in <code>localStorage</code>) so the site remembers your theme choice on future visits. That preference stays in your browser and isn&rsquo;t sent to a server.</p>
+
+          <h2 id="third-party-assets">Third-Party Images &amp; Assets<a class="heading-anchor" href="#third-party-assets" aria-label="Link to section">#</a></h2>
+          <p>Author profile avatars on articles and in the site footer are loaded directly from Gravatar (<code>www.gravatar.com</code>) with <code>referrerpolicy="no-referrer"</code> so the page URL isn&rsquo;t sent as a referrer. Like any remote image host, Gravatar (operated by Automattic) still receives standard connection metadata&mdash;such as your IP address and browser/user-agent&mdash;under the <a href="https://automattic.com/privacy/" target="_blank" rel="noopener noreferrer">Automattic Privacy Policy</a>.</p>
+
+          <h2 id="downloads-and-utilities">Downloads, PAD Files &amp; Software Utilities<a class="heading-anchor" href="#downloads-and-utilities" aria-label="Link to section">#</a></h2>
+          <p>XPsmoker.com mirrors Authenticode-signed installers and scripts&mdash;including the legacy WareSoft Software Archive (2003&ndash;2015) and open-source PowerShell utilities&mdash;along with PAD 3.11 XML metadata files under <code>/pad/</code> for software directories.</p>
+          <ul>
+            <li>Downloads require no sign-up and don&rsquo;t include bundled adware or tracking wrappers from XPsmoker.com.</li>
+            <li>Requests for downloads and PAD metadata pass through Cloudflare and/or GitHub infrastructure under their respective privacy policies.</li>
+            <li>Once downloaded, the tools run locally on your machine and don&rsquo;t send telemetry back to XPsmoker.com. If a utility connects externally&mdash;for example, checking GitHub for updates, querying PowerShell Gallery, or communicating with a router or DNS endpoint you configure&mdash;that traffic goes directly from your device to that service.</li>
+          </ul>
+
+          <h2 id="external-links">External Links<a class="heading-anchor" href="#external-links" aria-label="Link to section">#</a></h2>
+          <p>Pages on this site link to third-party platforms such as GitHub, PowerShell Gallery, DEV Community, X, LinkedIn, Facebook, and Gravatar. Once you leave XPsmoker.com, those sites handle your information under their own privacy policies and terms.</p>
+
+          <h2 id="childrens-privacy">Children&rsquo;s Privacy<a class="heading-anchor" href="#childrens-privacy" aria-label="Link to section">#</a></h2>
+          <p>XPsmoker.com isn&rsquo;t directed at children under 13 and doesn&rsquo;t knowingly collect personal information from anyone.</p>
+
+          <h2 id="data-requests">Data Requests (GDPR / CCPA)<a class="heading-anchor" href="#data-requests" aria-label="Link to section">#</a></h2>
+          <p>Because XPsmoker.com doesn&rsquo;t maintain user accounts, profiles, or a visitor database, there generally isn&rsquo;t personal information stored by the site for me to export, edit, or delete. For network-level data processed by Cloudflare, account data on GitHub, or image-request logs handled by Gravatar, use those providers&rsquo; own privacy controls.</p>
+
+          <h2 id="changes">Changes to This Policy<a class="heading-anchor" href="#changes" aria-label="Link to section">#</a></h2>
+          <p>If the site&rsquo;s behavior changes, I&rsquo;ll update this page and change the date at the top. Past revisions are also visible in the public commit history of <a href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer">github.com/2civics/xpsmoker-site</a>.</p>
+
+          <h2 id="contact">Contact<a class="heading-anchor" href="#contact" aria-label="Link to section">#</a></h2>
+          <p>For questions about this policy, broken links, or the site itself, reach out on GitHub:</p>
+          <ul>
+            <li><strong>General questions &amp; site feedback:</strong> <a href="https://github.com/2civics/xpsmoker-site/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a></li>
+            <li><strong>Broken links &amp; site bugs:</strong> <a href="https://github.com/2civics/xpsmoker-site/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a></li>
+            <li><strong>Security issues:</strong> Use the Security tab on <a href="https://github.com/2civics/xpsmoker-site/security" target="_blank" rel="noopener noreferrer">github.com/2civics/xpsmoker-site/security</a> (private reporting, when enabled).</li>
+          </ul>
+          <p class="notice">GitHub Issues and Discussions are public&mdash;please don&rsquo;t post passwords, API keys, personal contact details, or anything private.</p>
+        </div>
+
+        <aside class="article-cta" aria-label="Downloads and GitHub contact links">
+          <p>Need to report a broken link, ask about an archived installer, or check the source code that powers XPsmoker.com?</p>
+          <div class="article-cta-actions">
+            <a class="btn btn-primary" href="/">All Downloads</a>
+            <a class="btn" href="https://github.com/2civics/xpsmoker-site/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>
+            <a class="btn" href="https://github.com/2civics/xpsmoker-site/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a>
+            <a class="btn" href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer">Site Source</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-meta">
+        <span>Binaries are synced automatically from <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">github.com/2civics</a> releases.</span>
+        <span>Verify downloads locally with PowerShell <code>Get-FileHash</code> · <a href="/articles/">Articles</a> · <a href="/privacy/" aria-current="page">Privacy Policy</a> · <a href="https://github.com/2civics/xpsmoker-site/discussions" target="_blank" rel="noopener noreferrer">Contact</a></span>
+      </div>
+      <a class="footer-author" href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer" title="Danny Wareham on Gravatar">
+        <img src="https://www.gravatar.com/avatar/d45c53d2cf174279298ec9d2630962d77a8476533c724e600488c4a92b5840cd?s=64" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">
+        <span>Built by Danny Wareham</span>
+      </a>
+    </div>
+    <div class="wrap footer-note">Official home of Danny Wareham&rsquo;s WareSoft Software archive (2003&ndash;2015); the former <code>xp-smoker.com</code> domain is no longer affiliated.</div>
+  </footer>
+</body>
+</html>
