@@ -29,7 +29,7 @@
 
 ## How It Works
 
-Every run discovers public, non-fork `2civics` repositories, mirrors eligible `.exe` release assets, builds `/apps.json`, pulls screenshots from each repo's `README.md`, and deploys the generated `./dist` bundle to the `xpsmoker-site` Worker. Binaries are never committed to this repo.
+Every run discovers public, non-fork `2civics` repositories, links directly to `.exe` release assets on GitHub Releases, builds `/apps.json`, pulls screenshots from each repo's `README.md`, and deploys the generated `./dist` bundle to the `xpsmoker-site` Worker. Binaries are never committed to this repo.
 
 <table>
   <tr>
@@ -38,14 +38,14 @@ Every run discovers public, non-fork `2civics` repositories, mirrors eligible `.
       Scans public, non-fork <code>2civics</code> repos (excluding <code>EXCLUDE_JSON</code>, currently <code>["xpsmoker-site"]</code>) and features each repo's latest non-draft, non-prerelease release with at least one <code>.exe</code> asset.
     </td>
     <td width="50%" valign="top">
-      <h3>Direct Binary Mirroring</h3>
-      Mirrors every non-draft <code>.exe</code> at or under <strong>25 MiB</strong> (<code>26214400</code> bytes) to <code>/downloads/&lt;repo&gt;/&lt;tag&gt;/&lt;file&gt;</code> so older URLs stay live. Larger files link straight to GitHub Releases.
+      <h3>Direct GitHub Release Links</h3>
+      Links every non-draft <code>.exe</code> release asset directly to its GitHub Releases download URL instead of mirroring binaries locally.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3>Short Links &amp; Verification</h3>
-      Generates <code>/dl/&lt;repo&gt;</code> <code>302</code> redirects in <code>_redirects</code> when the latest stable release has a single mirrored <code>.exe</code>, with SHA-256 and PowerShell <code>Get-FileHash</code> copy helpers in the UI.
+      Generates <code>/dl/&lt;repo&gt;</code> <code>302</code> redirects in <code>_redirects</code> when the latest stable release has a single <code>.exe</code> asset, linking to GitHub Releases with SHA-256 and PowerShell <code>Get-FileHash</code> copy helpers in the UI.
     </td>
     <td width="50%" valign="top">
       <h3>README Screenshot Scraper</h3>
