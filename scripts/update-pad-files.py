@@ -2,7 +2,7 @@
 """Generate/update PAD 3.11 XML files from apps.json + pad-config.json.
 
 Zero third-party dependencies (Python 3.9+ stdlib only).
-Reads exact byte sizes from local mirrored files first, then GitHub Releases API
+Reads exact byte sizes from apps.json sizeBytes first, then GitHub Releases API
 (using GITHUB_TOKEN when available), then HTTP HEAD Content-Length, and only
 falls back to rounded sizeMb * 1024 * 1024 as a last resort.
 Automatically mirrors remote README screenshots into <out-dir>/screenshots/
@@ -17,6 +17,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -149,15 +150,9 @@ def resolve_exact_size(
     gh_assets: dict[str, dict],
 ) -> tuple[int, str]:
     fname = file_entry.get("name", "")
-    candidates = []
-    local_rel = (file_entry.get("localPath") or "").lstrip("/")
-    if local_rel:
-        candidates.append(site_root / local_rel)
-    if fname and tag:
-        candidates.append(site_root / "downloads" / repo / tag / fname)
-    for cand in candidates:
-        if cand.is_file():
-            return cand.stat().st_size, "local-disk"
+    raw_bytes = file_entry.get("sizeBytes")
+    if isinstance(raw_bytes, (int, float)) and int(raw_bytes) > 0:
+        return int(raw_bytes), "apps-json"
 
     if fname in gh_assets and gh_assets[fname]["size"] > 0:
         return gh_assets[fname]["size"], "github-api"
@@ -388,7 +383,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Update PAD 3.11 XML files from apps.json")
     parser.add_argument("--config", default="pad-config.json", help="Path to pad-config.json")
     parser.add_argument("--apps-json", default="site/apps.json", help="Path or URL to apps.json")
-    parser.add_argument("--site-root", default="site", help="Root folder containing mirrored downloads/")
+    parser.add_argument("--site-root", default="site", help="Site root folder (retained for CLI compatibility)")
     parser.add_argument("--out-dir", default="site/pad", help="Output folder for *.xml files")
     parser.add_argument("--skip-github-api", action="store_true", help="Do not query GitHub Releases API")
     parser.add_argument("--skip-http-head", action="store_true", help="Do not run HTTP HEAD for Content-Length")
@@ -448,14 +443,28 @@ def main() -> int:
         size_kb = int(round(size_bytes / 1024))
         size_mb = size_bytes / (1024 * 1024)
 
-        primary_dl = fobj.get("downloadUrl", "")
-        if primary_dl.startswith("/"):
-            primary_dl = defaults["company_website_url"].rstrip("/") + primary_dl
-        secondary_dl = (
+        gh_dl = (
             gh_assets[fname]["browser_download_url"]
             if fname in gh_assets and gh_assets[fname].get("browser_download_url")
-            else (f"https://github.com/{owner}/{repo}/releases/download/{tag}/{fname}" if tag and fname else "")
+            else (
+                f"https://github.com/{owner}/{repo}/releases/download/"
+                f"{urllib.parse.quote(tag, safe='')}/{urllib.parse.quote(fname, safe='')}"
+                if tag and fname
+                else ""
+            )
         )
+        raw_dl = (fobj.get("downloadUrl") or "").strip()
+        site_origin = defaults["company_website_url"].rstrip("/").lower()
+        is_local_mirror = raw_dl.startswith("/") or (
+            raw_dl.lower().startswith(site_origin + "/downloads/")
+        )
+        if raw_dl.startswith("https://") and not is_local_mirror:
+            primary_dl = raw_dl
+        else:
+            primary_dl = gh_dl
+        if not primary_dl.startswith("https://"):
+            raise RuntimeError(f"No direct HTTPS GitHub download URL resolved for {slug} ({repo}@{tag}/{fname})")
+        secondary_dl = gh_dl if (gh_dl and gh_dl != primary_dl) else ""
 
         ss_override = (item.get("screenshot_url_override") or "").strip()
         ss_list = app.get("screenshots") or []
