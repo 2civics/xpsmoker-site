@@ -875,3 +875,51 @@
     revealArchiveHashTarget();
   }
 })();
+
+/* CSP-safe dynamic hue assignment for .app-icon[data-hue] elements */
+;(function () {
+  function setIconHue(el) {
+    var hue = Number(el.getAttribute('data-hue'));
+    if (isFinite(hue) && hue >= 0 && hue <= 360) {
+      el.style.setProperty('--hue', String(hue));
+    }
+  }
+
+  function applyIconHues(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var nodes = scope.querySelectorAll('.app-icon[data-hue]');
+    for (var i = 0; i < nodes.length; i++) {
+      setIconHue(nodes[i]);
+    }
+  }
+
+  function startIconHueSync() {
+    applyIconHues(document);
+    var list = document.getElementById('app-list');
+    if (list && typeof MutationObserver === 'function') {
+      var obs = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var added = mutations[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            var node = added[j];
+            if (node.nodeType === 1) {
+              if (node.matches && node.matches('.app-icon[data-hue]')) {
+                setIconHue(node);
+              }
+              if (node.querySelectorAll) {
+                applyIconHues(node);
+              }
+            }
+          }
+        }
+      });
+      obs.observe(list, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startIconHueSync);
+  } else {
+    startIconHueSync();
+  }
+})();

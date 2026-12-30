@@ -690,14 +690,14 @@ jobs:
 
               if icon_url:
                   icon_html = (
-                      f'<div class="app-icon has-img" style="--hue:{hue}" '
+                      f'<div class="app-icon has-img" data-hue="{hue}" '
                       f'data-monogram="{esc(monogram)}" aria-hidden="true">'
                       f'<img src="{esc(icon_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">'
                       f'</div>'
                   )
               else:
                   icon_html = (
-                      f'<div class="app-icon" style="--hue:{hue}" aria-hidden="true">'
+                      f'<div class="app-icon" data-hue="{hue}" aria-hidden="true">'
                       f'{esc(monogram)}</div>'
                   )
 
