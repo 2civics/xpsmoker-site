@@ -100,11 +100,11 @@
       "key": "xp-tcp-ip-repair",
       "filename": "xptcprep.exe",
       "name": "XP TCP/IP Repair",
-      "osLabel": "Windows XP",
-      "operatingSystem": "Windows XP",
+      "osLabel": "Windows",
+      "operatingSystem": "Windows",
       "category": "utility",
       "applicationCategory": "UtilitiesApplication",
-      "description": "Network-stack repair and troubleshooting utility for Windows XP."
+      "description": "Network-stack repair and troubleshooting utility for Windows XP and later."
     },
     {
       "key": "refreshpc",
