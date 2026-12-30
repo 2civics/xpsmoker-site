@@ -59,7 +59,7 @@ Every run discovers public, non-fork `2civics` repositories, links directly to `
 ```mermaid
 flowchart LR
     A[2civics Public Repos]:::slate --> B[GitHub Actions<br/>sync-and-deploy.yml]:::cyan
-    B --> C[Mirror .exe <= 25 MiB]:::slate
+    B --> C[Link .exe Release Assets]:::slate
     B --> D[Build /apps.json & _redirects]:::slate
     B --> E[Scrape README Screenshots]:::slate
     C & D & E --> F[./dist Static Bundle]:::cyan
