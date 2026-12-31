@@ -161,6 +161,22 @@
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") lbPrev.click();
       if (e.key === "ArrowRight") lbNext.click();
+      if (e.key === "Tab") {
+        const focusables = Array.from(
+          lightbox.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((node) => !node.hidden && node.offsetParent !== null);
+        if (focusables.length > 0) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
       return;
     }
     if (
@@ -233,7 +249,7 @@
     const hue = getAccentHue(app.repo);
     const iconBox = el("div", {
       className: "app-icon",
-      style: `--hue:${hue}`,
+      "data-hue": hue,
       "aria-hidden": "true"
     });
     const iconUrl = safeUrl(app.iconUrl);
@@ -328,7 +344,7 @@
         ? el("span", { className: "badge badge-ok", text: "Mirrored" })
         : anyMirrored
           ? el("span", { className: "badge badge-warn", text: "Partial mirror" })
-          : el("span", { className: "badge badge-warn", text: "GitHub link" }),
+          : el("span", { className: "badge badge-ok", text: "Direct GitHub" }),
       storeUrl ? el("span", { className: "badge badge-store", text: "Microsoft Store" }) : null
     ];
 
@@ -428,7 +444,7 @@
               el("span", { className: "hash-filename", text: file.name || "Installer" }),
               sizeText ? el("span", { className: "file-size", text: sizeText }) : null,
               el("span", {
-                className: file.mirrored ? "badge badge-ok" : "badge badge-warn",
+                className: "badge badge-ok",
                 text: file.mirrored ? "Mirrored" : "GitHub"
               })
             ),
@@ -463,14 +479,22 @@
     }
 
     if (typeof app.notes === "string" && app.notes.trim()) {
-      card.appendChild(
-        el(
-          "details",
-          null,
-          el("summary", { text: "Release notes" }),
-          el("pre", { className: "notes-body", text: app.notes.trim() })
-        )
-      );
+      const cleanNotes = app.notes
+        .replace(/<img\b[^>]*github\.com\/user-attachments\/[^>]*>/gi, "")
+        .split(/\r?\n/)
+        .filter((line) => !line.toLowerCase().includes("github.com/user-attachments/"))
+        .join("\n")
+        .trim();
+      if (cleanNotes) {
+        card.appendChild(
+          el(
+            "details",
+            null,
+            el("summary", { text: "Release notes" }),
+            el("pre", { className: "notes-body", text: cleanNotes })
+          )
+        );
+      }
     }
 
     return card;
@@ -478,10 +502,6 @@
 
   function renderStats() {
     const totalFiles = allApps.reduce((sum, app) => sum + normalizeFiles(app).length, 0);
-    const mirroredFiles = allApps.reduce(
-      (sum, app) => sum + normalizeFiles(app).filter((f) => f.mirrored).length,
-      0
-    );
     const latestTime = allApps.reduce((max, app) => {
       const t = Date.parse(app.publishedAt || "") || 0;
       return t > max ? t : max;
@@ -489,7 +509,7 @@
 
     statsRow.textContent = "";
     statsRow.appendChild(el("span", { className: "stat-pill" }, el("strong", { text: String(allApps.length) }), ` ${allApps.length === 1 ? "project" : "projects"}`));
-    statsRow.appendChild(el("span", { className: "stat-pill" }, el("strong", { text: String(mirroredFiles) }), ` / ${totalFiles} mirrored`));
+    statsRow.appendChild(el("span", { className: "stat-pill" }, el("strong", { text: String(totalFiles) }), ` ${totalFiles === 1 ? "file" : "files"} on GitHub`));
     if (latestTime > 0) {
       statsRow.appendChild(el("span", { className: "stat-pill" }, "Latest ", el("strong", { text: formatDate(new Date(latestTime).toISOString()) })));
     }
@@ -527,7 +547,7 @@
         el(
           "div",
           { className: "state-panel" },
-          el("strong", { text: "No mirrored releases yet" }),
+          el("strong", { text: "No releases found yet" }),
           el("span", { text: "Publish a stable GitHub release with an .exe asset, then run the sync workflow." })
         )
       );

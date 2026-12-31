@@ -20,6 +20,9 @@
   <meta property="og:description" content="Privacy policy for XPsmoker.com covering Cloudflare hosting, analytics, local theme storage, Gravatar avatars, software downloads, and GitHub contact options.">
   <meta property="og:url" content="https://xpsmoker.com/privacy/">
   <meta property="og:image" content="https://xpsmoker.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- X / Twitter -->
   <meta name="twitter:card" content="summary_large_image">
@@ -43,10 +46,11 @@
   "name": "Privacy Policy",
   "description": "Privacy policy for XPsmoker.com covering Cloudflare hosting, analytics, local theme storage, Gravatar avatars, software downloads, and GitHub contact options.",
   "url": "https://xpsmoker.com/privacy/",
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-31",
   "publisher": {
-    "@type": "Organization",
-    "name": "XPsmoker.com",
+    "@type": "Person",
+    "@id": "https://xpsmoker.com/#danny-wareham",
+    "name": "Danny Wareham",
     "url": "https://xpsmoker.com/"
   }
 }
@@ -105,7 +109,7 @@
               <span>Danny Wareham</span>
             </a>
             <span aria-hidden="true">·</span>
-            <span>Last updated <time datetime="2026-12-28">December 28, 2026</time></span>
+            <span>Last updated <time datetime="2026-12-31">December 31, 2026</time></span>
           </div>
 
           <h1 class="article-title">Privacy Policy</h1>
@@ -123,7 +127,7 @@
           </ul>
 
           <h2 id="hosting-and-security">Hosting &amp; Security (Cloudflare)<a class="heading-anchor" href="#hosting-and-security" aria-label="Link to section">#</a></h2>
-          <p>XPsmoker.com is hosted on Cloudflare Pages and routed through Cloudflare for DNS, CDN caching, and security filtering. Like any web host or CDN, Cloudflare automatically processes standard connection metadata&mdash;such as IP address, browser/user-agent, operating system, requested URL, referrer, and timestamp&mdash;to deliver pages and downloads and to block abuse or automated traffic. See the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a> for details.</p>
+          <p>XPsmoker.com is hosted on Cloudflare Workers (Static Assets) and routed through Cloudflare for DNS, CDN caching, and security filtering. Like any web host or CDN, Cloudflare automatically processes standard connection metadata&mdash;such as IP address, browser/user-agent, operating system, requested URL, referrer, and timestamp&mdash;to deliver pages and downloads and to block abuse or automated traffic. See the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a> for details.</p>
 
           <h2 id="website-analytics">Website Analytics<a class="heading-anchor" href="#website-analytics" aria-label="Link to section">#</a></h2>
           <p>If enabled on the domain, XPsmoker.com uses Cloudflare Web Analytics to view aggregated traffic stats such as page views, referrers, device/browser categories, and approximate region. Cloudflare Web Analytics is designed not to set client-side tracking cookies or track visitors across other websites.</p>
@@ -132,10 +136,10 @@
           <p>When you switch between light and dark mode on supported pages, your browser may save that preference locally (for example, in <code>localStorage</code>) so the site remembers your theme choice on future visits. That preference stays in your browser and isn&rsquo;t sent to a server.</p>
 
           <h2 id="third-party-assets">Third-Party Images &amp; Assets<a class="heading-anchor" href="#third-party-assets" aria-label="Link to section">#</a></h2>
-          <p>Author profile avatars on articles and in the site footer are loaded directly from Gravatar (<code>www.gravatar.com</code>) with <code>referrerpolicy="no-referrer"</code> so the page URL isn&rsquo;t sent as a referrer. Like any remote image host, Gravatar (operated by Automattic) still receives standard connection metadata&mdash;such as your IP address and browser/user-agent&mdash;under the <a href="https://automattic.com/privacy/" target="_blank" rel="noopener noreferrer">Automattic Privacy Policy</a>.</p>
+          <p>Author profile avatars on articles and in the site footer are loaded directly from Gravatar (<code>www.gravatar.com</code>) with <code>referrerpolicy="no-referrer"</code> so the page URL isn&rsquo;t sent as a referrer. Like any remote image host, Gravatar (operated by Automattic) still receives standard connection metadata&mdash;such as your IP address and browser/user-agent&mdash;under the <a href="https://automattic.com/privacy/" target="_blank" rel="noopener noreferrer">Automattic Privacy Policy</a>. App screenshots displayed on the homepage catalog are loaded directly from GitHub (<code>raw.githubusercontent.com</code> / <code>github.com</code>), also with <code>referrerpolicy="no-referrer"</code>, under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.</p>
 
           <h2 id="downloads-and-utilities">Downloads, PAD Files &amp; Software Utilities<a class="heading-anchor" href="#downloads-and-utilities" aria-label="Link to section">#</a></h2>
-          <p>XPsmoker.com mirrors Authenticode-signed installers and scripts&mdash;including the legacy WareSoft Software Archive (2003&ndash;2015) and open-source PowerShell utilities&mdash;along with PAD 3.11 XML metadata files under <code>/pad/</code> for software directories.</p>
+          <p>XPsmoker.com links directly to Authenticode-signed installers hosted on GitHub Releases&mdash;including the legacy WareSoft Software Archive (2003&ndash;2015) and open-source PowerShell utilities&mdash;along with PAD 3.11 XML metadata files under <code>/pad/</code> for software directories.</p>
           <ul>
             <li>Downloads require no sign-up and don&rsquo;t include bundled adware or tracking wrappers from XPsmoker.com.</li>
             <li>Requests for downloads and PAD metadata pass through Cloudflare and/or GitHub infrastructure under their respective privacy policies.</li>
@@ -180,7 +184,7 @@
   <footer>
     <div class="wrap footer-inner">
       <div class="footer-meta">
-        <span>Binaries are synced automatically from <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">github.com/2civics</a> releases.</span>
+        <span>Downloads link directly to <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">github.com/2civics</a> releases.</span>
         <span>Verify downloads locally with PowerShell <code>Get-FileHash</code> · <a href="/articles/">Articles</a> · <a href="/privacy/" aria-current="page">Privacy Policy</a> · <a href="https://github.com/2civics/xpsmoker-site/discussions" target="_blank" rel="noopener noreferrer">Contact</a></span>
       </div>
       <a class="footer-author" href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer" title="Danny Wareham on Gravatar">
