@@ -925,34 +925,76 @@ jobs:
               org_cfg = archive_cfg.get("organization") or {}
               person_id = f"{site_url}/#{person_cfg.get('id', 'danny-wareham')}"
               org_id = f"{site_url}/#{org_cfg.get('id', 'waresoft')}"
-              graph_nodes = [
-                  {
-                      "@type": "WebSite",
-                      "@id": f"{site_url}/#website",
-                      "name": str(website_cfg.get("name") or "XPsmoker.com"),
-                      "url": f"{site_url}/",
-                      "description": str(website_cfg.get("description") or ""),
-                      "publisher": {"@id": org_id},
-                  },
-                  {
-                      "@type": "Person",
-                      "@id": person_id,
-                      "name": str(person_cfg.get("name") or "Danny Wareham"),
-                      "alternateName": str(person_cfg.get("alternateName") or "2civics"),
-                      "url": f"{site_url}/",
-                      "sameAs": list(person_cfg.get("sameAs") or []),
-                  },
-                  {
-                      "@type": "Organization",
-                      "@id": org_id,
-                      "name": str(org_cfg.get("name") or "WareSoft Software"),
-                      "url": f"{site_url}/#waresoft-archive",
-                      "founder": {"@id": person_id},
-                      "foundingDate": str(org_cfg.get("foundingDate") or "2003"),
-                      "dissolutionDate": str(org_cfg.get("dissolutionDate") or "2015"),
-                      "description": str(org_cfg.get("description") or ""),
-                  },
+
+              website_node = {
+                  "@type": "WebSite",
+                  "@id": f"{site_url}/#website",
+                  "name": str(website_cfg.get("name") or "XPsmoker.com"),
+                  "url": f"{site_url}/",
+                  "description": str(website_cfg.get("description") or ""),
+                  "author": {"@id": person_id},
+                  "publisher": {"@id": person_id},
+              }
+
+              person_node = {
+                  "@type": "Person",
+                  "@id": person_id,
+                  "name": str(person_cfg.get("name") or "Danny Wareham"),
+                  "alternateName": str(person_cfg.get("alternateName") or "2civics"),
+                  "url": f"{site_url}/",
+                  "sameAs": list(person_cfg.get("sameAs") or []),
+              }
+              person_desc = str(person_cfg.get("description") or "").strip()
+              if person_desc:
+                  person_node["description"] = person_desc
+              knows_about = [
+                  str(x).strip()
+                  for x in (person_cfg.get("knowsAbout") or [])
+                  if str(x).strip()
               ]
+              if knows_about:
+                  person_node["knowsAbout"] = knows_about
+
+              org_node = {
+                  "@type": "Organization",
+                  "@id": org_id,
+                  "name": str(org_cfg.get("name") or "WareSoft Software"),
+                  "url": f"{site_url}/#waresoft-archive",
+                  "founder": {"@id": person_id},
+                  "foundingDate": str(org_cfg.get("foundingDate") or "2003"),
+                  "dissolutionDate": str(org_cfg.get("dissolutionDate") or "2015"),
+                  "description": str(org_cfg.get("description") or ""),
+              }
+
+              graph_nodes = [website_node, person_node, org_node]
+
+              # Current active 2civics apps (authored & published by Danny Wareham)
+              for app in sorted_apps:
+                  repo = str(app.get("repo") or "").strip()
+                  if not repo or repo.lower() == archive_repo_lower:
+                      continue
+                  repo_slug = re.sub(r"[^a-z0-9-]+", "-", repo.lower()).strip("-") or "app"
+                  app_node = {
+                      "@type": "SoftwareApplication",
+                      "@id": f"{site_url}/#app-{repo_slug}",
+                      "name": repo,
+                      "operatingSystem": "Windows",
+                      "applicationCategory": "UtilitiesApplication",
+                      "author": {"@id": person_id},
+                      "publisher": {"@id": person_id},
+                  }
+                  app_desc = str(app.get("description") or "").strip()
+                  if app_desc:
+                      app_node["description"] = app_desc
+                  app_ver = str(app.get("version") or "").strip()
+                  if app_ver:
+                      app_node["softwareVersion"] = app_ver
+                  app_gh = safe_url(app.get("githubUrl"))
+                  if app_gh:
+                      app_node["url"] = app_gh
+                  graph_nodes.append(app_node)
+
+              # Preserved WareSoft Software (2003-2015) installers
               for it in archive_items:
                   akey = str(it.get("key") or "").strip()
                   graph_nodes.append({

@@ -3,15 +3,24 @@
   "fallbackReleaseUrl": "https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive",
   "website": {
     "name": "XPsmoker.com",
-    "description": "Direct Windows utility downloads from 2civics and the official archive of Danny Wareham's WareSoft Software (2003–2015). Former xp-smoker.com is no longer affiliated."
+    "description": "Personal software site of Danny Wareham (2civics): signed PowerShell tools and his original WareSoft Software apps (2003–2015), linked to GitHub Releases. Former xp-smoker.com is no longer affiliated."
   },
   "person": {
     "id": "danny-wareham",
     "name": "Danny Wareham",
     "alternateName": "2civics",
+    "description": "Independent Windows developer and former founder of WareSoft Software (2003–2015), building signed open-source PowerShell utilities.",
+    "knowsAbout": [
+      "Windows software development",
+      "PowerShell",
+      "Windows system utilities",
+      "WareSoft Software"
+    ],
     "sameAs": [
       "https://github.com/2civics",
-      "https://www.gravatar.com/reallyxylophone1e91ac5c2a"
+      "https://www.gravatar.com/reallyxylophone1e91ac5c2a",
+      "https://x.com/2civicswaresoft",
+      "https://www.powershellgallery.com/profiles/waresoft"
     ]
   },
   "organization": {
