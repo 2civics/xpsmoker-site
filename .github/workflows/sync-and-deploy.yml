@@ -572,7 +572,7 @@ jobs:
                       out.append(u)
               return out
 
-          def replace_block(doc, start_marker, end_marker, inner_html):
+          def replace_block(doc, start_marker, end_marker, inner_html, inline=False):
               pat = re.compile(
                   re.escape(start_marker) + r".*?" + re.escape(end_marker),
                   re.S,
@@ -581,7 +581,8 @@ jobs:
                   raise SystemExit(
                       f"Missing {start_marker} / {end_marker} markers in dist/index.html."
                   )
-              replacement = f"{start_marker}\n{inner_html}\n{end_marker}"
+              sep = "" if inline else "\n"
+              replacement = f"{start_marker}{sep}{inner_html}{sep}{end_marker}"
               return pat.sub(lambda _: replacement, doc, count=1)
 
           def sort_key(app):
@@ -593,7 +594,6 @@ jobs:
 
           total_apps = len(sorted_apps)
           total_files = 0
-          mirrored_files = 0
           latest_dt = None
           cards_html = []
 
@@ -604,7 +604,6 @@ jobs:
               files = normalize_files(app)
               file_count = len(files)
               total_files += file_count
-              mirrored_files += sum(1 for f in files if f.get("mirrored"))
 
               dt = parse_iso(app.get("publishedAt"))
               published_ms = int(dt.timestamp() * 1000) if dt else 0
@@ -672,14 +671,14 @@ jobs:
 
               if icon_url:
                   icon_html = (
-                      f'<div class="app-icon has-img" data-hue="{hue}" '
+                      f'<div class="app-icon has-img" data-hue="{hue}" style="--hue: {hue}" '
                       f'data-monogram="{esc(monogram)}" aria-hidden="true">'
                       f'<img src="{esc(icon_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">'
                       f'</div>'
                   )
               else:
                   icon_html = (
-                      f'<div class="app-icon" data-hue="{hue}" aria-hidden="true">'
+                      f'<div class="app-icon" data-hue="{hue}" style="--hue: {hue}" aria-hidden="true">'
                       f'{esc(monogram)}</div>'
                   )
 
@@ -720,12 +719,6 @@ jobs:
                       actions.append(
                           f'<a class="btn btn-primary" href="{esc(dl_url)}"{dl_attr} '
                           f'rel="noopener noreferrer">{esc(dl_label)}</a>'
-                      )
-                  if f0.get("mirrored") and repo:
-                      dl_short = "/dl/" + urllib.parse.quote(repo, safe="")
-                      actions.append(
-                          f'<button type="button" class="btn btn-sm" '
-                          f'data-copy-path="{esc(dl_short)}">Copy /dl/ link</button>'
                       )
               if store_url:
                   actions.append(
@@ -848,10 +841,29 @@ jobs:
                   )
 
               raw_notes = app.get("notes") if isinstance(app.get("notes"), str) else ""
-              notes = "\n".join(
-                  line for line in raw_notes.splitlines()
-                  if "github.com/user-attachments/" not in line
-              ).strip()
+              raw_notes = re.sub(
+                  r"<img\b[^>]*github\.com/user-attachments/[^>]*>",
+                  "",
+                  raw_notes,
+                  flags=re.I | re.S,
+              )
+              clean_note_lines = []
+              for _line in raw_notes.splitlines():
+                  _s = re.sub(
+                      r"!\[[^\]]*\]\(\s*<?https?://github\.com/user-attachments/[^)\s>]+>?\s*(?:\"[^\"]*\"|'[^']*')?\s*\)",
+                      "",
+                      _line,
+                      flags=re.I,
+                  )
+                  if "github.com/user-attachments/" in _s.lower():
+                      continue
+                  _stripped = _s.strip()
+                  if re.fullmatch(r"</?(p|div|br)\b[^>]*>", _stripped, flags=re.I):
+                      continue
+                  if re.fullmatch(r"<(p|div)\b[^>]*>\s*</\1>", _stripped, flags=re.I):
+                      continue
+                  clean_note_lines.append(_s)
+              notes = "\n".join(clean_note_lines).strip()
               notes_html = ""
               if notes:
                   notes_html = (
@@ -1101,13 +1113,7 @@ jobs:
                   if linked_count > 0
                   else "Original installers hosted on GitHub Releases"
               )
-              page = replace_block(page, "<!-- ARCHIVE_STATUS_SSR_START -->", "<!-- ARCHIVE_STATUS_SSR_END -->", arch_status)
-              # Inline status replacement without extra newlines inside <span>
-              page = page.replace(
-                  f"<!-- ARCHIVE_STATUS_SSR_START -->\n{arch_status}\n<!-- ARCHIVE_STATUS_SSR_END -->",
-                  f"<!-- ARCHIVE_STATUS_SSR_START -->{arch_status}<!-- ARCHIVE_STATUS_SSR_END -->",
-                  1,
-              )
+              page = replace_block(page, "<!-- ARCHIVE_STATUS_SSR_START -->", "<!-- ARCHIVE_STATUS_SSR_END -->", arch_status, inline=True)
               page = replace_block(
                   page,
                   "<!-- ARCHIVE_CARDS_SSR_START -->",

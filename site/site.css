@@ -378,6 +378,11 @@ footer {
   color: var(--store);
 }
 
+.btn-store:hover {
+  border-color: var(--store);
+  background: color-mix(in srgb, var(--store) 22%, transparent);
+}
+
 .btn-sm {
   padding: 4px 9px;
   font-size: 0.77rem;

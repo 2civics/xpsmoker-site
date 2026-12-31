@@ -105,7 +105,7 @@ def load_apps_json(path_or_url: str) -> list[dict]:
 
 
 def fetch_github_release_assets(owner: str, repo: str, tag: str) -> dict[str, dict]:
-    url = f"https://api.github.com/repos/{owner}/{repo}/releases/tags/{tag}"
+    url = f"https://api.github.com/repos/{owner}/{repo}/releases/tags/{urllib.parse.quote(tag, safe='')}"
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "xpsmoker-pad-updater/1.0",
