@@ -1,24 +1,36 @@
 (() => {
   "use strict";
 
+  const X_HANDLE = "2civicswaresoft";
   const copyTimers = new WeakMap();
 
-  function getMenus() {
-    return document.querySelectorAll(".share-menu");
+  function buildTargetUrl(net, url, text) {
+    const u = encodeURIComponent(url);
+    const t = encodeURIComponent(text);
+    if (net === "x") {
+      return `https://twitter.com/intent/tweet?url=${u}&text=${t}&via=${encodeURIComponent(X_HANDLE)}`;
+    }
+    if (net === "fb") {
+      return `https://www.facebook.com/sharer/sharer.php?u=${u}`;
+    }
+    if (net === "li") {
+      return `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
+    }
+    return "";
   }
 
   function closeAllMenus(exceptMenu = null) {
-    getMenus().forEach((menu) => {
+    document.querySelectorAll(".xps-act-menu").forEach((menu) => {
       if (menu === exceptMenu) return;
-      const pop = menu.querySelector(".share-popover");
-      const toggle = menu.querySelector(".share-toggle");
+      const pop = menu.querySelector(".xps-act-pop");
+      const toggle = menu.querySelector(".xps-act-toggle");
       if (pop) {
         pop.hidden = true;
         pop.classList.remove("is-align-right");
       }
       if (toggle) toggle.setAttribute("aria-expanded", "false");
       const card = menu.closest(".card");
-      if (card) card.classList.remove("is-share-open");
+      if (card) card.classList.remove("is-act-open");
     });
   }
 
@@ -55,7 +67,7 @@
       return;
     }
 
-    const labelEl = btn.querySelector(".share-item-label");
+    const labelEl = btn.querySelector(".xps-act-label");
     if (labelEl) {
       if (!btn.dataset.idleLabel) btn.dataset.idleLabel = labelEl.textContent || "Copy link";
       labelEl.textContent = "Copied";
@@ -84,11 +96,11 @@
     const target = e.target instanceof Element ? e.target : null;
     if (!target) return;
 
-    const toggle = target.closest(".share-toggle");
+    const toggle = target.closest(".xps-act-toggle");
     if (toggle) {
       e.stopPropagation();
-      const menu = toggle.closest(".share-menu");
-      const pop = menu ? menu.querySelector(".share-popover") : null;
+      const menu = toggle.closest(".xps-act-menu");
+      const pop = menu ? menu.querySelector(".xps-act-pop") : null;
       if (!menu || !pop) return;
 
       const willOpen = pop.hidden;
@@ -96,38 +108,50 @@
       pop.hidden = !willOpen;
       toggle.setAttribute("aria-expanded", String(willOpen));
       const card = menu.closest(".card");
-      if (card) card.classList.toggle("is-share-open", willOpen);
+      if (card) card.classList.toggle("is-act-open", willOpen);
       if (willOpen) positionPopover(pop);
       return;
     }
 
-    const copyBtn = target.closest('button[data-share="copy"]');
-    if (copyBtn) {
+    const actionBtn = target.closest("button[data-xps-net]");
+    if (actionBtn) {
       e.stopPropagation();
+      const net = actionBtn.getAttribute("data-xps-net") || "";
+      const menu = actionBtn.closest(".xps-act-menu");
       const canonical = document.querySelector('link[rel="canonical"]');
-      const menu = copyBtn.closest(".share-menu");
+      const h1 = document.querySelector("h1");
       const url =
-        copyBtn.getAttribute("data-share-url") ||
-        (menu ? menu.getAttribute("data-share-url") : "") ||
+        actionBtn.getAttribute("data-xps-url") ||
+        (menu ? menu.getAttribute("data-xps-url") : "") ||
         (canonical ? canonical.getAttribute("href") : "") ||
         window.location.href;
-      copyUrl(copyBtn, url);
+      const text =
+        actionBtn.getAttribute("data-xps-text") ||
+        (menu ? menu.getAttribute("data-xps-text") : "") ||
+        (h1 ? h1.textContent.trim() : "") ||
+        document.title;
+
+      if (net === "cp") {
+        copyUrl(actionBtn, url);
+        return;
+      }
+
+      const dest = buildTargetUrl(net, url, text);
+      if (dest) {
+        window.open(dest, "_blank", "noopener,noreferrer");
+      }
+      if (menu) closeAllMenus();
       return;
     }
 
-    if (target.closest(".share-menu-item[href]")) {
-      window.setTimeout(() => closeAllMenus(), 0);
-      return;
-    }
-
-    if (!target.closest(".share-popover")) {
+    if (!target.closest(".xps-act-pop")) {
       closeAllMenus();
     }
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    const openToggle = document.querySelector('.share-toggle[aria-expanded="true"]');
+    const openToggle = document.querySelector('.xps-act-toggle[aria-expanded="true"]');
     if (!openToggle) return;
     closeAllMenus();
     if (typeof openToggle.focus === "function") openToggle.focus();

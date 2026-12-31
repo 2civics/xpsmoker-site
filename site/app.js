@@ -49,8 +49,8 @@
     return node;
   }
 
-  /* share-menu-helper:start */
-  function makeShareSvg(className, viewBox, mode, shapes) {
+  /* xps-act-helper:start */
+  function makeXpsActSvg(className, viewBox, mode, shapes) {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("class", className);
@@ -75,58 +75,53 @@
     return svg;
   }
 
-  function makeShareMenu(title, shareUrl) {
-    const u = encodeURIComponent(shareUrl);
-    const t = encodeURIComponent(`${title} — Windows tool by Danny Wareham`);
-    const xUrl = `https://twitter.com/intent/tweet?url=${u}&text=${t}&via=2civicswaresoft`;
-    const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${u}`;
-    const liUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
-
-    const shareSvg = makeShareSvg("share-icon", "0 0 24 24", "stroke", [
+  function makeXpsActMenu(title, targetUrl) {
+    const caption = `${title} — Windows tool by Danny Wareham`;
+    const mainSvg = makeXpsActSvg("xps-act-icon", "0 0 24 24", "stroke", [
       ["circle", { cx: "18", cy: "5", r: "3" }],
       ["circle", { cx: "6", cy: "12", r: "3" }],
       ["circle", { cx: "18", cy: "19", r: "3" }],
       ["line", { x1: "8.59", y1: "13.51", x2: "15.42", y2: "17.49" }],
       ["line", { x1: "15.41", y1: "6.51", x2: "8.59", y2: "10.49" }]
     ]);
-    const xSvg = makeShareSvg("share-icon", "0 0 24 24", "fill", [
+    const xSvg = makeXpsActSvg("xps-act-icon", "0 0 24 24", "fill", [
       ["path", { d: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" }]
     ]);
-    const fbSvg = makeShareSvg("share-icon", "0 0 24 24", "fill", [
+    const fbSvg = makeXpsActSvg("xps-act-icon", "0 0 24 24", "fill", [
       ["path", { d: "M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4z" }]
     ]);
-    const liSvg = makeShareSvg("share-icon", "0 0 24 24", "fill", [
+    const liSvg = makeXpsActSvg("xps-act-icon", "0 0 24 24", "fill", [
       ["path", { d: "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z" }]
     ]);
-    const linkSvg = makeShareSvg("share-icon share-icon-link", "0 0 24 24", "stroke", [
+    const linkSvg = makeXpsActSvg("xps-act-icon xps-act-icon-link", "0 0 24 24", "stroke", [
       ["path", { d: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" }],
       ["path", { d: "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" }]
     ]);
-    const checkSvg = makeShareSvg("share-icon share-icon-check", "0 0 24 24", "stroke", [
+    const checkSvg = makeXpsActSvg("xps-act-icon xps-act-icon-check", "0 0 24 24", "stroke", [
       ["polyline", { points: "20 6 9 17 4 12" }]
     ]);
     checkSvg.setAttribute("stroke-width", "2.5");
 
     return el(
       "span",
-      { className: "share-menu", "data-share-title": title, "data-share-url": shareUrl },
+      { className: "xps-act-menu", "data-xps-text": caption, "data-xps-url": targetUrl },
       el(
         "button",
-        { type: "button", className: "btn share-toggle", "aria-expanded": "false", "aria-haspopup": "menu" },
-        shareSvg,
+        { type: "button", className: "btn xps-act-toggle", "aria-expanded": "false", "aria-haspopup": "menu" },
+        mainSvg,
         el("span", { text: "Share" })
       ),
       el(
         "span",
-        { className: "share-popover", role: "menu", hidden: true },
-        el("a", { className: "share-menu-item", role: "menuitem", href: xUrl, target: "_blank", rel: "noopener noreferrer" }, xSvg, el("span", { text: "X" })),
-        el("a", { className: "share-menu-item", role: "menuitem", href: fbUrl, target: "_blank", rel: "noopener noreferrer" }, fbSvg, el("span", { text: "Facebook" })),
-        el("a", { className: "share-menu-item", role: "menuitem", href: liUrl, target: "_blank", rel: "noopener noreferrer" }, liSvg, el("span", { text: "LinkedIn" })),
-        el("button", { type: "button", className: "share-menu-item", role: "menuitem", "data-share": "copy", "data-share-url": shareUrl }, linkSvg, checkSvg, el("span", { className: "share-item-label", text: "Copy link" }))
+        { className: "xps-act-pop", role: "menu", hidden: true },
+        el("button", { type: "button", className: "xps-act-item", role: "menuitem", "data-xps-net": "x" }, xSvg, el("span", { text: "X" })),
+        el("button", { type: "button", className: "xps-act-item", role: "menuitem", "data-xps-net": "fb" }, fbSvg, el("span", { text: "Facebook" })),
+        el("button", { type: "button", className: "xps-act-item", role: "menuitem", "data-xps-net": "li" }, liSvg, el("span", { text: "LinkedIn" })),
+        el("button", { type: "button", className: "xps-act-item", role: "menuitem", "data-xps-net": "cp" }, linkSvg, checkSvg, el("span", { className: "xps-act-label", text: "Copy link" }))
       )
     );
   }
-  /* share-menu-helper:end */
+  /* xps-act-helper:end */
 
   function safeUrl(raw) {
     if (!raw || typeof raw !== "string") return "";
@@ -498,11 +493,11 @@
           text: "GitHub"
         })
       );
-      /* share-menu-action:start */
+      /* xps-act-action:start */
       if (String(app.repo || "").toLowerCase() !== "waresoft-software-archive") {
-        actions.appendChild(makeShareMenu(app.repo || "Tool", ghUrl));
+        actions.appendChild(makeXpsActMenu(app.repo || "Tool", ghUrl));
       }
-      /* share-menu-action:end */
+      /* xps-act-action:end */
     }
     card.appendChild(actions);
 

@@ -1890,8 +1890,8 @@ footer {
   }
 }
 
-/* share-ui:start */
-/* ===== 11. Share Bar (Articles) & Share Menu (Current Programs) ===== */
+/* xps-actions:start */
+/* ===== 11. Article Action Row & Current Program Action Menu ===== */
 :where(body.page-article) .article-meta-row {
   display: flex;
   align-items: center;
@@ -1908,7 +1908,7 @@ footer {
   min-width: 0;
 }
 
-:where(body.page-article) .share-bar {
+:where(body.page-article) .xps-act-bar {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
@@ -1917,7 +1917,7 @@ footer {
   flex-shrink: 0;
 }
 
-:where(body.page-article) .share-icon-btn {
+:where(body.page-article) .xps-act-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1933,62 +1933,62 @@ footer {
   transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
 }
 
-:where(body.page-article) .share-icon-btn:hover,
-:where(body.page-article) .share-icon-btn:focus-visible {
+:where(body.page-article) .xps-act-btn:hover,
+:where(body.page-article) .xps-act-btn:focus-visible {
   border-color: var(--border-strong);
   color: var(--accent);
   background: var(--accent-soft);
   text-decoration: none;
 }
 
-:where(body.page-article) .share-icon-btn.is-copied {
+:where(body.page-article) .xps-act-btn.is-copied {
   border-color: var(--ok);
   color: var(--ok);
   background: var(--ok-soft);
 }
 
-.share-icon {
+.xps-act-icon {
   width: 14px;
   height: 14px;
   display: block;
   flex-shrink: 0;
 }
 
-.share-icon-check {
+.xps-act-icon-check {
   display: none;
 }
 
-.is-copied .share-icon-link {
+.is-copied .xps-act-icon-link {
   display: none;
 }
 
-.is-copied .share-icon-check {
+.is-copied .xps-act-icon-check {
   display: block;
 }
 
-:where(body.page-home) .card.is-share-open {
+:where(body.page-home) .card.is-act-open {
   position: relative;
   z-index: 50;
 }
 
-:where(body.page-home) .card:has(.share-toggle[aria-expanded="true"]) {
+:where(body.page-home) .card:has(.xps-act-toggle[aria-expanded="true"]) {
   position: relative;
   z-index: 50;
 }
 
-.share-menu {
+.xps-act-menu {
   position: relative;
   display: inline-flex;
   align-items: center;
 }
 
-.share-toggle[aria-expanded="true"] {
+.xps-act-toggle[aria-expanded="true"] {
   border-color: var(--border-strong);
   background: var(--accent-soft);
   color: var(--accent);
 }
 
-.share-popover {
+.xps-act-pop {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
@@ -2003,12 +2003,12 @@ footer {
   box-shadow: var(--shadow-hover);
 }
 
-.share-popover.is-align-right {
+.xps-act-pop.is-align-right {
   left: auto;
   right: 0;
 }
 
-.share-menu-item {
+.xps-act-item {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2027,28 +2027,28 @@ footer {
   cursor: pointer;
 }
 
-.share-menu-item:hover,
-.share-menu-item:focus-visible {
+.xps-act-item:hover,
+.xps-act-item:focus-visible {
   background: var(--accent-soft);
   color: var(--accent);
   text-decoration: none;
 }
 
-.share-menu-item.is-copied {
+.xps-act-item.is-copied {
   background: var(--ok-soft);
   color: var(--ok);
 }
 
 @media (max-width: 600px) {
-  :where(body.page-article) .share-bar {
+  :where(body.page-article) .xps-act-bar {
     margin-left: 0;
     justify-content: flex-start;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(body.page-article) .share-icon-btn {
+  :where(body.page-article) .xps-act-btn {
     transition: none;
   }
 }
-/* share-ui:end */
+/* xps-actions:end */
