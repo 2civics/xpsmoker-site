@@ -2586,8 +2586,8 @@ footer {
   }
 }
 
-/* ===== 6. Shared Back-to-Top Button ===== */
-.back-to-top {
+/* ===== 6. Shared Return-to-Top Button ===== */
+.xps-top-btn {
   position: fixed;
   right: 22px;
   bottom: 22px;
@@ -2619,14 +2619,14 @@ footer {
     box-shadow 0.14s ease;
 }
 
-.back-to-top.is-visible {
+.xps-top-btn.is-visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
 }
 
-.back-to-top:hover {
+.xps-top-btn:hover {
   border-color: var(--accent);
   background: var(--surface-hover);
   color: var(--accent);
@@ -2634,16 +2634,16 @@ footer {
   transform: translateY(-2px);
 }
 
-.back-to-top:active {
+.xps-top-btn:active {
   transform: translateY(0);
 }
 
-.back-to-top:focus-visible {
+.xps-top-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.back-to-top svg {
+.xps-top-btn svg {
   width: 20px;
   height: 20px;
   display: block;
@@ -2651,7 +2651,7 @@ footer {
 }
 
 @media (max-width: 600px) {
-  .back-to-top {
+  .xps-top-btn {
     right: 14px;
     bottom: 16px;
     width: 40px;
@@ -2660,9 +2660,9 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .back-to-top,
-  .back-to-top:hover,
-  .back-to-top:active {
+  .xps-top-btn,
+  .xps-top-btn:hover,
+  .xps-top-btn:active {
     transition: none;
     transform: none;
   }
