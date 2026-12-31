@@ -2596,7 +2596,7 @@ footer {
   height: 42px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid var(--border-strong);
+  border: 1px solid transparent;
   background: color-mix(in srgb, var(--surface) 90%, transparent);
   color: var(--text);
   backdrop-filter: blur(8px);
@@ -2613,7 +2613,6 @@ footer {
     opacity 0.18s ease,
     transform 0.18s ease,
     visibility 0.18s ease,
-    border-color 0.14s ease,
     background 0.14s ease,
     color 0.14s ease,
     box-shadow 0.14s ease;
@@ -2627,7 +2626,6 @@ footer {
 }
 
 .xps-top-btn:hover {
-  border-color: var(--accent);
   background: var(--surface-hover);
   color: var(--accent);
   box-shadow: var(--shadow-hover);
@@ -2640,10 +2638,34 @@ footer {
 
 .xps-top-btn:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-.xps-top-btn svg {
+.xps-top-btn .xps-top-ring {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  display: block;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.xps-top-btn .xps-top-ring-track {
+  stroke: var(--border-strong);
+}
+
+.xps-top-btn .xps-top-ring-progress {
+  stroke: var(--accent);
+  transition: stroke 0.14s ease;
+}
+
+.xps-top-btn:hover .xps-top-ring-progress {
+  stroke: var(--accent-hover);
+}
+
+.xps-top-btn .xps-top-arrow {
+  position: relative;
   width: 20px;
   height: 20px;
   display: block;
@@ -2662,7 +2684,8 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .xps-top-btn,
   .xps-top-btn:hover,
-  .xps-top-btn:active {
+  .xps-top-btn:active,
+  .xps-top-btn .xps-top-ring-progress {
     transition: none;
     transform: none;
   }
