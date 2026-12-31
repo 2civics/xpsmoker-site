@@ -24,13 +24,13 @@
   }
 
   function init() {
-    if (!document.body || document.querySelector(".back-to-top")) return;
+    if (!document.body || document.querySelector(".xps-top-btn")) return;
 
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "back-to-top";
-    btn.setAttribute("aria-label", "Back to top");
-    btn.title = "Back to top";
+    btn.className = "xps-top-btn";
+    btn.setAttribute("aria-label", "Return to top");
+    btn.title = "Return to top";
     btn.appendChild(createArrowIcon());
     document.body.appendChild(btn);
 
