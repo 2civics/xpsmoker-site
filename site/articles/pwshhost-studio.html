@@ -177,7 +177,7 @@
         <div class="article-body">
           <p>Lately I have been writing free, open-source Windows utilities again as a hobby, mostly using PowerShell with proper desktop windows instead of plain terminal output. Tools like Windows Fix Studio and PSGallery Manager work well once they are running. Getting an everyday computer user to actually run them is the part that kept bugging me.</p>
 
-          <p>If you hand someone a <code>.ps1</code> file, the instructions usually start turning into a chore before they even see what the program does. Download the script. Open a terminal. Check whether you have Windows PowerShell 5.1 or PowerShell 7 installed. Maybe deal with execution policy settings just to launch a tool you downloaded to save yourself five minutes.</p>
+          <p>If you hand someone a .ps1 file, the instructions usually start turning into a chore before they even see what the program does. Download the script. Open a terminal. Check whether you have Windows PowerShell 5.1 or PowerShell 7 installed. Maybe deal with execution policy settings just to launch a tool you downloaded to save yourself five minutes.</p>
 
           <p>Most people close the tab right there. They are not dumb, they just do not want to spend an afternoon reading command-line instructions or worrying that one wrong typo is going to mess up their PC.</p>
 
@@ -193,7 +193,7 @@
 
           <h2 id="what-pwshhost-studio-does">What PwshHost Studio Does<a class="heading-anchor" href="#what-pwshhost-studio-does" aria-label="Link to section">#</a></h2>
 
-          <p>PwshHost Studio is a local Windows desktop app, also built with PowerShell and WPF, that wraps a PowerShell script into a standard PowerShell 7 <code>.exe</code> launcher. It can also build a per-user Windows installer using Inno Setup.</p>
+          <p>PwshHost Studio is a local Windows desktop app, also built with PowerShell and WPF, that wraps a PowerShell script into a standard PowerShell 7 .exe launcher. It can also build a per-user Windows installer using Inno Setup.</p>
 
           <p>Everything happens right on your own PC. You are not uploading your script to a website or trusting a third-party cloud builder to spit out a binary. You open the app, browse to your script, fill in the details for your program, and build it.</p>
 
@@ -210,7 +210,7 @@
           <ul>
             <li><strong>Runs from either PowerShell version.</strong> Whether I launch PwshHost Studio from classic Windows PowerShell 5.1 or modern PowerShell 7, it works on both and builds executables that target PowerShell 7.</li>
             <li><strong>Browse dialogs instead of typing paths.</strong> Moving scripts and artwork around between folders made typing paths by hand annoying fast.</li>
-            <li><strong>No loose script files left lying around.</strong> The launcher it builds runs the script in memory under PowerShell 7. To the person using the tool, it opens like a normal Windows program instead of exposing a <code>.ps1</code> file they might accidentally open in Notepad.</li>
+            <li><strong>No loose script files left lying around.</strong> The launcher it builds runs the script in memory under PowerShell 7. To the person using the tool, it opens like a normal Windows program instead of exposing a .ps1 file they might accidentally open in Notepad.</li>
           </ul>
 
           <h2 id="the-little-things-that-took-the-most-time">The Little Things That Took the Most Time<a class="heading-anchor" href="#the-little-things-that-took-the-most-time" aria-label="Link to section">#</a></h2>
@@ -219,7 +219,7 @@
 
           <h3 id="installers-that-automatically-handle-powershell-7">Installers That Automatically Handle PowerShell 7<a class="heading-anchor" href="#installers-that-automatically-handle-powershell-7" aria-label="Link to section">#</a></h3>
 
-          <p>Because the <code>.exe</code> files PwshHost Studio builds require PowerShell 7, asking a regular Windows user to go track down and install it first would defeat the whole point of making the app approachable.</p>
+          <p>Because the .exe files PwshHost Studio builds require PowerShell 7, asking a regular Windows user to go track down and install it first would defeat the whole point of making the app approachable.</p>
 
           <p>So I baked PowerShell 7 handling straight into the Inno Setup installer PwshHost Studio generates. If the machine running the installer does not already have PowerShell 7, the installer asks the user's permission first and then downloads and installs PowerShell 7 for them automatically as part of setup.</p>
 
@@ -227,9 +227,9 @@
 
           <h3 id="custom-icons-that-actually-stick">Custom Icons That Actually Stick<a class="heading-anchor" href="#custom-icons-that-actually-stick" aria-label="Link to section">#</a></h3>
 
-          <p>One of the first things that annoyed me was building an <code>.exe</code> with a custom icon, launching it, and still seeing the generic blue PowerShell icon sitting in the window's title bar. Getting PNG artwork converted cleanly into Windows <code>.ico</code> files across PowerShell versions took more troubleshooting than I expected, and getting the custom icon to show up while the app is actually running mattered a lot too. People judge whether a tool looks trustworthy in about two seconds, and a generic blue console icon does not help.</p>
+          <p>One of the first things that annoyed me was building an .exe with a custom icon, launching it, and still seeing the generic blue PowerShell icon sitting in the window's title bar. Getting PNG artwork converted cleanly into Windows .ico files across PowerShell versions took more troubleshooting than I expected, and getting the custom icon to show up while the app is actually running mattered a lot too. People judge whether a tool looks trustworthy in about two seconds, and a generic blue console icon does not help.</p>
 
-          <p>The icons for PwshHost Studio itself—and for all the <code>.exe</code> files I have built for my projects with PwshHost Studio—started as images made with Gemini Helium, which I converted into proper <code>.ico</code> files using another script I wrote called <a href="https://github.com/2civics/Image-to-ICO-Converter" target="_blank" rel="noopener noreferrer">Image To ICO Converter</a>.</p>
+          <p>The icons for PwshHost Studio itself—and for all the .exe files I have built for my projects with PwshHost Studio—started as images made with Gemini Helium, which I converted into proper .ico files using another script I wrote called <a href="https://github.com/2civics/Image-to-ICO-Converter" target="_blank" rel="noopener noreferrer">Image To ICO Converter</a>.</p>
 
           <h3 id="keeping-version-numbers-and-updates-straight">Keeping Version Numbers and Updates Straight<a class="heading-anchor" href="#keeping-version-numbers-and-updates-straight" aria-label="Link to section">#</a></h3>
 
@@ -237,17 +237,17 @@
 
           <p>The payoff is simple for the person installing your tool: when you release a newer version later, Windows recognizes it as the same app and replaces the old one cleanly instead of leaving duplicate copies piled up in Installed Apps.</p>
 
-          <h3 id="proper-details-when-you-right-click-the-exe">Proper Details When You Right-Click the <code>.exe</code><a class="heading-anchor" href="#proper-details-when-you-right-click-the-exe" aria-label="Link to section">#</a></h3>
+          <h3 id="proper-details-when-you-right-click-the-exe">Proper Details When You Right-Click the .exe<a class="heading-anchor" href="#proper-details-when-you-right-click-the-exe" aria-label="Link to section">#</a></h3>
 
-          <p>If someone right-clicks a program and checks its properties, seeing nothing but blank fields looks sketchy. I made sure PwshHost Studio populates that information so when you right-click the finished <code>.exe</code>, you see proper details about what the program is instead of a bunch of empty lines.</p>
+          <p>If someone right-clicks a program and checks its properties, seeing nothing but blank fields looks sketchy. I made sure PwshHost Studio populates that information so when you right-click the finished .exe, you see proper details about what the program is instead of a bunch of empty lines.</p>
 
           <h2 id="one-honest-catch-about-windows-security">One Honest Catch About Windows Security<a class="heading-anchor" href="#one-honest-catch-about-windows-security" aria-label="Link to section">#</a></h2>
 
-          <p>Wrapping a script into an <code>.exe</code> and giving it an installer makes it much easier for normal people to use. It does not magically make Windows trust an unsigned program overnight.</p>
+          <p>Wrapping a script into an .exe and giving it an installer makes it much easier for normal people to use. It does not magically make Windows trust an unsigned program overnight.</p>
 
           <p>Code signing is still expensive and frustrating for independent and open-source developers. Without a signing certificate and download reputation, Windows SmartScreen is probably going to show a warning the first time someone runs the file. I would rather say that plainly than pretend packaging makes every warning disappear.</p>
 
-          <p>That is also why I keep my tools open source. Wrapping an app is not about hiding what it does. Anyone who wants to inspect the original script or run it straight from source can read every line on GitHub. The installer and <code>.exe</code> are just there so regular users do not get scared off before they ever try it.</p>
+          <p>That is also why I keep my tools open source. Wrapping an app is not about hiding what it does. Anyone who wants to inspect the original script or run it straight from source can read every line on GitHub. The installer and .exe are just there so regular users do not get scared off before they ever try it.</p>
 
           <h2 id="where-to-find-it">Where to Find It<a class="heading-anchor" href="#where-to-find-it" aria-label="Link to section">#</a></h2>
 
@@ -297,7 +297,7 @@
         <span>Built by Danny Wareham</span>
       </a>
     </div>
-    <div class="wrap footer-disclaimer">Official home of Danny Wareham&rsquo;s WareSoft Software archive (2003&ndash;2015); the former <code>xp-smoker.com</code> domain is no longer affiliated.</div>
+    <div class="wrap footer-disclaimer">Official home of Danny Wareham&rsquo;s WareSoft Software archive (2003&ndash;2015); the former xp-smoker.com domain is no longer affiliated.</div>
   </footer>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
