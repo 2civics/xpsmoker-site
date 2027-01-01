@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/readme-header-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="docs/readme-header-light.svg" />
-      <img src="docs/readme-header-dark.svg" alt="XPsmoker.com — Direct, Verified Windows Tools" width="880" />
+      <img src="docs/readme-header-dark.svg" alt="XPsmoker.com — Windows software by Danny Wareham" width="880" />
     </picture>
   </a>
 
