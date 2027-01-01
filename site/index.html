@@ -246,7 +246,7 @@
   </script>
   <!-- JSONLD_SSR_END -->
 
-  <link rel="stylesheet" href="/site.css?v=4">
+  <link rel="stylesheet" href="/site.css?v=5">
   <script src="/theme.js"></script>
 </head>
 <body class="page-home">
@@ -286,6 +286,38 @@
   </header>
 
   <main class="wrap">
+    <!-- XPS_TOOL_PICKER_START -->
+    <details class="xps-picker" id="tool-picker" open>
+      <summary class="xps-picker-summary">
+        <span class="xps-picker-heading">
+          <span class="xps-picker-title">Which tool should I use?</span>
+          <span class="xps-picker-sub">Quick pick for the three Windows health &amp; repair tools</span>
+        </span>
+        <span class="xps-picker-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="xps-picker-grid" role="group" aria-label="Windows health and repair tool selector">
+        <a class="xps-picker-option" href="https://github.com/2civics/System-Health-Check" data-pick-repo="System-Health-Check" rel="noopener noreferrer">
+          <span class="xps-picker-need">Scored PC checkup</span>
+          <strong class="xps-picker-app">System Health Check</strong>
+          <span class="xps-picker-note">Read-only 0&ndash;100 score, SMART wear &amp; temps, 12-control security matrix (TPM, VBS, HVCI, BitLocker), plus optional Clean &amp; Optimize.</span>
+          <span class="xps-picker-cta">Jump to card &#8595;</span>
+        </a>
+        <a class="xps-picker-option" href="https://github.com/2civics/Security-Audit-System-Repair-Studio" data-pick-repo="Security-Audit-System-Repair-Studio" rel="noopener noreferrer">
+          <span class="xps-picker-need">Keep logs, then fix</span>
+          <strong class="xps-picker-app">Security Audit &amp; System Repair Studio</strong>
+          <span class="xps-picker-note">Snapshots 24h Event Viewer errors before touching anything, then offers 12 targeted repairs (Windows Update reset, Windows.old, caches).</span>
+          <span class="xps-picker-cta">Jump to card &#8595;</span>
+        </a>
+        <a class="xps-picker-option" href="https://github.com/2civics/Windows-Fix-Studio" data-pick-repo="Windows-Fix-Studio" rel="noopener noreferrer">
+          <span class="xps-picker-need">DISM/SFC &amp; command bench</span>
+          <strong class="xps-picker-app">Windows Fix Studio</strong>
+          <span class="xps-picker-note">One-click DISM &amp; SFC repair pipeline plus 58 searchable fix, network, Wi-Fi, disk, and recovery commands with guided dropdowns.</span>
+          <span class="xps-picker-cta">Jump to card &#8595;</span>
+        </a>
+      </div>
+    </details>
+    <!-- XPS_TOOL_PICKER_END -->
+
     <section class="toolbar" aria-label="Filter and sort utilities">
       <div class="search-box">
         <label class="sr-only" for="search-input">Search utilities and filenames</label>
@@ -486,5 +518,6 @@
   <script src="/app.js"></script>
 <script src="/back-to-top.js" defer></script>
   <script src="/xps-actions.js" defer></script>
+  <script src="/tool-picker.js" defer></script>
 </body>
 </html>
