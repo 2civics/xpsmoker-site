@@ -38,7 +38,7 @@
   }
 
   function setActiveOption(activeEl) {
-    picker.querySelectorAll(".xps-picker-option.is-active").forEach((node) => {
+    picker.querySelectorAll("[data-pick-repo].is-active").forEach((node) => {
       if (node !== activeEl) node.classList.remove("is-active");
     });
     if (activeEl) activeEl.classList.add("is-active");
@@ -77,7 +77,7 @@
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const target = e.target instanceof Element ? e.target : null;
     if (!target) return;
-    const opt = target.closest(".xps-picker-option[data-pick-repo]");
+    const opt = target.closest("[data-pick-repo]");
     if (!opt) return;
     const repo = opt.getAttribute("data-pick-repo") || "";
     if (!repo) return;
