@@ -1,6 +1,6 @@
 # Security Policy
 
-This policy covers **xpsmoker.com** and the source files in this repository (`2civics/xpsmoker-site`), which hosts a static site served through Cloudflare Pages.
+This policy covers **xpsmoker.com** and the source files in this repository (`2civics/xpsmoker-site`), which hosts a static site served through Cloudflare Workers Static Assets.
 
 Because the site is static HTML, CSS, and JavaScript with no user accounts, login system, database, or contact forms, most common web app vulnerabilities don't apply here. Still, I want a clear, private way for anyone to flag a problem if they spot one.
 
@@ -42,4 +42,4 @@ Issues specific to this repository and live site, such as:
 - **WareSoft Software Archive (2003–2015):** Legacy installers in [2civics/WareSoft-Software-Archive](https://github.com/2civics/WareSoft-Software-Archive) are preserved as-is for historical reference and do not receive security updates or patches.
 - **Antivirus false positives or heuristics:** Flag these in a public [GitHub Issue](https://github.com/2civics/xpsmoker-site/issues) (or in the matching tool repository) instead of a private security report.
 - **Non-security bugs and typos:** Layout glitches, broken info links, spelling fixes, or general suggestions belong in [GitHub Issues](https://github.com/2civics/xpsmoker-site/issues).
-- **Third-party infrastructure:** Issues with Cloudflare Pages, GitHub itself, or automated scanner warnings that have no real impact on a static site.
+- **Third-party infrastructure:** Issues with Cloudflare Workers, GitHub itself, or automated scanner warnings that have no real impact on a static site.

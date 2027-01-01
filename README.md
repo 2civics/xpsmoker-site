@@ -29,7 +29,7 @@
 
 ## How It Works
 
-Every run discovers public, non-fork `2civics` repositories, links directly to `.exe` release assets on GitHub Releases, builds `/apps.json`, pulls screenshots from each repo's `README.md`, and deploys the generated `./dist` bundle to the `xpsmoker-site` Worker. Binaries are never committed to this repo.
+Every run discovers public, non-fork `2civics` repositories, links directly to `.exe` release assets on GitHub Releases, builds `/apps.json`, updates PAD 3.11 XML files, pre-renders `dist/index.html`, pulls screenshots from each repo's `README.md`, and deploys the generated `./dist` bundle to the `xpsmoker-site` Worker (skipping unchanged daily scheduled runs). Binaries are never committed to this repo.
 
 <table>
   <tr>
@@ -58,41 +58,45 @@ Every run discovers public, non-fork `2civics` repositories, links directly to `
 
 ```mermaid
 flowchart LR
-    A[2civics Public Repos]:::slate --> B[GitHub Actions<br/>sync-and-deploy.yml]:::cyan
-    B --> C[Link .exe Release Assets]:::slate
-    B --> D[Build /apps.json & _redirects]:::slate
-    B --> E[Scrape README Screenshots]:::slate
-    C & D & E --> F[./dist Static Bundle]:::cyan
-    F --> G[Wrangler Deploy]:::slate
-    G --> H[xpsmoker.com]:::cyan
+  A[2civics Public Repos]:::slate --> B[GitHub Actions<br/>sync-and-deploy.yml]:::cyan
+  B --> C[Link .exe Release Assets]:::slate
+  B --> D[Build /apps.json & _redirects]:::slate
+  B --> E[Scrape README Screenshots]:::slate
+  C & D & E --> F[./dist Static Bundle]:::cyan
+  F --> G[Wrangler Deploy]:::slate
+  G --> H[xpsmoker.com]:::cyan
 
-    classDef slate fill:#0f172a,stroke:#334155,color:#f8fafc,stroke-width:1.5px;
-    classDef cyan fill:#082f49,stroke:#38bdf8,color:#e0f2fe,stroke-width:2px;
+  classDef slate fill:#0f172a,stroke:#334155,color:#f8fafc,stroke-width:1.5px;
+  classDef cyan fill:#082f49,stroke:#38bdf8,color:#e0f2fe,stroke-width:2px;
 ```
 
 ### Workflow Triggers
 
 | Trigger | When It Runs |
 | :--- | :--- |
-| **Push to `main`** | Changes touching `site/**`, `store-ids.json`, `wrangler.toml`, or `.github/workflows/sync-and-deploy.yml` *(README & `docs/` edits do not trigger a deploy)* |
+| **Push to `main`** | Changes touching `site/**`, `store-ids.json`, `archive-metadata.json`, `pad-config.json`, `scripts/update-pad-files.py`, `wrangler.toml`, or `.github/workflows/sync-and-deploy.yml` *(README, `SECURITY.md`, & `docs/` edits do not trigger a deploy)* |
 | **Manual Run** | **Actions → Sync GitHub Releases & Deploy → Run workflow** |
 | **Webhook** | `repository_dispatch` with event type `release-published` |
-| **Schedule** | Daily at `06:00 UTC` (`0 6 * * *`) |
+| **Schedule** | Daily at `06:00 UTC` (`0 6 * * *`) — rebuilds `./dist` and skips deploy when the SHA-256 fingerprint matches the cached last deploy |
 
 ## Repository Layout
 
 | Path | Purpose |
 | :--- | :--- |
-| `site/index.html` | Static catalog frontend rendering `/apps.json` with search, sorting, screenshot lightbox, theme toggle, and SHA-256 / PowerShell `Get-FileHash` copy helpers. |
+| `site/index.html` | Static catalog page pre-rendered at build time (with `/apps.json` fallback), including search, sorting, screenshot lightbox, theme toggle, and SHA-256 / PowerShell `Get-FileHash` copy helpers. |
 | `site/icons/` | Optional app icons named after the repo (e.g., `MyApp.png`). Falls back to generated monograms when absent. |
 | `store-ids.json` | Optional map of repo name to Microsoft Store ID for Store buttons. |
+| `archive-metadata.json` | Metadata, categories, and JSON-LD config for the WareSoft Software Archive pre-render. |
+| `pad-config.json` | Configuration for generating PAD 3.11 XML feeds. |
+| `scripts/update-pad-files.py` | Builds PAD 3.11 XML files into `dist/pad/` from `dist/apps.json`. |
 | `wrangler.toml` | Cloudflare Workers config pointing `[assets]` at `./dist`. |
-| `.github/workflows/sync-and-deploy.yml` | Release sync, screenshot scraper, manifest builder, and Wrangler deploy job. |
+| `.github/workflows/sync-and-deploy.yml` | Release sync, screenshot scraper, catalog pre-render, PAD XML builder, binary guard, and Wrangler deploy job. |
+| `SECURITY.md` | Security reporting policy and scope for `xpsmoker.com` and this repo. |
 | `docs/` | Theme-aware SVG header banners used only by this README. |
 
 ## Common Updates
 
-- **Update the frontend:** Edit `site/index.html` and push to `main`.
+- **Update the frontend:** Edit files under `site/` (such as `site/index.html`) and push to `main`.
 - **Add a custom app icon:** Drop a file into `site/icons/` matching the repo name (case-insensitive) with a `.svg`, `.png`, `.webp`, `.ico`, `.jpg`, or `.jpeg` extension, then push to `main`.
 - **Skip a repo:** Add its name to `EXCLUDE_JSON` inside `.github/workflows/sync-and-deploy.yml`.
 - **Add a Microsoft Store link:** Add an entry to `store-ids.json` and push to `main`:
