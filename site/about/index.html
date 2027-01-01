@@ -121,21 +121,21 @@
 
         <div class="article-body">
           <h2 id="background">Background &amp; WareSoft Software History<a class="heading-anchor" href="#background" aria-label="Link to section">#</a></h2>
-          <p>I started WareSoft Software in 2003 and built Windows tweaking and maintenance utilities&mdash;XP Smoker Pro, Vista Smoker Pro, 7Smoker Pro, 8Smoker Pro, RefreshPC, XP TCP/IP Repair, and a few smaller tools&mdash;until I sold the <code>xp-smoker.com</code> domain and shut down WareSoft Software in 2015. In December 2026 I dug up 10 original signed installers from old backups and put them on GitHub for nostalgia and retro-computing fans, then relaunched <code>xpsmoker.com</code> to put both the archive and my newer open-source PowerShell utilities in one clean place.</p>
-          <p>Every download button points directly to a release under <code>github.com/2civics</code>. No ad wrappers, no custom download managers, and no executables mirrored on Cloudflare.</p>
+          <p>I started WareSoft Software in 2003 and built Windows tweaking and maintenance utilities&mdash;XP Smoker Pro, Vista Smoker Pro, 7Smoker Pro, 8Smoker Pro, RefreshPC, XP TCP/IP Repair, and a few smaller tools&mdash;until I sold the xp-smoker.com domain and shut down WareSoft Software in 2015. In December 2026 I dug up 10 original signed installers from old backups and put them on GitHub for nostalgia and retro-computing fans, then relaunched xpsmoker.com to put both the archive and my newer open-source PowerShell utilities in one clean place.</p>
+          <p>Every download button points directly to a release under github.com/2civics. No ad wrappers, no custom download managers, and no executables mirrored on Cloudflare.</p>
 
           <h2 id="official-profiles">Official Site &amp; Profiles<a class="heading-anchor" href="#official-profiles" aria-label="Link to section">#</a></h2>
           <p>Old forum posts and download directories still point to my former domain, so here is what actually belongs to me:</p>
           <ul>
-            <li><strong>Official website:</strong> <a href="https://xpsmoker.com/"><code>https://xpsmoker.com/</code></a> (no hyphen) &mdash; catalog, articles, <a href="/apps.json"><code>apps.json</code></a>, and PAD 3.11 XML metadata under <code>/pad/</code>.</li>
-            <li><strong>GitHub:</strong> <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer"><code>github.com/2civics</code></a> &mdash; source repositories, signed <code>.exe</code> releases, and the WareSoft archive.</li>
-            <li><strong>PowerShell Gallery:</strong> <a href="https://www.powershellgallery.com/profiles/waresoft" target="_blank" rel="noopener noreferrer"><code>powershellgallery.com/profiles/waresoft</code></a> &mdash; published PowerShell scripts and modules.</li>
-            <li><strong>Writing &amp; updates:</strong> <a href="https://dev.to/2civics" target="_blank" rel="noopener noreferrer"><code>dev.to/2civics</code></a>, <a href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer"><code>x.com/2civicswaresoft</code></a>, and <a href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer">Gravatar</a>.</li>
-            <li><strong>Not affiliated &mdash; <code>xp-smoker.com</code> (with hyphen):</strong> My former domain. I no longer control or operate it.</li>
+            <li><strong>Official website:</strong> <a href="https://xpsmoker.com/">https://xpsmoker.com/</a> (no hyphen) &mdash; catalog, articles, <a href="/apps.json">apps.json</a>, and PAD 3.11 XML metadata under /pad/.</li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">github.com/2civics</a> &mdash; source repositories, signed .exe releases, and the WareSoft archive.</li>
+            <li><strong>PowerShell Gallery:</strong> <a href="https://www.powershellgallery.com/profiles/waresoft" target="_blank" rel="noopener noreferrer">powershellgallery.com/profiles/waresoft</a> &mdash; published PowerShell scripts and modules.</li>
+            <li><strong>Writing &amp; updates:</strong> <a href="https://dev.to/2civics" target="_blank" rel="noopener noreferrer">dev.to/2civics</a>, <a href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer">x.com/2civicswaresoft</a>, and <a href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer">Gravatar</a>.</li>
+            <li><strong>Not affiliated &mdash; xp-smoker.com (with hyphen):</strong> My former domain. I no longer control or operate it.</li>
             <li><strong>Not affiliated &mdash; other &ldquo;WareSoft&rdquo; businesses:</strong> Any other company currently using the WareSoft name is unrelated to my 2003&ndash;2015 catalog.</li>
           </ul>
 
-          <p class="notice"><strong>No domain email:</strong> <code>xpsmoker.com</code> isn&rsquo;t set up to send or receive email. If an email ever claims to come from <code>@xpsmoker.com</code>, it isn&rsquo;t from me.</p>
+          <p class="notice"><strong>No domain email:</strong> xpsmoker.com isn&rsquo;t set up to send or receive email. If an email ever claims to come from @xpsmoker.com, it isn&rsquo;t from me.</p>
 
           <h2 id="verify">Verify Downloads<a class="heading-anchor" href="#verify" aria-label="Link to section">#</a></h2>
           <p>Every entry on the <a href="/">Downloads</a> page includes a SHA-256 hash read straight from the GitHub release asset (or computed during sync), plus a <strong>Copy PS check</strong> button pre-filled with the exact filename. You can also run these two checks manually in PowerShell&mdash;just swap <code>setup.exe</code> for the file you downloaded.</p>
@@ -148,7 +148,7 @@
             </div>
             <pre><code>Get-FileHash -LiteralPath (Join-Path $env:USERPROFILE 'Downloads\setup.exe') -Algorithm SHA256</code></pre>
           </div>
-          <p>Compare the output character-for-character with the hash shown on the homepage card, in <a href="/apps.json"><code>/apps.json</code></a>, or on the GitHub Release page. Case doesn&rsquo;t matter; if even one character doesn&rsquo;t match, delete the file and don&rsquo;t run it.</p>
+          <p>Compare the output character-for-character with the hash shown on the homepage card, in <a href="/apps.json">/apps.json</a>, or on the GitHub Release page. Case doesn&rsquo;t matter; if even one character doesn&rsquo;t match, delete the file and don&rsquo;t run it.</p>
 
           <h3>2. Check the Authenticode signature</h3>
           <div class="code-block">
@@ -163,7 +163,7 @@
     @{n='Timestamp';e={$_.TimeStamperCertificate.Subject}}</code></pre>
           </div>
           <ul>
-            <li><strong>Current <code>2civics</code> releases:</strong> Signed with Microsoft Azure Artifact Signing. Look for <code>Status : Valid</code> along with a valid issuer and timestamp chain.</li>
+            <li><strong>Current 2civics releases:</strong> Signed with Microsoft Azure Artifact Signing. Look for <code>Status : Valid</code> along with a valid issuer and timestamp chain.</li>
             <li><strong>Legacy WareSoft installers (2003&ndash;2015):</strong> Original signed builds preserved on <a href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">WareSoft-Software-Archive</a>. Because those certificates are from that era, modern Windows may note age or chain warnings&mdash;always cross-check the SHA-256 hash too, and never ignore a <code>HashMismatch</code> status.</li>
           </ul>
 
@@ -172,7 +172,7 @@
           <ul>
             <li><strong>Check on VirusTotal:</strong> Paste the file&rsquo;s SHA-256 hash into <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a> (or upload the file) to inspect multi-engine results and confirm it matches the published GitHub release asset.</li>
             <li><strong>Why <em>Superfast Shutdown</em> is missing:</strong> I intentionally left that title out of the catalog rather than keep shipping a legacy installer that triggers antivirus false positives.</li>
-            <li><strong>Open source &amp; transparent build:</strong> Current tools are MIT-licensed under <code>github.com/2civics</code>, and the GitHub Actions workflow that builds this site and computes fallback hashes is public at <a href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer">github.com/2civics/xpsmoker-site</a>.</li>
+            <li><strong>Open source &amp; transparent build:</strong> Current tools are MIT-licensed under github.com/2civics, and the GitHub Actions workflow that builds this site and computes fallback hashes is public at <a href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer">github.com/2civics/xpsmoker-site</a>.</li>
           </ul>
 
           <h2 id="contact">Contact &amp; Reporting<a class="heading-anchor" href="#contact" aria-label="Link to section">#</a></h2>
@@ -208,7 +208,7 @@
         <span>Built by Danny Wareham</span>
       </a>
     </div>
-    <div class="wrap footer-note">Official home of Danny Wareham&rsquo;s WareSoft Software archive (2003&ndash;2015); the former <code>xp-smoker.com</code> domain is no longer affiliated.</div>
+    <div class="wrap footer-note">Official home of Danny Wareham&rsquo;s WareSoft Software archive (2003&ndash;2015); the former xp-smoker.com domain is no longer affiliated.</div>
   </footer>
   <script src="/article.js" defer></script>
   <script src="/back-to-top.js" defer></script>
