@@ -923,11 +923,113 @@ footer {
   border-top: 1px solid var(--border);
   font-family: var(--sans);
   font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--muted);
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
   max-height: 280px;
   overflow-y: auto;
+}
+
+:where(body.page-home) .notes-body.is-raw {
+  white-space: pre-wrap;
+}
+
+:where(body.page-home) .notes-body > :first-child {
+  margin-top: 0;
+}
+
+:where(body.page-home) .notes-body > :last-child {
+  margin-bottom: 0;
+}
+
+:where(body.page-home) .notes-body h1,
+:where(body.page-home) .notes-body h2,
+:where(body.page-home) .notes-body h3,
+:where(body.page-home) .notes-body h4 {
+  margin: 0.9rem 0 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+:where(body.page-home) .notes-body p {
+  margin: 0 0 0.55rem;
+}
+
+:where(body.page-home) .notes-body ul,
+:where(body.page-home) .notes-body ol {
+  margin: 0 0 0.6rem;
+  padding-left: 1.25rem;
+}
+
+:where(body.page-home) .notes-body li {
+  margin-bottom: 0.28rem;
+}
+
+:where(body.page-home) .notes-body strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+:where(body.page-home) .notes-body code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  padding: 0.08em 0.32em;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+:where(body.page-home) .notes-body pre {
+  margin: 0.5rem 0 0.6rem;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+:where(body.page-home) .notes-body pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  font-size: 0.84em;
+}
+
+:where(body.page-home) .notes-body blockquote {
+  margin: 0.5rem 0;
+  padding: 4px 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+:where(body.page-home) .notes-body hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0.75rem 0;
+}
+
+:where(body.page-home) .notes-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0 0.6rem;
+  font-size: 0.82rem;
+}
+
+:where(body.page-home) .notes-body th,
+:where(body.page-home) .notes-body td {
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  text-align: left;
+}
+
+:where(body.page-home) .notes-body th {
+  color: var(--text);
+  background: var(--surface);
 }
 
 :where(body.page-home) .articles-section {

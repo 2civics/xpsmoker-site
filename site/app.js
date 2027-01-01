@@ -570,7 +570,7 @@
             "details",
             null,
             el("summary", { text: "Release notes" }),
-            el("pre", { className: "notes-body", text: cleanNotes })
+            el("pre", { className: "notes-body is-raw", text: cleanNotes })
           )
         );
       }

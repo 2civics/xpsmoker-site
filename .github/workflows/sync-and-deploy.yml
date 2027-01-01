@@ -427,6 +427,8 @@ jobs:
 
       - name: Pre-render static catalog into dist/index.html
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: "2civics"
           SITE_URL: "https://xpsmoker.com"
         shell: python3 {0}
         run: |
@@ -436,13 +438,17 @@ jobs:
           import os
           import pathlib
           import re
+          import urllib.error
           import urllib.parse
+          import urllib.request
 
           apps_path = pathlib.Path("dist/apps.json")
           index_path = pathlib.Path("dist/index.html")
           archive_meta_path = pathlib.Path("archive-metadata.json")
           summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "")
           site_url = os.environ.get("SITE_URL", "https://xpsmoker.com").rstrip("/")
+          owner = os.environ.get("OWNER", "2civics")
+          gh_token = os.environ.get("GH_TOKEN", "")
 
           if not apps_path.exists() or not index_path.exists():
               raise SystemExit("dist/apps.json or dist/index.html is missing.")
@@ -471,6 +477,55 @@ jobs:
 
           def esc(val):
               return html.escape(str(val if val is not None else ""), quote=True)
+
+          def externalize_links(markup):
+              def _patch_anchor(match):
+                  attrs = match.group(1)
+                  if not re.search(r'\bhref\s*=\s*["\']https?://', attrs, flags=re.I):
+                      return match.group(0)
+                  if not re.search(r'\btarget\s*=', attrs, flags=re.I):
+                      attrs += ' target="_blank"'
+                  rel_match = re.search(r'\brel\s*=\s*(["\'])(.*?)\1', attrs, flags=re.I)
+                  if rel_match:
+                      quote, val = rel_match.group(1), rel_match.group(2)
+                      tokens = val.split()
+                      for tok in ("noopener", "noreferrer"):
+                          if tok not in tokens:
+                              tokens.append(tok)
+                      new_rel = f'rel={quote}{" ".join(tokens)}{quote}'
+                      attrs = attrs[:rel_match.start()] + new_rel + attrs[rel_match.end():]
+                  else:
+                      attrs += ' rel="noopener noreferrer"'
+                  return f"<a{attrs}>"
+              return re.sub(r"<a\b([^>]*)>", _patch_anchor, markup, flags=re.I)
+
+          def render_markdown_gfm(md_text, repo_name):
+              payload = json.dumps({
+                  "text": md_text,
+                  "mode": "gfm",
+                  "context": f"{owner}/{repo_name}" if repo_name else owner,
+              }).encode("utf-8")
+              headers = {
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+                  "User-Agent": "xpsmoker-sync",
+              }
+              if gh_token:
+                  headers["Authorization"] = f"Bearer {gh_token}"
+              req = urllib.request.Request(
+                  "https://api.github.com/markdown",
+                  data=payload,
+                  headers=headers,
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      rendered = resp.read().decode("utf-8", errors="replace").strip()
+                  if rendered:
+                      return externalize_links(rendered), True
+              except Exception as exc:
+                  print(f"::warning::Markdown render failed for {repo_name}: {exc}")
+              return esc(md_text), False
 
           # xps-act-helper:start
           XPS_ACT_ICON_MAIN = '<svg class="xps-act-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>'
@@ -893,12 +948,21 @@ jobs:
               notes = "\n".join(clean_note_lines).strip()
               notes_html = ""
               if notes:
-                  notes_html = (
-                      f'<details>'
-                      f'<summary>Release notes</summary>'
-                      f'<pre class="notes-body">{esc(notes)}</pre>'
-                      f'</details>'
-                  )
+                  rendered_notes, is_rendered = render_markdown_gfm(notes, repo)
+                  if is_rendered:
+                      notes_html = (
+                          f'<details data-nosnippet>'
+                          f'<summary>Release notes</summary>'
+                          f'<div class="notes-body">{rendered_notes}</div>'
+                          f'</details>'
+                      )
+                  else:
+                      notes_html = (
+                          f'<details data-nosnippet>'
+                          f'<summary>Release notes</summary>'
+                          f'<pre class="notes-body is-raw">{rendered_notes}</pre>'
+                          f'</details>'
+                      )
 
               desc_text = desc or "No repository description provided."
               cards_html.append(
