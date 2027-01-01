@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d17">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6fb">
+  <meta name="description" content="About Danny Wareham (2civics), the WareSoft Software archive (2003-2015), official XPsmoker.com profiles vs. xp-smoker.com, and how to verify SHA-256 hashes and Authenticode signatures.">
+  <meta name="author" content="Danny Wareham">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://xpsmoker.com/about/">
+  <title>About &amp; Download Verification | XPsmoker.com</title>
+
+  <!-- Open Graph (Facebook, LinkedIn, Discord, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="XPsmoker.com">
+  <meta property="og:title" content="About &amp; Download Verification | XPsmoker.com">
+  <meta property="og:description" content="About Danny Wareham (2civics), the WareSoft Software archive (2003-2015), official XPsmoker.com profiles vs. xp-smoker.com, and how to verify SHA-256 hashes and Authenticode signatures.">
+  <meta property="og:url" content="https://xpsmoker.com/about/">
+  <meta property="og:image" content="https://xpsmoker.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@2civicswaresoft">
+  <meta name="twitter:creator" content="@2civicswaresoft">
+  <meta name="twitter:title" content="About &amp; Download Verification | XPsmoker.com">
+  <meta name="twitter:description" content="About Danny Wareham (2civics), the WareSoft Software archive (2003-2015), official XPsmoker.com profiles vs. xp-smoker.com, and how to verify SHA-256 hashes and Authenticode signatures.">
+  <meta name="twitter:image" content="https://xpsmoker.com/og-image.png">
+
+  <!-- Favicons (root-relative so they resolve cleanly from /about/) -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About & Download Verification",
+  "description": "About Danny Wareham (2civics), the WareSoft Software archive (2003-2015), official XPsmoker.com profiles vs. xp-smoker.com, and how to verify SHA-256 hashes and Authenticode signatures.",
+  "url": "https://xpsmoker.com/about/",
+  "dateModified": "2027-01-01",
+  "mainEntity": {
+    "@id": "https://xpsmoker.com/#danny-wareham"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://xpsmoker.com/#danny-wareham",
+    "name": "Danny Wareham",
+    "url": "https://xpsmoker.com/"
+  }
+}
+  </script>
+
+  <!-- Prevent theme flash when navigating between pages -->
+  <script src="/theme.js"></script>
+
+  <link rel="stylesheet" href="/site.css?v=6">
+</head>
+<body class="page-article page-privacy">
+  <header>
+    <div class="wrap">
+      <div class="header-inner">
+        <a class="brand-link" href="/" aria-label="XPsmoker.com home">
+          <svg class="brand-logo" viewBox="0 0 268 46" width="268" height="46" preserveAspectRatio="xMinYMid meet" role="img" aria-labelledby="brand-logo-title">
+            <title id="brand-logo-title">XPsmoker.com</title>
+            <defs>
+              <linearGradient id="brand-tile-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" class="bl-stop-1" />
+                <stop offset="100%" class="bl-stop-2" />
+              </linearGradient>
+            </defs>
+            <rect class="bl-tile" x="2" y="2" width="42" height="42" rx="11" />
+            <line class="bl-x-back" x1="14" y1="14" x2="32" y2="32" />
+            <path class="bl-x-boost" fill="none" d="M14 32 L31.2 14.8 M24.8 14 H32 V21.2" />
+            <text class="bl-word" x="56" y="32.5" font-size="27" font-weight="700" letter-spacing="-0.8">
+              <tspan class="bl-xp" font-weight="800">XP</tspan><tspan>smoker</tspan><tspan class="bl-tld" font-size="19.5" font-weight="500" dx="0.5">.com</tspan>
+            </text>
+          </svg>
+        </a>
+        <div class="header-actions">
+          <a class="btn btn-sm" href="/">Downloads</a>
+          <a class="btn btn-sm" href="/articles/">Articles</a>
+          <a class="btn btn-sm" href="/#waresoft-archive">Archive</a>
+          <a class="btn btn-sm" href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-sm" href="/apps.json">apps.json</a>
+          <button type="button" class="btn btn-sm" id="theme-toggle">Light mode</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="article-shell">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">&larr; Back to XPsmoker.com</a>
+        <span>About &amp; verification</span>
+      </nav>
+
+      <article class="article-card">
+        <div class="article-header">
+          <div class="article-meta">
+            <a class="article-author-inline" href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer">
+              <img src="https://www.gravatar.com/avatar/d45c53d2cf174279298ec9d2630962d77a8476533c724e600488c4a92b5840cd?s=64" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">
+              <span>Danny Wareham</span>
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <span>Last updated <time datetime="2027-01-01">January 1, 2027</time></span>
+          </div>
+
+          <h1 class="article-title">About XPsmoker.com</h1>
+          <p class="article-lead">XPsmoker.com is my personal software site. It hosts my current open-source PowerShell tools alongside the original WareSoft Software releases I wrote from 2003 to 2015, linked straight to GitHub Releases. If you just want to check a file or confirm an old link, jump down to <a href="#verify">Verify downloads</a>.</p>
+        </div>
+
+        <div class="article-body">
+          <h2 id="background">Background &amp; WareSoft History<a class="heading-anchor" href="#background" aria-label="Link to section">#</a></h2>
+          <p>I started WareSoft Software in 2003 and built Windows tweaking and maintenance utilities&mdash;XP Smoker Pro, Vista Smoker Pro, 7Smoker Pro, 8Smoker Pro, RefreshPC, XP TCP/IP Repair, and a few smaller tools&mdash;until I sold the business in 2015. In December 2026 I dug up 10 original signed installers from old backups and put them on GitHub for nostalgia and retro-computing fans, then relaunched <code>xpsmoker.com</code> to put both the archive and my newer open-source PowerShell utilities in one clean place.</p>
+          <p>Every download button points directly to a release under <code>github.com/2civics</code>. No ad wrappers, no custom download managers, and no executables mirrored on Cloudflare.</p>
+
+          <h2 id="official-profiles">Official Site &amp; Profiles<a class="heading-anchor" href="#official-profiles" aria-label="Link to section">#</a></h2>
+          <p>Old forum posts and download directories still point to my former domain, so here is what actually belongs to me:</p>
+          <ul>
+            <li><strong>Official website:</strong> <a href="https://xpsmoker.com/"><code>https://xpsmoker.com/</code></a> (no hyphen) &mdash; catalog, articles, <a href="/apps.json"><code>apps.json</code></a>, and PAD 3.11 XML metadata under <code>/pad/</code>.</li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer"><code>github.com/2civics</code></a> &mdash; source repositories, signed <code>.exe</code> releases, and the WareSoft archive.</li>
+            <li><strong>PowerShell Gallery:</strong> <a href="https://www.powershellgallery.com/profiles/waresoft" target="_blank" rel="noopener noreferrer"><code>powershellgallery.com/profiles/waresoft</code></a> &mdash; published PowerShell scripts and modules.</li>
+            <li><strong>Writing &amp; updates:</strong> <a href="https://dev.to/2civics" target="_blank" rel="noopener noreferrer"><code>dev.to/2civics</code></a>, <a href="https://x.com/2civicswaresoft" target="_blank" rel="noopener noreferrer"><code>x.com/2civicswaresoft</code></a>, and <a href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer">Gravatar</a>.</li>
+            <li><strong>Not affiliated &mdash; <code>xp-smoker.com</code> (with hyphen):</strong> My former domain. I no longer control or operate it.</li>
+            <li><strong>Not affiliated &mdash; other &ldquo;WareSoft&rdquo; businesses:</strong> Any other company currently using the WareSoft name is unrelated to my 2003&ndash;2015 catalog.</li>
+          </ul>
+
+          <p class="notice"><strong>No domain email:</strong> <code>xpsmoker.com</code> isn&rsquo;t set up to send or receive email. If an email ever claims to come from <code>@xpsmoker.com</code>, it isn&rsquo;t from me.</p>
+
+          <h2 id="verify">Verify Downloads<a class="heading-anchor" href="#verify" aria-label="Link to section">#</a></h2>
+          <p>Every entry on the <a href="/">Downloads</a> page includes a SHA-256 hash read straight from the GitHub release asset (or computed during sync), plus a <strong>Copy PS check</strong> button pre-filled with the exact filename. You can also run these two checks manually in PowerShell&mdash;just swap <code>setup.exe</code> for the file you downloaded.</p>
+
+          <h3>1. Check the SHA-256 hash</h3>
+          <div class="code-block">
+            <div class="code-head">
+              <span>PowerShell &middot; SHA-256 checksum</span>
+              <button type="button" class="btn btn-sm">Copy</button>
+            </div>
+            <pre><code>Get-FileHash -LiteralPath (Join-Path $env:USERPROFILE 'Downloads\setup.exe') -Algorithm SHA256</code></pre>
+          </div>
+          <p>Compare the output character-for-character with the hash shown on the homepage card, in <a href="/apps.json"><code>/apps.json</code></a>, or on the GitHub Release page. Case doesn&rsquo;t matter; if even one character doesn&rsquo;t match, delete the file and don&rsquo;t run it.</p>
+
+          <h3>2. Check the Authenticode signature</h3>
+          <div class="code-block">
+            <div class="code-head">
+              <span>PowerShell &middot; Authenticode signature</span>
+              <button type="button" class="btn btn-sm">Copy</button>
+            </div>
+            <pre><code>Get-AuthenticodeSignature -LiteralPath (Join-Path $env:USERPROFILE 'Downloads\setup.exe') |
+  Format-List Status, StatusMessage,
+    @{n='Signer';e={$_.SignerCertificate.Subject}},
+    @{n='Issuer';e={$_.SignerCertificate.Issuer}},
+    @{n='Timestamp';e={$_.TimeStamperCertificate.Subject}}</code></pre>
+          </div>
+          <ul>
+            <li><strong>Current <code>2civics</code> releases:</strong> Signed with Microsoft Azure Artifact Signing. Look for <code>Status : Valid</code> along with a valid issuer and timestamp chain.</li>
+            <li><strong>Legacy WareSoft installers (2003&ndash;2015):</strong> Original signed builds preserved on <a href="https://github.com/2civics/WareSoft-Software-Archive/releases/tag/v1.0-archive" target="_blank" rel="noopener noreferrer">WareSoft-Software-Archive</a>. Because those certificates are from that era, modern Windows may note age or chain warnings&mdash;always cross-check the SHA-256 hash too, and never ignore a <code>HashMismatch</code> status.</li>
+          </ul>
+
+          <h2 id="antivirus">Antivirus Flags &amp; VirusTotal<a class="heading-anchor" href="#antivirus" aria-label="Link to section">#</a></h2>
+          <p>Small indie Windows utilities&mdash;especially PowerShell launchers and system-maintenance tools&mdash;occasionally draw SmartScreen prompts or heuristic flags on smaller antivirus engines right after a new build ships.</p>
+          <ul>
+            <li><strong>Check on VirusTotal:</strong> Paste the file&rsquo;s SHA-256 hash into <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a> (or upload the file) to inspect multi-engine results and confirm it matches the published GitHub release asset.</li>
+            <li><strong>Why <em>Superfast Shutdown</em> is missing:</strong> I intentionally left that title out of the catalog rather than keep shipping a legacy installer that triggers antivirus false positives.</li>
+            <li><strong>Open source &amp; transparent build:</strong> Current tools are MIT-licensed under <code>github.com/2civics</code>, and the GitHub Actions workflow that builds this site and computes fallback hashes is public at <a href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer">github.com/2civics/xpsmoker-site</a>.</li>
+          </ul>
+
+          <h2 id="contact">Contact &amp; Reporting<a class="heading-anchor" href="#contact" aria-label="Link to section">#</a></h2>
+          <ul>
+            <li><strong>General questions &amp; feedback:</strong> <a href="https://github.com/2civics/xpsmoker-site/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a></li>
+            <li><strong>Broken links, stale directory URLs, or hash mismatches:</strong> <a href="https://github.com/2civics/xpsmoker-site/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a></li>
+            <li><strong>Security issues or spoofed mirrors:</strong> Use the Security tab on <a href="https://github.com/2civics/xpsmoker-site/security" target="_blank" rel="noopener noreferrer">github.com/2civics/xpsmoker-site/security</a> (private reporting, when enabled).</li>
+          </ul>
+          <p class="notice">GitHub Issues and Discussions are public&mdash;please don&rsquo;t post passwords, API keys, or private info.</p>
+        </div>
+
+        <aside class="article-cta" aria-label="Downloads and verification links">
+          <p>Want to grab a tool, browse the source, or inspect the automated catalog manifest?</p>
+          <div class="article-cta-actions">
+            <a class="btn btn-primary" href="/">All Downloads</a>
+            <a class="btn" href="/apps.json">View apps.json</a>
+            <a class="btn" href="https://github.com/2civics/xpsmoker-site" target="_blank" rel="noopener noreferrer">Site Source</a>
+            <a class="btn" href="https://github.com/2civics/xpsmoker-site/security" target="_blank" rel="noopener noreferrer">Security Tab</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-meta">
+        <span>Downloads link directly to <a href="https://github.com/2civics" target="_blank" rel="noopener noreferrer">github.com/2civics</a> releases.</span>
+        <span>Verify downloads locally with PowerShell <code>Get-FileHash</code> &middot; <a href="/articles/">Articles</a> &middot; <a href="/about/" aria-current="page">About</a> &middot; <a href="/privacy/">Privacy Policy</a> &middot; <a href="/terms/">Terms of Service</a> &middot; <a href="https://github.com/2civics/xpsmoker-site/discussions" target="_blank" rel="noopener noreferrer">Contact</a></span>
+      </div>
+      <a class="footer-author" href="https://www.gravatar.com/reallyxylophone1e91ac5c2a" target="_blank" rel="me noopener noreferrer" title="Danny Wareham on Gravatar">
+        <img src="https://www.gravatar.com/avatar/d45c53d2cf174279298ec9d2630962d77a8476533c724e600488c4a92b5840cd?s=64" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">
+        <span>Built by Danny Wareham</span>
+      </a>
+    </div>
+    <div class="wrap footer-note">Official home of Danny Wareham&rsquo;s WareSoft Software archive (2003&ndash;2015); the former <code>xp-smoker.com</code> domain is no longer affiliated.</div>
+  </footer>
+  <script src="/article.js" defer></script>
+  <script src="/back-to-top.js" defer></script>
+</body>
+</html>
