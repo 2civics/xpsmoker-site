@@ -582,10 +582,30 @@
 
     if (typeof app.notes === "string" && app.notes.trim()) {
       const cleanNotes = app.notes
-        .replace(/<img\b[^>]*github\.com\/user-attachments\/[^>]*>/gi, "")
+        .split(/(```[\s\S]*?```|~~~[\s\S]*?~~~)/)
+        .map((part, idx) => {
+          if (idx % 2 === 1) return part;
+          return part
+            .replace(/<picture\b[^>]*>[\s\S]*?<\/picture>/gi, "")
+            .replace(/<img\b(?:"[^"]*"|'[^']*'|[^>'"])*>/gi, "")
+            .replace(/<a\b(?:"[^"]*"|'[^']*'|[^>'"])*>\s*<\/a>/gi, "")
+            .replace(/\[!\[[^\]]*\]\(\s*(?:<[^>]+>|[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)\]\(\s*(?:<[^>]+>|[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/gi, "")
+            .replace(/!\[[^\]]*\]\(\s*(?:<[^>]+>|[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/gi, "")
+            .replace(/\[!\[[^\]]*\]\[[^\]]*\]\]\([^)]*\)/g, "")
+            .replace(/\[!\[[^\]]*\]\[[^\]]*\]\]\[[^\]]*\]/g, "")
+            .replace(/!\[[^\]]*\]\[[^\]]*\]/g, "");
+        })
+        .join("")
         .split(/\r?\n/)
-        .filter((line) => !line.toLowerCase().includes("github.com/user-attachments/"))
+        .filter((line) => {
+          const s = line.trim();
+          if (s.toLowerCase().includes("github.com/user-attachments/")) return false;
+          if (/^<\/?(p|div|br)\b[^>]*>$/i.test(s)) return false;
+          if (/^<(p|div)\b[^>]*>\s*<\/\1>$/i.test(s)) return false;
+          return true;
+        })
         .join("\n")
+        .replace(/\n{3,}/g, "\n\n")
         .trim();
       if (cleanNotes) {
         card.appendChild(

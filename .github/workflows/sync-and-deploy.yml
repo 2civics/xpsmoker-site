@@ -1147,20 +1147,31 @@ jobs:
                   )
 
               raw_notes = app.get("notes") if isinstance(app.get("notes"), str) else ""
-              raw_notes = re.sub(
-                  r"<img\b[^>]*github\.com/user-attachments/[^>]*>",
-                  "",
-                  raw_notes,
-                  flags=re.I | re.S,
-              )
-              clean_note_lines = []
-              for _line in raw_notes.splitlines():
-                  _s = re.sub(
-                      r"!\[[^\]]*\]\(\s*<?https?://github\.com/user-attachments/[^)\s>]+>?\s*(?:\"[^\"]*\"|'[^']*')?\s*\)",
+              _parts = re.split(r"(```.*?```|~~~.*?~~~)", raw_notes, flags=re.S)
+              for _idx in range(0, len(_parts), 2):
+                  _t = _parts[_idx]
+                  _t = re.sub(r"<picture\b[^>]*>.*?</picture>", "", _t, flags=re.I | re.S)
+                  _t = re.sub(r"""<img\b(?:"[^"]*"|'[^']*'|[^>'"])*>""", "", _t, flags=re.I | re.S)
+                  _t = re.sub(r"""<a\b(?:"[^"]*"|'[^']*'|[^>'"])*>\s*</a>""", "", _t, flags=re.I | re.S)
+                  _t = re.sub(
+                      r"""\[!\[[^\]]*\]\(\s*(?:<[^>]+>|[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)\]\(\s*(?:<[^>]+>|[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)""",
                       "",
-                      _line,
+                      _t,
                       flags=re.I,
                   )
+                  _t = re.sub(
+                      r"""!\[[^\]]*\]\(\s*(?:<[^>]+>|[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)""",
+                      "",
+                      _t,
+                      flags=re.I,
+                  )
+                  _t = re.sub(r"\[!\[[^\]]*\]\[[^\]]*\]\]\([^)]*\)", "", _t)
+                  _t = re.sub(r"\[!\[[^\]]*\]\[[^\]]*\]\]\[[^\]]*\]", "", _t)
+                  _t = re.sub(r"!\[[^\]]*\]\[[^\]]*\]", "", _t)
+                  _parts[_idx] = _t
+              raw_notes = "".join(_parts)
+              clean_note_lines = []
+              for _s in raw_notes.splitlines():
                   if "github.com/user-attachments/" in _s.lower():
                       continue
                   _stripped = _s.strip()
@@ -1169,24 +1180,30 @@ jobs:
                   if re.fullmatch(r"<(p|div)\b[^>]*>\s*</\1>", _stripped, flags=re.I):
                       continue
                   clean_note_lines.append(_s)
-              notes = "\n".join(clean_note_lines).strip()
+              notes = re.sub(r"\n{3,}", "\n\n", "\n".join(clean_note_lines).strip())
               notes_html = ""
               if notes:
                   rendered_notes, is_rendered = render_markdown_gfm(notes, repo)
                   if is_rendered:
-                      notes_html = (
-                          f'<details data-nosnippet>'
-                          f'<summary>Release notes</summary>'
-                          f'<div class="notes-body">{rendered_notes}</div>'
-                          f'</details>'
-                      )
-                  else:
-                      notes_html = (
-                          f'<details data-nosnippet>'
-                          f'<summary>Release notes</summary>'
-                          f'<pre class="notes-body is-raw">{rendered_notes}</pre>'
-                          f'</details>'
-                      )
+                      rendered_notes = re.sub(r"<picture\b[^>]*>.*?</picture>", "", rendered_notes, flags=re.I | re.S)
+                      rendered_notes = re.sub(r"""<img\b(?:"[^"]*"|'[^']*'|[^>'"])*>""", "", rendered_notes, flags=re.I | re.S)
+                      rendered_notes = re.sub(r"""<a\b(?:"[^"]*"|'[^']*'|[^>'"])*>\s*</a>""", "", rendered_notes, flags=re.I | re.S)
+                      rendered_notes = re.sub(r"<(p|div)\b[^>]*>\s*</\1>", "", rendered_notes, flags=re.I | re.S).strip()
+                  if rendered_notes:
+                      if is_rendered:
+                          notes_html = (
+                              f'<details data-nosnippet>'
+                              f'<summary>Release notes</summary>'
+                              f'<div class="notes-body">{rendered_notes}</div>'
+                              f'</details>'
+                          )
+                      else:
+                          notes_html = (
+                              f'<details data-nosnippet>'
+                              f'<summary>Release notes</summary>'
+                              f'<pre class="notes-body is-raw">{rendered_notes}</pre>'
+                              f'</details>'
+                          )
 
               desc_text = desc or "No repository description provided."
               cards_html.append(
@@ -1911,24 +1928,52 @@ jobs:
 
 
               raw_notes = str(item.get("notes") or "")
-
-              raw_notes = re.sub(r"<img\b[^>]*github\.com/user-attachments/[^>]*>", "", raw_notes, flags=re.I | re.S)
-
-              clean_lines = [ln for ln in raw_notes.splitlines() if "github.com/user-attachments/" not in ln.lower()]
-
-              notes = "\n".join(clean_lines).strip()
-
+              _parts = re.split(r"(```.*?```|~~~.*?~~~)", raw_notes, flags=re.S)
+              for _idx in range(0, len(_parts), 2):
+                  _t = _parts[_idx]
+                  _t = re.sub(r"<picture\b[^>]*>.*?</picture>", "", _t, flags=re.I | re.S)
+                  _t = re.sub(r"""<img\b(?:"[^"]*"|'[^']*'|[^>'"])*>""", "", _t, flags=re.I | re.S)
+                  _t = re.sub(r"""<a\b(?:"[^"]*"|'[^']*'|[^>'"])*>\s*</a>""", "", _t, flags=re.I | re.S)
+                  _t = re.sub(
+                      r"""\[!\[[^\]]*\]\(\s*(?:<[^>]+>|[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)\]\(\s*(?:<[^>]+>|[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)""",
+                      "",
+                      _t,
+                      flags=re.I,
+                  )
+                  _t = re.sub(
+                      r"""!\[[^\]]*\]\(\s*(?:<[^>]+>|[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)""",
+                      "",
+                      _t,
+                      flags=re.I,
+                  )
+                  _t = re.sub(r"\[!\[[^\]]*\]\[[^\]]*\]\]\([^)]*\)", "", _t)
+                  _t = re.sub(r"\[!\[[^\]]*\]\[[^\]]*\]\]\[[^\]]*\]", "", _t)
+                  _t = re.sub(r"!\[[^\]]*\]\[[^\]]*\]", "", _t)
+                  _parts[_idx] = _t
+              raw_notes = "".join(_parts)
+              clean_lines = []
+              for _s in raw_notes.splitlines():
+                  if "github.com/user-attachments/" in _s.lower():
+                      continue
+                  _stripped = _s.strip()
+                  if re.fullmatch(r"</?(p|div|br)\b[^>]*>", _stripped, flags=re.I):
+                      continue
+                  if re.fullmatch(r"<(p|div)\b[^>]*>\s*</\1>", _stripped, flags=re.I):
+                      continue
+                  clean_lines.append(_s)
+              notes = re.sub(r"\n{3,}", "\n\n", "\n".join(clean_lines).strip())
               notes_html = ""
-
               if notes:
-
                   r_notes, is_gfm = render_md(notes, repo)
-
-                  tag = "div" if is_gfm else "pre"
-
-                  cls = "notes-body" if is_gfm else "notes-body is-raw"
-
-                  notes_html = f'<details data-nosnippet><summary>Release notes</summary><{tag} class="{cls}">{r_notes}</{tag}></details>'
+                  if is_gfm:
+                      r_notes = re.sub(r"<picture\b[^>]*>.*?</picture>", "", r_notes, flags=re.I | re.S)
+                      r_notes = re.sub(r"""<img\b(?:"[^"]*"|'[^']*'|[^>'"])*>""", "", r_notes, flags=re.I | re.S)
+                      r_notes = re.sub(r"""<a\b(?:"[^"]*"|'[^']*'|[^>'"])*>\s*</a>""", "", r_notes, flags=re.I | re.S)
+                      r_notes = re.sub(r"<(p|div)\b[^>]*>\s*</\1>", "", r_notes, flags=re.I | re.S).strip()
+                  if r_notes:
+                      tag = "div" if is_gfm else "pre"
+                      cls = "notes-body" if is_gfm else "notes-body is-raw"
+                      notes_html = f'<details data-nosnippet><summary>Release notes</summary><{tag} class="{cls}">{r_notes}</{tag}></details>'
 
 
               search_blob = " ".join([repo, desc, ver, psg] + [str(f.get("name") or "") for f in files]).lower()
