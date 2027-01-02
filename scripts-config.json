@@ -1,0 +1,17 @@
+{
+  "Asus-DNS-Watchdog": {
+    "psGalleryName": "Asus_DNS_Watchdog",
+    "articleUrl": "/articles/force-adguard-dns-stock-asus-router",
+    "articleLabel": "Router walkthrough"
+  },
+  "Asus-Nat-View": {
+    "psGalleryName": "AsusNatView",
+    "articleUrl": "/articles/force-adguard-dns-stock-asus-router",
+    "articleLabel": "Router walkthrough"
+  },
+  "Organize-Downloads": {
+    "psGalleryName": "organize_downloads",
+    "forceNoGui": true,
+    "badge": "CLI / No UI"
+  }
+}

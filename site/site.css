@@ -2188,3 +2188,56 @@ footer {
   font-weight: 600;
 }
 /* xps-tool-picker:end */
+
+/* xps-scripts:start */
+/* ===== 13. PowerShell Scripts Page (reuses .page-home components) ===== */
+:where(body.page-scripts) .page-title {
+  margin: 12px 0 0;
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+:where(body.page-scripts) .brand p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  max-width: 62ch;
+}
+
+:where(body.page-home) .card-media.is-placeholder {
+  cursor: default;
+}
+
+:where(body.page-home) .card-media.is-placeholder img {
+  object-fit: cover;
+}
+
+:where(body.page-home) .card-media.is-placeholder:hover img {
+  transform: none;
+}
+
+:where(body.page-scripts) .install-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+:where(body.page-scripts) .install-cmd {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+:where(body.page-scripts) .verify-note {
+  margin-bottom: 18px;
+}
+
+:where(body.page-home) .scripts-callout {
+  margin: 24px 0 0;
+}
+/* xps-scripts:end */

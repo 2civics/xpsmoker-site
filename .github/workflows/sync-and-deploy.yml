@@ -7,6 +7,7 @@ on:
     paths:
       - 'site/**'
       - 'store-ids.json'
+      - 'scripts-config.json'
       - 'archive-metadata.json'
       - 'pad-config.json'
       - 'scripts/update-pad-files.py'
@@ -50,7 +51,12 @@ jobs:
           fi
 
           STORE_MAP=$( [ -f store-ids.json ] && cat store-ids.json || echo '{}' )
+
+          SCRIPTS_CFG=$( [ -f scripts-config.json ] && cat scripts-config.json || echo '{}' )
+
           echo "[]" > apps.tmp.json
+
+          echo "[]" > scripts.tmp.json
           : > dist/_redirects
 
           # 1. Auto-discover all public non-fork repos owned by 2civics (paginated)
@@ -113,9 +119,206 @@ jobs:
             ' rels.tmp.json)
 
             if [ -z "$LATEST_TAG" ]; then
-              echo "Skipping ${REPO} (no stable release with an .exe asset)"
-              echo "| \`${REPO}\` | — | 0 | Skipped (no .exe release) |" >> "$GITHUB_STEP_SUMMARY"
+
+              SCRIPT_TAG=$(jq -r '
+
+                map(select(.draft == false and .prerelease == false
+
+                  and any(.assets[]; (.name | ascii_downcase) | endswith(".zip"))))[0].tag_name // empty
+
+              ' rels.tmp.json)
+
+
+              if [ -z "$SCRIPT_TAG" ]; then
+
+                echo "Skipping ${REPO} (no stable release with an .exe or .zip asset)"
+
+                echo "| \`${REPO}\` | — | 0 | Skipped (no .exe/.zip release) |" >> "$GITHUB_STEP_SUMMARY"
+
+                continue
+
+              fi
+
+
+              S_META=$(jq --arg t "$SCRIPT_TAG" 'map(select(.tag_name == $t))[0]' rels.tmp.json)
+
+              S_DATE=$(echo "$S_META" | jq -r '.published_at')
+
+              S_NOTES=$(echo "$S_META" | jq -r '.body // ""')
+
+              S_DESC=$(jq -r --arg r "$REPO" 'map(select(.name == $r))[0].description // ""' repos.tmp.json)
+
+              S_CFG=$(echo "$SCRIPTS_CFG" | jq -c --arg r "$REPO" '.[$r] // {}')
+
+              PSG_NAME=$(echo "$S_CFG" | jq -r '.psGalleryName // ""')
+
+              FORCE_NO_GUI=$(echo "$S_CFG" | jq -r 'if .forceNoGui == true then "true" else "false" end')
+
+              S_BADGE=$(echo "$S_CFG" | jq -r '.badge // ""')
+
+              S_ARTICLE_URL=$(echo "$S_CFG" | jq -r '.articleUrl // ""')
+
+              S_ARTICLE_LABEL=$(echo "$S_CFG" | jq -r '.articleLabel // ""')
+
+
+              echo "[]" > sfiles.tmp.json
+
+              while IFS= read -r SFJSON; do
+
+                NAME=$(echo "$SFJSON" | jq -r '.name')
+
+                SIZE=$(echo "$SFJSON" | jq -r '.size // 0')
+
+                GH_URL=$(echo "$SFJSON" | jq -r '.browser_download_url')
+
+                DIGEST=$(echo "$SFJSON" | jq -r '.digest // ""')
+
+                SIZE_KB=$(awk "BEGIN {printf \"%.1f\", ${SIZE}/1024}")
+
+
+                SHA256=""
+
+                if [[ "$DIGEST" =~ ^sha256:([0-9a-fA-F]{64})$ ]]; then
+
+                  SHA256="${BASH_REMATCH[1],,}"
+
+                else
+
+                  TMP_ZIP=$(mktemp)
+
+                  if curl -fsSL -L "$GH_URL" -o "$TMP_ZIP"; then
+
+                    SHA256=$(sha256sum "$TMP_ZIP" | awk '{print $1}')
+
+                  else
+
+                    echo "::warning::Failed to compute SHA-256 for ${REPO}/${SCRIPT_TAG}/${NAME}"
+
+                  fi
+
+                  rm -f "$TMP_ZIP"
+
+                fi
+
+
+                jq --arg name "$NAME" \
+
+                  --arg url "$GH_URL" \
+
+                  --arg sha "$SHA256" \
+
+                  --arg sizeKb "$SIZE_KB" \
+
+                  --argjson sizeBytes "$SIZE" \
+
+                  '. + [{
+
+                    name: $name,
+
+                    downloadUrl: $url,
+
+                    sha256: $sha,
+
+                    sizeKb: $sizeKb,
+
+                    sizeBytes: $sizeBytes
+
+                  }]' sfiles.tmp.json > sfiles.next.json && mv sfiles.next.json sfiles.tmp.json
+
+              done < <(echo "$S_META" | jq -c '
+
+                .assets | map(select((.name | ascii_downcase) | endswith(".zip")))[]
+
+              ')
+
+
+              S_COUNT=$(jq 'length' sfiles.tmp.json)
+
+              S_HASHED=$(jq '[.[] | select(.sha256 != "")] | length' sfiles.tmp.json)
+
+              S_PRIMARY_URL=$(jq -r '.[0].downloadUrl' sfiles.tmp.json)
+
+              S_PRIMARY_SHA=$(jq -r '.[0].sha256' sfiles.tmp.json)
+
+              S_PRIMARY_KB=$(jq -r '.[0].sizeKb' sfiles.tmp.json)
+
+
+              if [ "$S_COUNT" -eq 1 ] && [ -n "$S_PRIMARY_URL" ]; then
+
+                echo "/dl/${REPO} ${S_PRIMARY_URL} 302" >> dist/_redirects
+
+              fi
+
+
+              jq --arg repo "$REPO" \
+
+                --arg desc "$S_DESC" \
+
+                --arg ver "$SCRIPT_TAG" \
+
+                --arg date "$S_DATE" \
+
+                --arg notes "$S_NOTES" \
+
+                --arg url "$S_PRIMARY_URL" \
+
+                --arg sha "$S_PRIMARY_SHA" \
+
+                --arg sizeKb "$S_PRIMARY_KB" \
+
+                --arg gh "https://github.com/${OWNER}/${REPO}" \
+
+                --arg psg "$PSG_NAME" \
+
+                --argjson forceNoGui "$FORCE_NO_GUI" \
+
+                --arg badge "$S_BADGE" \
+
+                --arg articleUrl "$S_ARTICLE_URL" \
+
+                --arg articleLabel "$S_ARTICLE_LABEL" \
+
+                --slurpfile files sfiles.tmp.json \
+
+                '. + [{
+
+                  repo: $repo,
+
+                  description: $desc,
+
+                  version: $ver,
+
+                  publishedAt: $date,
+
+                  notes: $notes,
+
+                  downloadUrl: $url,
+
+                  sha256: $sha,
+
+                  sizeKb: $sizeKb,
+
+                  files: $files[0],
+
+                  githubUrl: $gh,
+
+                  psGalleryName: $psg,
+
+                  forceNoGui: $forceNoGui,
+
+                  badge: $badge,
+
+                  articleUrl: $articleUrl,
+
+                  articleLabel: $articleLabel
+
+                }]' scripts.tmp.json > scripts.next.json && mv scripts.next.json scripts.tmp.json
+
+
+              echo "| \`${REPO}\` | \`${SCRIPT_TAG}\` | 0 (${S_COUNT} .zip) | Scripts page (${S_HASHED}/${S_COUNT} SHA-256) |" >> "$GITHUB_STEP_SUMMARY"
+
               continue
+
             fi
 
             # Build metadata for all .exe assets in the latest stable release (no local mirroring)
@@ -210,7 +413,10 @@ jobs:
           done
 
           mv apps.tmp.json dist/apps.json
-          rm -f repos.tmp.json rels.tmp.json files.tmp.json
+
+          mv scripts.tmp.json dist/scripts.json
+
+          rm -f repos.tmp.json rels.tmp.json files.tmp.json sfiles.tmp.json
 
           TOTAL_FILES=$(find dist -type f | wc -l)
           echo "Total files in dist/: ${TOTAL_FILES}"
@@ -424,6 +630,34 @@ jobs:
               with open(summary_path, "a", encoding="utf-8") as sf:
                   sf.write("\n".join(summary_lines) + "\n")
           print(f"Updated {len(apps)} app entries in dist/apps.json.")
+
+          scripts_path = pathlib.Path("dist/scripts.json")
+          if scripts_path.exists():
+              scripts_list = json.loads(scripts_path.read_text(encoding="utf-8"))
+              s_lines = ["", "### Standalone Scripts Screenshots & Icons", "", "| Repo | Screenshots | Icon | PSGallery |", "| :--- | :--- | :--- | :--- |"]
+              for item in scripts_list:
+                  repo_name = item.get("repo", "")
+                  if not repo_name:
+                      continue
+                  icon_url = find_icon_url(repo_name)
+                  shots = [] if item.get("forceNoGui") else extract_screenshots(repo_name)
+                  psg = str(item.get("psGalleryName") or "").strip()
+                  if not psg:
+                      rd_text = gh_get(f"https://api.github.com/repos/{owner}/{repo_name}/readme", accept="application/vnd.github.raw+json")
+                      m_psg = re.search(r"Install-Script\s+(?:-Name\s+)?([A-Za-z0-9._-]+)", rd_text, re.I)
+                      if m_psg:
+                          psg = m_psg.group(1)
+                  item["screenshots"] = shots
+                  item["screenshotUrl"] = shots[0] if shots else ""
+                  item["iconUrl"] = icon_url
+                  item["psGalleryName"] = psg
+                  shot_label = "NO GUI (forced)" if item.get("forceNoGui") else (str(len(shots)) if shots else "NO GUI (fallback)")
+                  s_lines.append(f"| `{repo_name}` | {shot_label} | {'Yes' if icon_url else 'Monogram'} | `{psg or '—'}` |")
+              scripts_path.write_text(json.dumps(scripts_list, indent=2) + "\n", encoding="utf-8")
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as sf:
+                      sf.write("\n".join(s_lines) + "\n")
+              print(f"Updated {len(scripts_list)} script entries in dist/scripts.json.")
 
       - name: Pre-render static catalog into dist/index.html
         env:
@@ -1234,6 +1468,558 @@ jobs:
 
           index_path.write_text(page, encoding="utf-8")
           print(f"Pre-rendered {total_apps} apps ({total_files} files) into dist/index.html.")
+
+      - name: Pre-render static scripts catalog into dist/scripts/index.html
+
+        env:
+
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+          OWNER: "2civics"
+
+          SITE_URL: "https://xpsmoker.com"
+
+        shell: python3 {0}
+
+        run: |
+
+          from datetime import datetime, timezone
+
+          import html
+
+          import json
+
+          import os
+
+          import pathlib
+
+          import re
+
+          import urllib.parse
+
+          import urllib.request
+
+
+          scripts_path = pathlib.Path("dist/scripts.json")
+
+          page_path = pathlib.Path("dist/scripts/index.html")
+
+          site_url = os.environ.get("SITE_URL", "https://xpsmoker.com").rstrip("/")
+
+          owner = os.environ.get("OWNER", "2civics")
+
+          gh_token = os.environ.get("GH_TOKEN", "")
+
+
+          if not scripts_path.exists() or not page_path.exists():
+
+              print("dist/scripts.json or dist/scripts/index.html missing; skipping.")
+
+              raise SystemExit(0)
+
+
+          scripts = json.loads(scripts_path.read_text(encoding="utf-8"))
+
+          page = page_path.read_text(encoding="utf-8")
+
+
+          def esc(val):
+
+              return html.escape(str(val if val is not None else ""), quote=True)
+
+
+          def safe_url(raw):
+
+              if not isinstance(raw, str):
+
+                  return ""
+
+              s = raw.strip()
+
+              if s.startswith("/") and not s.startswith("//"):
+
+                  return s
+
+              try:
+
+                  p = urllib.parse.urlsplit(s)
+
+                  if p.scheme.lower() in ("http", "https") and p.netloc:
+
+                      return s
+
+              except Exception:
+
+                  pass
+
+              return ""
+
+
+          def parse_iso(iso):
+
+              if not iso or not isinstance(iso, str):
+
+                  return None
+
+              try:
+
+                  dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+
+                  return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+              except Exception:
+
+                  return None
+
+
+          def fmt_date(dt):
+
+              return f"{dt.strftime('%b')} {dt.day}, {dt.year}" if dt else ""
+
+
+          def get_monogram(name):
+
+              clean = str(name or "?").strip() or "?"
+
+              parts = [p for p in re.split(r"[-_\s]+", clean) if p]
+
+              if len(parts) >= 2:
+
+                  return (parts[0][0] + parts[1][0]).upper()
+
+              caps = re.findall(r"[A-Z]", clean)
+
+              if len(caps) >= 2:
+
+                  return (caps[0] + caps[1]).upper()
+
+              return clean[:2].upper()
+
+
+          def get_hue(name):
+
+              h = 0
+
+              for ch in str(name or ""):
+
+                  h = (h * 31 + ord(ch)) % 360
+
+              return h
+
+
+          def render_md(md_text, repo_name):
+
+              payload = json.dumps({"text": md_text, "mode": "gfm", "context": f"{owner}/{repo_name}"}).encode("utf-8")
+
+              headers = {"Accept": "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "xpsmoker-sync"}
+
+              if gh_token:
+
+                  headers["Authorization"] = f"Bearer {gh_token}"
+
+              try:
+
+                  req = urllib.request.Request("https://api.github.com/markdown", data=payload, headers=headers, method="POST")
+
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+
+                      out = resp.read().decode("utf-8", errors="replace").strip()
+
+                      if out:
+
+                          return re.sub(r'<a\b([^>]*href=["\']https?://[^>]*)>', lambda m: m.group(0) if "target=" in m.group(1) else f'<a{m.group(1)} target="_blank" rel="noopener noreferrer">', out, flags=re.I), True
+
+              except Exception as exc:
+
+                  print(f"::warning::Markdown render failed for {repo_name}: {exc}")
+
+              return esc(md_text), False
+
+
+          def replace_block(doc, start, end, inner):
+
+              pat = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
+
+              if not pat.search(doc):
+
+                  raise SystemExit(f"Missing {start} / {end} in dist/scripts/index.html")
+
+              return pat.sub(lambda _: f"{start}\n{inner}\n{end}", doc, count=1)
+
+
+          XPS_MAIN = '<svg class="xps-act-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>'
+
+          XPS_X = '<svg class="xps-act-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+
+          XPS_FB = '<svg class="xps-act-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4z"/></svg>'
+
+          XPS_LI = '<svg class="xps-act-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"/></svg>'
+
+          XPS_LINK = '<svg class="xps-act-icon xps-act-icon-link" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
+
+          XPS_CHK = '<svg class="xps-act-icon xps-act-icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+
+
+          def share_menu(title, target_url):
+
+              cap = f"{title} — PowerShell script by Danny Wareham"
+
+              return (
+
+                  f'<span class="xps-act-menu" data-xps-text="{esc(cap)}" data-xps-url="{esc(target_url)}">'
+
+                  f'<button type="button" class="btn xps-act-toggle" aria-expanded="false" aria-haspopup="menu">{XPS_MAIN}<span>Share</span></button>'
+
+                  '<span class="xps-act-pop" role="menu" hidden>'
+
+                  f'<button type="button" class="xps-act-item" role="menuitem" data-xps-net="x">{XPS_X}<span>X</span></button>'
+
+                  f'<button type="button" class="xps-act-item" role="menuitem" data-xps-net="fb">{XPS_FB}<span>Facebook</span></button>'
+
+                  f'<button type="button" class="xps-act-item" role="menuitem" data-xps-net="li">{XPS_LI}<span>LinkedIn</span></button>'
+
+                  f'<button type="button" class="xps-act-item" role="menuitem" data-xps-net="cp">{XPS_LINK}{XPS_CHK}<span class="xps-act-label">Copy link</span></button>'
+
+                  '</span></span>'
+
+              )
+
+
+          sorted_scripts = sorted(scripts, key=lambda x: (-(int(parse_iso(x.get("publishedAt")).timestamp() * 1000) if parse_iso(x.get("publishedAt")) else 0), str(x.get("repo") or "").lower()))
+
+          cards = []
+
+          total_files = 0
+
+          latest_dt = None
+
+          ld_nodes = [
+
+              {
+
+                  "@type": "CollectionPage",
+
+                  "name": "PowerShell Scripts | XPsmoker.com",
+
+                  "description": "Standalone, Authenticode-signed PowerShell (.ps1) scripts packaged as .zip releases by Danny Wareham (2civics), pulled directly from GitHub Releases.",
+
+                  "url": f"{site_url}/scripts/",
+
+                  "isPartOf": {"@type": "WebSite", "@id": f"{site_url}/#website", "name": "XPsmoker.com", "url": f"{site_url}/"},
+
+                  "author": {"@type": "Person", "@id": f"{site_url}/#danny-wareham", "name": "Danny Wareham", "url": f"{site_url}/"},
+
+              }
+
+          ]
+
+
+          for item in sorted_scripts:
+
+              repo = str(item.get("repo") or "")
+
+              desc = str(item.get("description") or "")
+
+              ver = str(item.get("version") or "")
+
+              psg = str(item.get("psGalleryName") or "").strip()
+
+              files = item.get("files") if isinstance(item.get("files"), list) else []
+
+              fcount = len(files)
+
+              total_files += fcount
+
+              is_single = fcount == 1
+
+              is_multi = fcount > 1
+
+              dt = parse_iso(item.get("publishedAt"))
+
+              pub_ms = int(dt.timestamp() * 1000) if dt else 0
+
+              if dt and (latest_dt is None or dt > latest_dt):
+
+                  latest_dt = dt
+
+              gh_url = safe_url(item.get("githubUrl"))
+
+              art_url = safe_url(item.get("articleUrl"))
+
+              art_lbl = str(item.get("articleLabel") or "Read walkthrough")
+
+              shots = [] if item.get("forceNoGui") else [u for u in (safe_url(s) for s in (item.get("screenshots") or [])) if u]
+
+              mode_badge = str(item.get("badge") or ("GUI" if shots else "CLI / No UI"))
+
+              icon_url = safe_url(item.get("iconUrl"))
+
+              monogram = get_monogram(repo)
+
+              hue = get_hue(repo)
+
+
+              if shots:
+
+                  pill = f"1 / {len(shots)} · Expand" if len(shots) > 1 else "Expand"
+
+                  media_html = (
+
+                      f'<button type="button" class="card-media" aria-label="Expand screenshot for {esc(repo)}" '
+
+                      f'data-lb-title="{esc(repo)}" data-screenshots="{esc(json.dumps(shots))}">'
+
+                      f'<img src="{esc(shots[0])}" alt="{esc(repo)} screenshot" loading="lazy" referrerpolicy="no-referrer">'
+
+                      f'<span class="media-pill">{esc(pill)}</span></button>'
+
+                  )
+
+              else:
+
+                  media_html = (
+
+                      '<div class="card-media is-placeholder">'
+
+                      '<img src="/img/no-gui.png" alt="No GUI — PowerShell CLI script" width="1280" height="720" loading="lazy">'
+
+                      f'<span class="media-pill">{esc(mode_badge)}</span></div>'
+
+                  )
+
+
+              if icon_url:
+
+                  icon_html = f'<div class="app-icon has-img" data-hue="{hue}" data-monogram="{esc(monogram)}" aria-hidden="true"><img src="{esc(icon_url)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>'
+
+              else:
+
+                  icon_html = f'<div class="app-icon" data-hue="{hue}" aria-hidden="true">{esc(monogram)}</div>'
+
+
+              title_inner = f'<a href="{esc(gh_url)}" target="_blank" rel="noopener noreferrer">{esc(repo)}</a>' if gh_url else esc(repo)
+
+              badges = []
+
+              if ver:
+
+                  badges.append(f'<span class="badge badge-ver">{esc(ver)}</span>')
+
+              badges.append(f'<span class="badge badge-os">{esc(mode_badge)}</span>')
+
+              badges.append('<span class="badge badge-ok">PowerShell 5.1 &amp; 7+</span>')
+
+
+              install_html = ""
+
+              if psg:
+
+                  cmd = f"Install-Script -Name {psg}"
+
+                  install_html = (
+
+                      '<div class="hash-box"><div class="hash-top"><span>PowerShell Gallery</span><span>Install</span></div>'
+
+                      f'<div class="install-row"><code class="install-cmd">{esc(cmd)}</code>'
+
+                      f'<button type="button" class="btn btn-sm" data-copy="{esc(cmd)}">Copy</button></div></div>'
+
+                  )
+
+
+              actions = []
+
+              if is_single:
+
+                  f0 = files[0]
+
+                  dl0 = safe_url(f0.get("downloadUrl"))
+
+                  kb0 = f'{f0.get("sizeKb")} KB' if f0.get("sizeKb") else ""
+
+                  if dl0:
+
+                      lbl0 = f"Download .zip ({kb0})" if kb0 else "Download .zip"
+
+                      actions.append(f'<a class="btn btn-primary" href="{esc(dl0)}" rel="noopener noreferrer">{esc(lbl0)}</a>')
+
+              if art_url:
+
+                  actions.append(f'<a class="btn" href="{esc(art_url)}">{esc(art_lbl)}</a>')
+
+              if gh_url:
+
+                  actions.append(f'<a class="btn" href="{esc(gh_url)}" target="_blank" rel="noopener noreferrer">GitHub</a>')
+
+                  actions.append(share_menu(repo, gh_url))
+
+
+              hash_html = ""
+
+              if is_single and files[0].get("sha256"):
+
+                  fn = str(files[0].get("name") or "archive.zip")
+
+                  fn_esc = fn.replace("'", "''")
+
+                  sha = str(files[0].get("sha256"))
+
+                  ps_hash = f"Get-FileHash -LiteralPath (Join-Path $env:USERPROFILE 'Downloads\\{fn_esc}') -Algorithm SHA256"
+
+                  hash_html = (
+
+                      f'<div class="hash-box"><div class="hash-top"><span class="hash-filename">{esc(fn)}</span><span>SHA-256</span></div>'
+
+                      f'<div class="hash-value">{esc(sha)}</div>'
+
+                      f'<div class="copy-row"><button type="button" class="btn btn-sm" data-copy="{esc(sha)}">Copy hash</button>'
+
+                      f'<button type="button" class="btn btn-sm" data-copy="{esc(ps_hash)}">Copy PS check</button></div></div>'
+
+                  )
+
+
+              multi_html = ""
+
+              if is_multi:
+
+                  rows = []
+
+                  for f in files:
+
+                      fn = str(f.get("name") or "archive.zip")
+
+                      fn_esc = fn.replace("'", "''")
+
+                      dl = safe_url(f.get("downloadUrl"))
+
+                      kb = f'{f.get("sizeKb")} KB' if f.get("sizeKb") else ""
+
+                      sha = str(f.get("sha256") or "")
+
+                      btns = []
+
+                      if sha:
+
+                          ps_hash = f"Get-FileHash -LiteralPath (Join-Path $env:USERPROFILE 'Downloads\\{fn_esc}') -Algorithm SHA256"
+
+                          btns.append(f'<button type="button" class="btn btn-sm" data-copy="{esc(sha)}">Copy hash</button>')
+
+                          btns.append(f'<button type="button" class="btn btn-sm" data-copy="{esc(ps_hash)}">PS check</button>')
+
+                      if dl:
+
+                          btns.append(f'<a class="btn btn-primary btn-sm" href="{esc(dl)}" rel="noopener noreferrer">Download</a>')
+
+                      sz_span = f'<span class="file-size">{esc(kb)}</span>' if kb else ""
+
+                      sha_div = f'<div class="hash-value">SHA-256: {esc(sha)}</div>' if sha else ""
+
+                      rows.append(f'<div class="file-row"><div class="file-row-top"><div class="file-meta"><span class="hash-filename">{esc(fn)}</span>{sz_span}<span class="badge badge-ok">GitHub</span></div><div class="copy-row">{"".join(btns)}</div></div>{sha_div}</div>')
+
+                  multi_html = f'<details class="files-details"><summary>View {fcount} .zip downloads</summary><div class="files-list">{"".join(rows)}</div></details>'
+
+
+              raw_notes = str(item.get("notes") or "")
+
+              raw_notes = re.sub(r"<img\b[^>]*github\.com/user-attachments/[^>]*>", "", raw_notes, flags=re.I | re.S)
+
+              clean_lines = [ln for ln in raw_notes.splitlines() if "github.com/user-attachments/" not in ln.lower()]
+
+              notes = "\n".join(clean_lines).strip()
+
+              notes_html = ""
+
+              if notes:
+
+                  r_notes, is_gfm = render_md(notes, repo)
+
+                  tag = "div" if is_gfm else "pre"
+
+                  cls = "notes-body" if is_gfm else "notes-body is-raw"
+
+                  notes_html = f'<details data-nosnippet><summary>Release notes</summary><{tag} class="{cls}">{r_notes}</{tag}></details>'
+
+
+              search_blob = " ".join([repo, desc, ver, psg] + [str(f.get("name") or "") for f in files]).lower()
+
+              c_cls = "card card-wide" if is_multi else "card"
+
+              f_word = "file" if fcount == 1 else "files"
+
+              meta_html = (f"<span>Released {esc(fmt_date(dt))}</span>" if dt else "") + f"<span>{fcount} {f_word}</span>"
+
+              cards.append(
+
+                  f'<article class="{c_cls}" data-repo="{esc(repo)}" data-published-ms="{pub_ms}" data-file-count="{fcount}" data-search="{esc(search_blob)}">'
+
+                  f'{media_html}'
+
+                  f'<div class="card-head"><div class="card-identity">{icon_html}<div class="card-title-group"><h2 class="card-title">{title_inner}</h2><div class="meta-line">{meta_html}</div></div></div><div class="badges">{"".join(badges)}</div></div>'
+
+                  f'<p class="desc">{esc(desc or "No repository description provided.")}</p>'
+
+                  f'{install_html}<div class="actions">{"".join(actions)}</div>{hash_html}{multi_html}{notes_html}</article>'
+
+              )
+
+              slug = re.sub(r"[^a-z0-9-]+", "-", repo.lower()).strip("-") or "script"
+
+              ld_nodes.append({
+
+                  "@type": "SoftwareApplication",
+
+                  "@id": f"{site_url}/scripts/#{slug}",
+
+                  "name": repo,
+
+                  "operatingSystem": "Windows",
+
+                  "applicationCategory": "UtilitiesApplication",
+
+                  "softwareVersion": ver,
+
+                  "description": desc,
+
+                  "url": gh_url or f"{site_url}/scripts/",
+
+                  "author": {"@id": f"{site_url}/#danny-wareham"},
+
+              })
+
+
+          proj_w = "project" if len(sorted_scripts) == 1 else "projects"
+
+          file_w = "file" if total_files == 1 else "files"
+
+          stats_pills = [f'<span class="stat-pill"><strong>{len(sorted_scripts)}</strong> {proj_w}</span>', f'<span class="stat-pill"><strong>{total_files}</strong> {file_w} on GitHub</span>']
+
+          if latest_dt:
+
+              stats_pills.append(f'<span class="stat-pill">Latest <strong>{esc(fmt_date(latest_dt))}</strong></span>')
+
+
+          status_txt = f"Showing {len(sorted_scripts)} of {len(sorted_scripts)} {proj_w} · {total_files} {file_w}"
+
+          grid_html = ('<div class="grid" data-ssr="grid">\n' + "\n".join(cards) + "\n</div>") if cards else '<div class="state-panel" data-ssr="empty"><strong>No standalone scripts found yet</strong><span>Publish a stable GitHub release with a .zip asset, then run the sync workflow.</span></div>'
+
+          ld_json = json.dumps({"@context": "https://schema.org", "@graph": ld_nodes}, indent=2, ensure_ascii=False).replace("</", "<\\/")
+
+          ld_block = '  <script type="application/ld+json">\n' + "\n".join("  " + ln for ln in ld_json.splitlines()) + "\n  </script>"
+
+
+          page = replace_block(page, "<!-- STATS_SSR_START -->", "<!-- STATS_SSR_END -->", "".join(stats_pills))
+
+          page = replace_block(page, "<!-- STATUS_SSR_START -->", "<!-- STATUS_SSR_END -->", status_txt)
+
+          page = replace_block(page, "<!-- SCRIPTS_SSR_START -->", "<!-- SCRIPTS_SSR_END -->", grid_html)
+
+          page = replace_block(page, "<!-- JSONLD_SSR_START -->", "<!-- JSONLD_SSR_END -->", ld_block)
+
+          page_path.write_text(page, encoding="utf-8")
+
+          print(f"Pre-rendered {len(sorted_scripts)} scripts ({total_files} .zip files) into dist/scripts/index.html.")
+
 
       - name: Update PAD 3.11 XML files
         env:
