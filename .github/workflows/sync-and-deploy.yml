@@ -601,8 +601,9 @@ jobs:
               app["screenshots"] = shots
               app["screenshotUrl"] = shots[0] if shots else ""
               app["iconUrl"] = icon_url
+              shot_label = str(len(shots)) if shots else "NO GUI (fallback)"
               summary_lines.append(
-                  f"| `{repo_name}` | {len(shots)} | {'Yes' if icon_url else 'Monogram'} |"
+                  f"| `{repo_name}` | {shot_label} | {'Yes' if icon_url else 'Monogram'} |"
               )
 
           apps_path.write_text(json.dumps(apps, indent=2) + "\n", encoding="utf-8")
@@ -620,7 +621,7 @@ jobs:
                   if not repo_name:
                       continue
                   icon_url = find_icon_url(repo_name)
-                  shots = [] if item.get("forceNoGui") else extract_screenshots(repo_name)
+                  shots = extract_screenshots(repo_name)
                   psg = str(item.get("psGalleryName") or "").strip()
                   if not psg:
                       rd_text = gh_get(f"https://api.github.com/repos/{owner}/{repo_name}/readme", accept="application/vnd.github.raw+json")
@@ -631,7 +632,7 @@ jobs:
                   item["screenshotUrl"] = shots[0] if shots else ""
                   item["iconUrl"] = icon_url
                   item["psGalleryName"] = psg
-                  shot_label = "NO GUI (forced)" if item.get("forceNoGui") else (str(len(shots)) if shots else "NO GUI (fallback)")
+                  shot_label = str(len(shots)) if shots else "NO GUI (fallback)"
                   s_lines.append(f"| `{repo_name}` | {shot_label} | {'Yes' if icon_url else 'Monogram'} | `{psg or '—'}` |")
               scripts_path.write_text(json.dumps(scripts_list, indent=2) + "\n", encoding="utf-8")
               if summary_path:
@@ -960,6 +961,15 @@ jobs:
                       f'<span class="media-pill">{esc(pill)}</span>'
                       f'</button>'
                   )
+              else:
+                  if pathlib.Path("dist/img/no-gui.png").is_file():
+                      media_html = (
+                          '<div class="card-media is-placeholder">'
+                          '<img src="/img/no-gui.png" alt="No GUI" '
+                          'width="1280" height="720" loading="lazy">'
+                          '<span class="media-pill">No GUI</span>'
+                          '</div>'
+                      )
 
               if icon_url:
                   icon_html = (
@@ -1728,7 +1738,7 @@ jobs:
 
               art_lbl = str(item.get("articleLabel") or "Read walkthrough")
 
-              shots = [] if item.get("forceNoGui") else [u for u in (safe_url(s) for s in (item.get("screenshots") or [])) if u]
+              shots = [u for u in (safe_url(s) for s in (item.get("screenshots") or [])) if u]
 
               mode_badge = str(item.get("badge") or ("GUI" if shots else "CLI / No UI"))
 

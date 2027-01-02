@@ -2,6 +2,7 @@
   "use strict";
 
   const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  const NO_GUI_IMG = "/img/no-gui.png";
   const searchInput = document.getElementById("search-input");
   const sortSelect = document.getElementById("sort-select");
   const statsRow = document.getElementById("stats-row");
@@ -341,9 +342,24 @@
     return iconBox;
   }
 
+  function makeNoGuiPlaceholder() {
+    return el(
+      "div",
+      { className: "card-media is-placeholder" },
+      el("img", {
+        src: NO_GUI_IMG,
+        alt: "No GUI",
+        width: "1280",
+        height: "720",
+        loading: "lazy"
+      }),
+      el("span", { className: "media-pill", text: "No GUI" })
+    );
+  }
+
   function renderScreenshot(app) {
     const urls = getScreenshots(app);
-    if (!urls.length) return null;
+    if (!urls.length) return makeNoGuiPlaceholder();
 
     const btn = el("button", {
       type: "button",
@@ -358,12 +374,19 @@
       referrerpolicy: "no-referrer"
     });
 
+    let replaced = false;
+    const swapToPlaceholder = () => {
+      if (replaced || !btn.parentNode) return;
+      replaced = true;
+      btn.replaceWith(makeNoGuiPlaceholder());
+    };
+
     img.addEventListener("load", () => {
       if (img.naturalWidth < 100 || img.naturalHeight < 80) {
-        btn.remove();
+        swapToPlaceholder();
       }
     });
-    img.addEventListener("error", () => btn.remove());
+    img.addEventListener("error", swapToPlaceholder);
 
     btn.appendChild(img);
     btn.appendChild(
@@ -706,19 +729,25 @@
         }
       }
 
-      const mediaBtn = card.querySelector(".card-media");
+      const mediaBtn = card.querySelector("button.card-media");
       if (mediaBtn) {
         const mediaImg = mediaBtn.querySelector("img");
+        let replaced = false;
+        const swapToPlaceholder = () => {
+          if (replaced || !mediaBtn.parentNode) return;
+          replaced = true;
+          mediaBtn.replaceWith(makeNoGuiPlaceholder());
+        };
         const checkSize = () => {
           if (mediaImg && (mediaImg.naturalWidth < 100 || mediaImg.naturalHeight < 80)) {
-            mediaBtn.remove();
+            swapToPlaceholder();
           }
         };
         if (mediaImg) {
           mediaImg.addEventListener("load", checkSize);
-          mediaImg.addEventListener("error", () => mediaBtn.remove());
+          mediaImg.addEventListener("error", swapToPlaceholder);
           if (mediaImg.complete) {
-            if (mediaImg.naturalWidth === 0) mediaBtn.remove();
+            if (mediaImg.naturalWidth === 0) swapToPlaceholder();
             else checkSize();
           }
         }
@@ -729,6 +758,8 @@
         } catch {}
         const lbLabel = mediaBtn.getAttribute("data-lb-title") || "Preview";
         mediaBtn.addEventListener("click", () => openLightbox(lbLabel, urls, 0, mediaBtn));
+      } else if (!card.querySelector(".card-media")) {
+        card.insertBefore(makeNoGuiPlaceholder(), card.firstChild);
       }
 
       card.querySelectorAll("[data-copy], [data-copy-path]").forEach(wireCopyButton);

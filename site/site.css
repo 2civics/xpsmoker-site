@@ -2240,4 +2240,11 @@ footer {
 :where(body.page-home) .scripts-callout {
   margin: 24px 0 0;
 }
+:where(body.page-home) .card-wide .card-media.is-placeholder {
+  background: #0b1220;
+}
+
+:where(body.page-home) .card-wide .card-media.is-placeholder img {
+  object-fit: contain;
+}
 /* xps-scripts:end */

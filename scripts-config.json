@@ -11,7 +11,6 @@
   },
   "Organize-Downloads": {
     "psGalleryName": "organize_downloads",
-    "forceNoGui": true,
     "badge": "CLI / No UI"
   }
 }

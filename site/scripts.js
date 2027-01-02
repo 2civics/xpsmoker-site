@@ -232,17 +232,28 @@
     const ghUrl = safeUrl(item.githubUrl);
     const artUrl = safeUrl(item.articleUrl);
     const pubDate = formatDate(item.publishedAt);
-    const shots = item.forceNoGui ? [] : (Array.isArray(item.screenshots) ? item.screenshots.map(safeUrl).filter(Boolean) : []);
+    const shots = Array.isArray(item.screenshots) ? item.screenshots.map(safeUrl).filter(Boolean) : [];
     const modeLabel = item.badge || (shots.length ? "GUI" : "CLI / No UI");
 
     const card = el("article", { className: isMulti ? "card card-wide" : "card" });
     if (shots.length) {
+      const img = el("img", { src: shots[0], alt: `${item.repo} screenshot`, loading: "lazy", referrerpolicy: "no-referrer" });
       const btn = el(
         "button",
         { type: "button", className: "card-media", "aria-label": `Expand screenshot for ${item.repo}` },
-        el("img", { src: shots[0], alt: `${item.repo} screenshot`, loading: "lazy", referrerpolicy: "no-referrer" }),
+        img,
         el("span", { className: "media-pill", text: shots.length > 1 ? `1 / ${shots.length} · Expand` : "Expand" })
       );
+      let replaced = false;
+      const swapToPlaceholder = () => {
+        if (replaced || !btn.parentNode) return;
+        replaced = true;
+        btn.replaceWith(placeholderMedia(modeLabel));
+      };
+      img.addEventListener("load", () => {
+        if (img.naturalWidth < 100 || img.naturalHeight < 80) swapToPlaceholder();
+      });
+      img.addEventListener("error", swapToPlaceholder);
       btn.addEventListener("click", () => openLightbox(item.repo || "Preview", shots, 0, btn));
       card.appendChild(btn);
     } else {
@@ -421,7 +432,26 @@
       }
 
       const mediaBtn = card.querySelector("button.card-media");
+      const modeBadge = (card.querySelector(".badge-os") || {}).textContent || "CLI / No UI";
       if (mediaBtn) {
+        const mediaImg = mediaBtn.querySelector("img");
+        let replaced = false;
+        const swapToPlaceholder = () => {
+          if (replaced || !mediaBtn.parentNode) return;
+          replaced = true;
+          mediaBtn.replaceWith(placeholderMedia(modeBadge));
+        };
+        const checkSize = () => {
+          if (mediaImg && (mediaImg.naturalWidth < 100 || mediaImg.naturalHeight < 80)) swapToPlaceholder();
+        };
+        if (mediaImg) {
+          mediaImg.addEventListener("load", checkSize);
+          mediaImg.addEventListener("error", swapToPlaceholder);
+          if (mediaImg.complete) {
+            if (mediaImg.naturalWidth === 0) swapToPlaceholder();
+            else checkSize();
+          }
+        }
         let urls = [];
         try {
           const parsed = JSON.parse(mediaBtn.getAttribute("data-screenshots") || "[]");
@@ -429,6 +459,8 @@
         } catch {}
         const lbLabel = mediaBtn.getAttribute("data-lb-title") || "Preview";
         mediaBtn.addEventListener("click", () => openLightbox(lbLabel, urls, 0, mediaBtn));
+      } else if (!card.querySelector(".card-media")) {
+        card.insertBefore(placeholderMedia(modeBadge), card.firstChild);
       }
 
       wireCopyButtons(card);
