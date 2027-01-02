@@ -1810,7 +1810,7 @@ jobs:
 
                       '<div class="hash-box"><div class="hash-top"><span>PowerShell Gallery</span><span>Install</span></div>'
 
-                      f'<div class="install-row"><code class="install-cmd">{esc(cmd)}</code>'
+                      f'<div class="hash-top"><code class="hash-filename">{esc(cmd)}</code>'
 
                       f'<button type="button" class="btn btn-sm" data-copy="{esc(cmd)}">Copy</button></div></div>'
 

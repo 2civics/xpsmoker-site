@@ -315,8 +315,8 @@
           el("div", { className: "hash-top" }, el("span", { text: "PowerShell Gallery" }), el("span", { text: "Install" })),
           el(
             "div",
-            { className: "install-row" },
-            el("code", { className: "install-cmd", text: cmd }),
+            { className: "hash-top" },
+            el("code", { className: "hash-filename", text: cmd }),
             el("button", { type: "button", className: "btn btn-sm", "data-copy": cmd, text: "Copy" })
           )
         )

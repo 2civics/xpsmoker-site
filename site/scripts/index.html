@@ -64,7 +64,7 @@
   </script>
   <!-- JSONLD_SSR_END -->
 
-  <link rel="stylesheet" href="/site.css?v=8">
+  <link rel="stylesheet" href="/site.css?v=9">
   <script src="/theme.js"></script>
 </head>
 <body class="page-home page-scripts">
@@ -112,8 +112,8 @@
         <span>Verify the downloaded <code>.zip</code> with <code>Get-FileHash</code> below; after extracting, check the signed <code>.ps1</code> file:</span>
         <a href="/about/#verify">Full verification guide &rarr;</a>
       </div>
-      <div class="install-row">
-        <code class="install-cmd">Get-AuthenticodeSignature .\ScriptName.ps1</code>
+      <div class="hash-top">
+        <code class="hash-filename">Get-AuthenticodeSignature .\ScriptName.ps1</code>
         <button type="button" class="btn btn-sm" data-copy="Get-AuthenticodeSignature .\ScriptName.ps1">Copy check</button>
       </div>
     </div>
