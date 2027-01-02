@@ -2084,6 +2084,53 @@ jobs:
           fi
           echo "Guard passed: zero executable binaries in dist/."
 
+      - name: Stamp cache-bust hashes on CSS and JS in dist/
+        shell: python3 {0}
+        run: |
+          import hashlib
+          import pathlib
+          import re
+      
+          dist = pathlib.Path("dist")
+          asset_paths = []
+          for css in sorted(dist.glob("*.css")):
+              asset_paths.append(css)
+          for js in sorted(dist.glob("*.js")):
+              asset_paths.append(js)
+      
+          hashes = {}
+          for p in asset_paths:
+              digest = hashlib.sha256(p.read_bytes()).hexdigest()[:8]
+              hashes["/" + p.name] = digest
+      
+          if not hashes:
+              print("No root CSS/JS assets found in dist/.")
+              raise SystemExit(0)
+      
+          pattern = re.compile(
+              r'((?:href|src)=["\'])(/(?:[^"\'?#]+\.(?:css|js)))(?:\?v=[A-Za-z0-9_-]+)?(["\'])',
+              re.I,
+          )
+      
+          updated_files = 0
+          for html_file in sorted(dist.rglob("*.html")):
+              orig = html_file.read_text(encoding="utf-8")
+      
+              def _repl(match):
+                  prefix, path, quote = match.group(1), match.group(2), match.group(3)
+                  h = hashes.get(path)
+                  if not h:
+                      return match.group(0)
+                  return f"{prefix}{path}?v={h}{quote}"
+      
+              mod = pattern.sub(_repl, orig)
+              if mod != orig:
+                  html_file.write_text(mod, encoding="utf-8")
+                  updated_files += 1
+      
+          print(f"Stamped {len(hashes)} asset hash(es) across {updated_files} HTML file(s):")
+          for k, v in hashes.items():
+              print(f"  {k}?v={v}")
       - name: Compute deploy fingerprint
         id: fingerprint
         run: |
