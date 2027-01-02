@@ -202,15 +202,10 @@ jobs:
 
 
                 jq --arg name "$NAME" \
-
                   --arg url "$GH_URL" \
-
                   --arg sha "$SHA256" \
-
                   --arg sizeKb "$SIZE_KB" \
-
                   --argjson sizeBytes "$SIZE" \
-
                   '. + [{
 
                     name: $name,
@@ -251,35 +246,20 @@ jobs:
 
 
               jq --arg repo "$REPO" \
-
                 --arg desc "$S_DESC" \
-
                 --arg ver "$SCRIPT_TAG" \
-
                 --arg date "$S_DATE" \
-
                 --arg notes "$S_NOTES" \
-
                 --arg url "$S_PRIMARY_URL" \
-
                 --arg sha "$S_PRIMARY_SHA" \
-
                 --arg sizeKb "$S_PRIMARY_KB" \
-
                 --arg gh "https://github.com/${OWNER}/${REPO}" \
-
                 --arg psg "$PSG_NAME" \
-
                 --argjson forceNoGui "$FORCE_NO_GUI" \
-
                 --arg badge "$S_BADGE" \
-
                 --arg articleUrl "$S_ARTICLE_URL" \
-
                 --arg articleLabel "$S_ARTICLE_LABEL" \
-
                 --slurpfile files sfiles.tmp.json \
-
                 '. + [{
 
                   repo: $repo,
